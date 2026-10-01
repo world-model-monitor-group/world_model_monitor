@@ -3,4 +3,11 @@ name = "world-model-monitor"
 version = "0.1.0"
 description = "Runtime monitoring of a learned world model on the LIBERO robot-manipulation benchmark via object and end-effector pose tracking"
 requires-python = ">=3.11"
-dependencies = []
+dependencies = [
+    "h5py>=3.16.0",
+    "hf-libero>=0.1.4",
+    "huggingface-hub>=1.33.0",
+    "imageio>=2.38.0",
+    "torch>=2.14.1",
+    "transformers>=4.40",
+]

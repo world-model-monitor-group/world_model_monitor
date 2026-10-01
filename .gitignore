@@ -37,3 +37,6 @@ outputs/
 
 # Jupyter
 .ipynb_checkpoints/
+
+# LIBERO per-machine path config (written by setup; contains absolute paths)
+.libero/
