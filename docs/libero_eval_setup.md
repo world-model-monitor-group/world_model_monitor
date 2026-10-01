@@ -109,10 +109,45 @@ uv run python third_party/LIBERO/benchmark_scripts/download_libero_datasets.py \
   Without it the script uses UT Box links that the code itself warns "may expire soon" and prompts
   interactively.
 - Integrity check expects **10 `.hdf5` files per suite** (90 for `libero_90`), one per task.
-- Sizes: not measured this session. Download and record them here.
+- `--datasets` has no `libero_10` choice. To fetch one suite, call `huggingface_hub.snapshot_download`
+  directly with `allow_patterns="libero_10/*"` (that is what `download_from_huggingface` does
+  internally). *observed*: this pulled `libero_10` to `$WMM_SCRATCH/datasets/libero_10` in 23 s.
 
-Each task file is a robomimic-format HDF5 of 50 human teleop demos (*recalled*; verify with
-`h5py` once downloaded and replace this line with the observed keys and counts).
+| Suite | Files | Size | Source |
+| --- | --- | --- | --- |
+| `libero_spatial` | 10 | 6.24 GB | *observed* by the research agent via the HF API (LFS sizes) |
+| `libero_object` | 10 | 7.44 GB | same |
+| `libero_goal` | 10 | 6.37 GB | same |
+| `libero_10` | 10 | 13.73 GB (13 GB `du -sh` on scratch, *observed* 2026-10-01) | same + scratch |
+| `libero_90` | 90 | 66.66 GB | same |
+| total | 130 | ≈ 100 GB | *inferred* (sum) |
+
+The VLA community (OpenVLA, openpi) trains on **modified** datasets: 256×256 renders, no-op actions
+removed, failed demos removed (`regenerate_libero_dataset.py` in OpenVLA, *observed* by the
+research agent). Numbers from those papers are not on the raw HDF5s above.
+
+HDF5 layout, *observed* with `h5py` on
+`KITCHEN_SCENE3_turn_on_the_stove_and_put_the_moka_pot_on_it_demo.hdf5` (1.32 GB):
+
+- `data` group, attrs: `bddl_file_name`, `env_args` (JSON with `env_kwargs`, controller config),
+  `env_name`, `macros_image_convention`, `num_demos`, `problem_info`, `tag`, `total`.
+- `data/demo_<i>` for 50 demos, each with `actions (T,7)`, `dones (T,)`, `rewards (T,)`,
+  `states (T,47)` (flattened MuJoCo state, replayable via `env.set_init_state`), `robot_states`, and
+  `obs/`:
+
+| `obs/` key | Shape (demo_0, T=272) | dtype |
+| --- | --- | --- |
+| `agentview_rgb` | (T,128,128,3) | uint8 |
+| `eye_in_hand_rgb` | (T,128,128,3) | uint8 |
+| `ee_pos` | (T,3) | float64 |
+| `ee_ori` | (T,3) | float64 |
+| `ee_states` | (T,6) | float64 |
+| `gripper_states` | (T,2) | float64 |
+| `joint_states` | (T,7) | float64 |
+
+Note what is **absent**: object poses are not stored in the demos. For ground-truth object pose
+during replay or training, reload `states[t]` into the env (`env.set_init_state(states[t])`) and
+read the `<obj>_pos` / `<obj>_quat` observables (§6), or regenerate them in one pass and cache.
 
 ## 5. How a policy is evaluated
 
@@ -157,21 +192,77 @@ only, sparse reward (+1 on success, README).
 An episode counts as a success the first step `done` is true; the loop breaks when all parallel
 envs are done or `max_steps` is reached.
 
-VLA papers that report LIBERO numbers (OpenVLA, π0, …) generally use their own harness built on
-the same `OffScreenRenderEnv`, with suite-specific horizons and 50 episodes per task
-(*recalled*; see the research notes appended below for sourced values).
+The LIBERO paper states the same protocol (*observed* by the research agent in the paper source):
+"For each task, the agent is trained over 50 epochs on the 50 demonstration trajectories. We
+evaluate the agent's average success rate over 20 test rollout trajectories of a maximum length
+of 600 every 5 epochs," results "averaged over three seeds ... mean and standard error."
+
+`evaluate.py` only loads checkpoints from LIBERO's own `experiments/<BENCH>/<Algo>/<Policy>_seed<S>/run_XXX/`
+layout and hard-codes `cuda:`, so it is not a general harness for an external policy or world
+model. We will write our own loop around `OffScreenRenderEnv` following the table above.
+
+### The de-facto VLA protocol (OpenVLA lineage)
+
+*observed* by the research agent in OpenVLA's `experiments/robot/libero/run_libero_eval.py` and
+openpi's `examples/libero/main.py`:
+
+| Setting | OpenVLA / openpi | Official LIBERO |
+| --- | --- | --- |
+| Episodes per task | 50 | 20 |
+| Seeds | 3 (OpenVLA README: "3 random seeds x 500 rollouts each") | 3 |
+| Max steps | spatial 220, object 280, goal 300, libero_10 520, libero_90 400 ("longest training demo has N steps") | 600 for all |
+| Wait steps before policy | `num_steps_wait = 10` with dummy action `[0,0,0,0,0,0,-1]` | 5 zero-action steps |
+| Render | 256×256, image flipped `img[::-1, ::-1]` to match training preprocessing | 128×128 |
+| `env.seed` | `env.seed(0)` ("seed seems to affect object positions even when using fixed initial state") | `cfg.seed` |
+
+LeRobot's `lerobot-eval --env.type=libero` recommends 10 episodes per task over 4 suites with
+3 seeds and Wilson CIs, and uses 280 for spatial (*observed*, LeRobot docs; its LIBERO extra is
+Linux-only). Pick one protocol and state it in every result table.
+
+### Reference success rates on the unperturbed suites
+
+Success %, Spatial / Object / Goal / Long(libero_10) / Avg, *observed* by the research agent in
+the cited sources:
+
+| Method | Spatial | Object | Goal | Long | Avg | Source |
+| --- | --- | --- | --- | --- | --- | --- |
+| Diffusion Policy (scratch) | 78.3 | 92.5 | 68.3 | 50.5 | 72.4 | OpenVLA README |
+| OpenVLA fine-tuned | 84.7 | 88.4 | 79.2 | 53.7 | 76.5 | OpenVLA README |
+| π0 + FAST | 96.4 | 96.8 | 88.6 | 60.2 | 85.5 | OpenVLA-OFT paper table |
+| π0 | 96.8 | 98.8 | 95.8 | 85.2 | 94.2 | OpenVLA-OFT paper table |
+| OpenVLA-OFT (wrist + proprio) | 97.6 | 98.4 | 97.9 | 94.5 | 97.1 | arXiv 2502.19645 |
+| π0.5 (openpi) | 98.8 | 98.2 | 98.0 | 92.4 | 96.9 | openpi `examples/libero/README` |
+| π0.5 (LeRobot) | 97.0 | 99.0 | 98.0 | 96.0 | 97.5 | LeRobot `libero.mdx` |
+
+These are saturated, which is the point LIBERO-PRO and LIBERO-Plus make (success "collapses to
+0.0%" and drops "from 95% to below 30%" respectively under perturbation, *observed* abstracts).
+
+### Caveat on the success predicate itself
+
+GitHub issue #157 on the LIBERO repo (opened 2026-09-26, third-party audit, *observed* by the
+research agent) claims the `In` predicate for site regions ignores contact, `On` has no
+orientation check, and there is no dwell requirement, so an episode is credited on the first
+frame the goal is true. The research agent verified the first claim in source:
+`SiteObjectState.check_contact` returns `True` unconditionally ("There is no dynamics for site
+objects, so we return true all the time."). The no-dwell behaviour matches the eval loops read
+above. The orientation and per-task counts in the issue are unverified. Relevance: if the monitor
+is ever scored against `check_success()`, a predicted "success" can be a tipped-over object.
 
 ### Lifelong-learning metrics (`libero/lifelong/main.py`)
 
 After learning task *k*, the agent is evaluated on tasks `0..k`, filling row *k* of a success
 confusion matrix `S_conf_mat[k][j]`. The paper derives from it:
 
-- **FWT** (forward transfer): how well task *k* is learned, from the per-epoch success AUC `S_fwd[k]`.
-- **NBT** (negative backward transfer): drop on earlier tasks after learning later ones.
-- **AUC**: area under the success curve across the sequence.
+With `c_{i,j,e}` = success on task *j* after learning *i−1* prior tasks and *e* epochs on task *i*
+(*e* ∈ {0, 5, …, 50}) and `c_{i,i} = max_e c_{i,i,e}` (*observed* by the research agent in the
+paper's `experiment.tex`, "Evaluation Metrics"):
 
-Exact formulas are in the paper, §4 (*recalled*; `main.py` stores `S_conf_mat`, `L_conf_mat`,
-`S_fwd`, `L_fwd` in `result.pt`, *observed*).
+- **FWT_k** = (1/11) Σ_{e∈{0…50}} c_{k,k,e}   (forward transfer; higher is better)
+- **NBT_k** = (1/(K−k)) Σ_{τ=k+1}^{K} (c_{k,k} − c_{τ,k})   (negative backward transfer; lower is better)
+- **AUC_k** = (1/(K−k+1)) (FWT_k + Σ_{τ=k+1}^{K} c_{τ,k})   (higher is better)
+
+Suite-level numbers are means over *k*. `main.py` stores `S_conf_mat`, `L_conf_mat`, `S_fwd`,
+`L_fwd` in `result.pt` (*observed*).
 
 For this project the only metric we need from the harness is the **per-task success rate**;
 monitoring metrics are defined in `docs/pose_tracking_justification.md`.
@@ -190,9 +281,17 @@ sensors in the `"object"` modality:
 | `<obj>_to_robot0_eef_quat` | (4,) | object orientation in the end-effector frame |
 
 Plus robosuite's standard proprioception: `robot0_eef_pos` (3,), `robot0_eef_quat` (4,),
-`robot0_joint_pos` (7,), `robot0_gripper_qpos` (2,), and the camera images. The env also exposes
-`env.obj_of_interest` (the BDDL `:obj_of_interest` list) and `env.get_sim_state()` (flattened
-MuJoCo qpos/qvel) for exact replay.
+`robot0_joint_pos` / `_cos` / `_sin` / `_vel` (7,), `robot0_gripper_qpos` / `_qvel` (2,), the
+concatenated `robot0_proprio-state` (39,) and `object-state` (112 on `libero_10` task 0), and the
+camera images. The env also exposes `env.obj_of_interest` (the BDDL `:obj_of_interest` list) and
+`env.get_sim_state()` (flattened MuJoCo qpos/qvel) for exact replay. *observed* on ARC job
+7807876 for the ten objects of `libero_10` task 0 and by the research agent on `libero_spatial`
+task 0.
+
+**Fixtures are not in `obs`.** Cabinets, drawers and stoves (`wooden_cabinet_1`, `flat_stove_1`)
+have no `_pos`/`_quat` sensors; their articulation (drawer open, stove on) must be read from
+`env.sim.data.qpos` by joint name. Several `libero_10` goals (`Turnon`, `Open`/`Close`) depend on
+exactly those joints.
 
 These are the signals the pose-tracking monitor compares against the world model's predictions.
 They cost nothing extra: they are computed from `sim.data` every step regardless of whether
@@ -229,8 +328,22 @@ Filled in as steps are actually run. Do not mark a row done from memory.
 
 | Step | Where | Status |
 | --- | --- | --- |
-| `uv sync` resolves `hf-libero` + torch on Python 3.11 | ARC tc2 login node | pending |
-| `import libero`, list suites | ARC | pending |
-| `OffScreenRenderEnv` creates, renders 128×128 with `MUJOCO_GL=egl`, pose keys present | ARC | pending |
-| Dataset download for one suite, HDF5 keys recorded | ARC scratch | pending |
+| `uv add hf-libero torch h5py imageio huggingface-hub "transformers>=4.40"` resolves on Python 3.11 | ARC tc2 login node | **done** 2026-10-01: 134 packages; hf-libero 0.1.4, robosuite 1.4.0, mujoco 3.8.1, torch 2.14.1, transformers 5.18.0, numpy 2.4.6, opencv-python 5.0.0.93, gymnasium 1.3.0. `.venv` is 6.9 GB (CUDA wheels). |
+| `import libero`, list suites | ARC compute node (Slurm job 7807781, tc261) | **done**: suites `libero_spatial, libero_object, libero_goal, libero_90, libero_10, libero_100`. On first env build hf-libero downloads its asset pack to `~/.cache/libero/assets` (410 MB). |
+| `import cv2` on a **login** node | tc2 | **fails**: SIGSEGV for opencv-python 4.x and 5.x alike; hard `ulimit -v` 8 GB cannot be raised. Everything that touches the env must run in a Slurm job. |
+| `OffScreenRenderEnv` creates, renders 128×128 with `MUJOCO_GL=egl`, pose keys present | ARC compute node (job 7807876, tc197, CPU-only `normal_q`) | **done**: `libero_10` task 0 builds, `init_states` shape (50, 123), 25 zero-action steps, `agentview_image` (128,128,3) uint8 mean 69.2 (non-blank), all `<obj>_pos/_quat/_to_robot0_eef_*` keys present for 10 objects, `obj_of_interest = ['alphabet_soup_1','tomato_sauce_1','basket_1']`. Step rate **6 Hz** with Mesa software EGL on a CPU node; expect much faster on a GPU partition (not measured). Script: `scripts/smoke_libero.sbatch`. |
+| Same, in jobs 7807781 and 7807848 | tc261, tc056 | **failed** with `RuntimeError: Caught an unknown exception!` from `MjSim.from_xml_string`. Cause: Slurm propagated the login node's 8 GB `ulimit -v` into the job (the job printed `ulimit -v: 8388608`). With torch + CUDA libraries mapped, MuJoCo's compile allocation failed. Fix: `#SBATCH --propagate=NONE` (job 7807876 printed `soft=unlimited hard=unlimited` and passed). `osmesa` is not an option: no `libOSMesa` on the nodes. |
+| Dataset download for one suite, HDF5 keys recorded | ARC scratch | **done**: `libero_10`, 10 files, 13 GB, keys in §4. |
 | Full 20-episode eval of a dummy/zero policy on one task | ARC compute node | pending |
+
+Three install gotchas that cost time and are now encoded in the repo:
+
+- Batch jobs inherit the login node's 8 GB `ulimit -v` unless the script sets
+  `#SBATCH --propagate=NONE`; without it MuJoCo model compilation fails with an opaque
+  `RuntimeError: Caught an unknown exception!` (*observed*, jobs 7807781/7807848 vs 7807876).
+
+- `hf-egl-probe` ships a pre-3.5 `CMakeLists.txt`; CMake 4.2 on ARC refuses it. `.envrc` exports
+  `CMAKE_POLICY_VERSION_MINIMUM=3.5` (*observed*: build fails without it, succeeds with it).
+- Without an explicit `transformers>=4.40`, uv resolved `tokenizers==0.10.3` from source, which no
+  longer compiles under current rustc (`casting &T to &mut T is undefined behavior`). The pin is in
+  `pyproject.toml` (*observed*).
