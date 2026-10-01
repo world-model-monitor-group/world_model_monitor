@@ -20,25 +20,43 @@ argument and citations.
 
 | Path | Purpose |
 | --- | --- |
-| `docs/libero_eval_setup.md` | How to install LIBERO, download datasets, and run the official success-rate evaluation. |
+| `docs/libero_eval_setup.md` | Install on ARC, datasets, the official success-rate protocol, metrics, and which observation keys carry ground-truth poses. |
 | `docs/pose_tracking_justification.md` | Why pose tracking is the monitoring signal, with cited evidence. |
 | `pose_tracking/` | Pose extraction and pose-error monitoring code (in progress). |
-| `pyproject.toml` | UV-managed project metadata and dependencies. |
+| `third_party/LIBERO` | Git submodule: official LIBERO source (reference / fork target). |
+| `third_party/LIBERO-PRO` | Git submodule: LIBERO-PRO perturbed evaluation suites. |
+| `pyproject.toml`, `uv.lock` | UV-managed dependencies. Runtime LIBERO comes from the `hf-libero` PyPI package. |
+| `.envrc` | direnv: scratch caches, headless `MUJOCO_GL=egl`, repo-local LIBERO config. |
 
-## Setup
+## Where it runs
 
-Python is managed with [uv](https://docs.astral.sh/uv/). Never use `pip` directly.
+**ARC (Tinkercliffs)** is the only supported target. The official LIBERO dependency pins do not
+build on macOS arm64 and the datasets are multi-GB; see `docs/libero_eval_setup.md` §2 for the
+measured incompatibilities. Do not `uv sync` on the Mac.
 
 ```bash
+ssh tc2
+git clone --recurse-submodules git@github.com:adamtrnguyen/world_model_monitor.git ~/Research/world_model_monitor
+cd ~/Research/world_model_monitor
+direnv allow
 uv sync
 ```
 
-LIBERO itself depends on robosuite and MuJoCo. Platform notes and the full install
-procedure are in `docs/libero_eval_setup.md`.
+Python is managed with [uv](https://docs.astral.sh/uv/). Never use `pip` directly.
+
+LIBERO's `import` calls `input()` on first run unless `$LIBERO_CONFIG_PATH/config.yaml` exists;
+`.envrc` points that at `.libero/` in the repo (gitignored). The exact file to write is in
+`docs/libero_eval_setup.md` §3.
+
+Login nodes cannot run the simulator: `import cv2` segfaults under their 8 GB virtual-memory
+hard limit. Run anything that touches the environment inside a Slurm job.
 
 ## Status
 
 - [x] GitHub repo
-- [ ] LIBERO evaluation setup (`docs/libero_eval_setup.md`)
+- [x] LIBERO + LIBERO-PRO submodules
+- [x] ARC environment resolves (`uv sync`, Python 3.11, hf-libero 0.1.4, mujoco 3.8.1, robosuite 1.4.0, torch 2.14.1)
+- [ ] Environment smoke test on a compute node (see verification log in `docs/libero_eval_setup.md` §8)
+- [ ] Dataset download to scratch
 - [ ] Pose-tracking justification (`docs/pose_tracking_justification.md`)
 - [ ] Pose-error monitor implementation
