@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+build/
+dist/
+
+# UV
+uv.lock.bak
+
+# Env / secrets
+.env
+.envrc.local
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Data, checkpoints, logs (LIBERO datasets are multi-GB)
+datasets/
+data/
+checkpoints/
+runs/
+wandb/
+outputs/
+*.hdf5
+*.h5
+*.ckpt
+*.pt
+*.pth
+*.npz
+*.mp4
+*.gif
+
+# Jupyter
+.ipynb_checkpoints/

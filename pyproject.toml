@@ -1,0 +1,6 @@
+[project]
+name = "world-model-monitor"
+version = "0.1.0"
+description = "Runtime monitoring of a learned world model on the LIBERO robot-manipulation benchmark via object and end-effector pose tracking"
+requires-python = ">=3.11"
+dependencies = []
