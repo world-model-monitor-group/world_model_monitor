@@ -4,13 +4,16 @@ version = "0.1.0"
 description = "Runtime monitoring of a learned world model on the LIBERO robot-manipulation benchmark via object and end-effector pose tracking"
 requires-python = ">=3.12"
 dependencies = [
+    "gym==0.26.2",
     "h5py>=3.16.0",
     "hf-libero>=0.1.4",
     "huggingface-hub>=1.33.0",
     "imageio>=2.38.0",
     "lerobot[libero]>=0.6.1",
+    "scikit-image>=0.26.0",
     "torch>=2.7",
     "transformers>=4.40",
+    "wand>=0.7.2",
 ]
 
 [dependency-groups]
