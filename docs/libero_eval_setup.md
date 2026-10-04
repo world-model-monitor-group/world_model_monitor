@@ -63,7 +63,8 @@ ssh tc2                                   # jump via h3_tail is in ~/.ssh/config
 cd ~/Research/world_model_monitor
 git submodule update --init               # LIBERO + LIBERO-PRO sources (~1.1 GB)
 direnv allow                              # .envrc: scratch caches, MUJOCO_GL=egl, LIBERO_CONFIG_PATH
-uv sync                                   # Python 3.11 (.python-version), deps from pyproject
+uv sync                                   # Python 3.12 (.python-version), deps from pyproject
+bash scripts/write_libero_config.sh       # .libero/config.yaml with absolute paths into this venv
 ```
 
 `.envrc` (*observed*, written this session) puts `UV_CACHE_DIR`, `HF_HOME`, `TORCH_HOME` and the
@@ -322,6 +323,48 @@ LIBERO-PRO (*observed*, `third_party/LIBERO-PRO`) keeps this format and adds sui
 `benchmark/__init__.py`, `benchmark/libero_suite_task_map.py`, `envs/objects/*`,
 `envs/regions/base_region_sampler.py`, `envs/utils.py` and `utils/*` (from `diff -rq`).
 
+## 7b. lerobot as the harness
+
+`lerobot[libero]` (PyPI 0.6.1, released 2026-08-03, *observed*) ships a gym wrapper
+`lerobot.envs.libero.LiberoEnv` over hf-libero's `OffScreenRenderEnv`, env configs registered as
+`libero` and `libero_plus` (*observed* in `src/lerobot/envs/configs.py` at tag v0.6.1), and the
+`lerobot-eval` CLI. Its docs recommend 10 episodes per task over the four standard suites with
+3 seeds (*observed*, `docs/source/libero.mdx`):
+
+```bash
+lerobot-eval --policy.path=<hf-id-or-local> --env.type=libero \
+  --env.task=libero_spatial,libero_object,libero_goal,libero_10 --eval.n_episodes=10
+```
+
+Facts that matter for the monitor (*observed* in `src/lerobot/envs/libero.py`, v0.5.2 checkout,
+same code at v0.6.1):
+
+- Constructor: `LiberoEnv(task_suite, task_id, task_suite_name, obs_type="pixels"|"pixels_agent_pos",
+  observation_width/height=256, init_states=True, num_steps_wait=10, is_libero_plus=False, ...)`.
+- Suites come from `libero.libero.benchmark.get_benchmark_dict()`, so any suite registered by the
+  installed `libero` package works. LIBERO-PRO / LIBERO-Plus suites need their `bddl_files` and
+  `init_files` dropped into the paths that `.libero/config.yaml` names.
+- `_format_raw_obs` keeps only `pixels` and `robot_state` (eef pos/quat/mat, joints, gripper).
+  **It drops every `<obj>_pos` / `<obj>_quat`.** Read them from `env._env.env._get_observations()`
+  (verified, job 7847827) or wrap `LiberoEnv` to attach them to `info`.
+- `obs_type="state"` raises: "The 'state' observation type is not supported in LiberoEnv."
+- The wrapper calls `torch.load(..., weights_only=False)` itself, so the torch ≥ 2.6 pickle change
+  does not bite here. hf-libero's own `benchmark.get_task_init_states` also worked on torch 2.14
+  and 2.11 in our smoke jobs.
+
+### LIBERO-VPro
+
+LIBERO-VPro (Li et al., 2026, <https://arxiv.org/abs/2609.24350>, *observed* abstract) perturbs the
+**visual evidence during closed-loop execution** along four dimensions: Visual Evidence Degradation,
+Camera Staleness, Visual Source Consistency, Task-Relevant Scene Variation (12 categories, 96
+settings, 3,296 task-condition cases). As of 2026-10-03 there is **no code release**: the GitHub
+repo `huiqiongli/LIBERO-VPro` is a static project website (*observed* README: "Static project
+page"), and the arXiv HTML contains no code link. So "setting up VPro" means implementing its
+perturbation families ourselves. Because they act on the observation stream, not on BDDL or init
+states, the natural place is a `gym.ObservationWrapper` around lerobot's `LiberoEnv` (degrade /
+delay / swap camera frames, and scene-variation suites via LIBERO-PRO-style BDDL edits). That
+keeps `lerobot-eval` unchanged and gives the monitor clean nominal-vs-perturbed pairs.
+
 ## 8. Verification log
 
 Filled in as steps are actually run. Do not mark a row done from memory.
@@ -334,6 +377,9 @@ Filled in as steps are actually run. Do not mark a row done from memory.
 | `OffScreenRenderEnv` creates, renders 128×128 with `MUJOCO_GL=egl`, pose keys present | ARC compute node (job 7807876, tc197, CPU-only `normal_q`) | **done**: `libero_10` task 0 builds, `init_states` shape (50, 123), 25 zero-action steps, `agentview_image` (128,128,3) uint8 mean 69.2 (non-blank), all `<obj>_pos/_quat/_to_robot0_eef_*` keys present for 10 objects, `obj_of_interest = ['alphabet_soup_1','tomato_sauce_1','basket_1']`. Step rate **6 Hz** with Mesa software EGL on a CPU node; expect much faster on a GPU partition (not measured). Script: `scripts/smoke_libero.sbatch`. |
 | Same, in jobs 7807781 and 7807848 | tc261, tc056 | **failed** with `RuntimeError: Caught an unknown exception!` from `MjSim.from_xml_string`. Cause: Slurm propagated the login node's 8 GB `ulimit -v` into the job (the job printed `ulimit -v: 8388608`). With torch + CUDA libraries mapped, MuJoCo's compile allocation failed. Fix: `#SBATCH --propagate=NONE` (job 7807876 printed `soft=unlimited hard=unlimited` and passed). `osmesa` is not an option: no `libOSMesa` on the nodes. |
 | Dataset download for one suite, HDF5 keys recorded | ARC scratch | **done**: `libero_10`, 10 files, 13 GB, keys in §4. |
+| `lerobot[libero]` 0.6.1 resolves alongside hf-libero | ARC | **done** 2026-10-03. Required bumping the project to **Python 3.12** (lerobot requires ≥3.12) and relaxing torch: lerobot caps `torch<2.12`, so with the old `torch>=2.14.1` pin uv silently picked **lerobot 0.3.2**, which predates the LIBERO wrapper. Final stack: lerobot 0.6.1, torch 2.11.0, torchvision 0.26.0, transformers 5.5.4, numpy 2.2.6, gymnasium 1.3.0, hf-libero 0.1.4, mujoco 3.8.1. |
+| lerobot `LiberoEnv` wrapper builds, resets to a benchmark init state, steps, and exposes poses underneath | ARC compute node (job 7847827, tc012) | **done**: `observation_space` keys `['pixels', 'robot_state']`, `pixels = {image: (128,128,3), image2: (128,128,3)}`, 5.2 Hz on CPU EGL. **Object poses are not in the gym observation**; `env._env.env._get_observations()` returns the raw robosuite dict with all 35 `*_pos`/`*_quat` keys. Script: `scripts/smoke_lerobot_libero.sbatch`. First attempt (job 7847802) failed because `.libero/config.yaml` still pointed at the `python3.11` site-packages after the bump; `scripts/write_libero_config.sh` regenerates it from the live venv. |
+| `pytest` (stdlib-only config regression tests, `tests/`) | ARC and Mac | **done**: 5 passed on both. |
 | Full 20-episode eval of a dummy/zero policy on one task | ARC compute node | pending |
 
 Three install gotchas that cost time and are now encoded in the repo:

@@ -40,7 +40,11 @@ git clone --recurse-submodules git@github.com:adamtrnguyen/world_model_monitor.g
 cd ~/Research/world_model_monitor
 direnv allow
 uv sync
+bash scripts/write_libero_config.sh   # rerun after any Python bump; paths are absolute
 ```
+
+Tests (`uv run pytest`) are stdlib-only regression checks on the cluster config; the simulator is
+exercised by the Slurm smoke scripts, not by pytest.
 
 Python is managed with [uv](https://docs.astral.sh/uv/). Never use `pip` directly.
 
@@ -55,7 +59,8 @@ hard limit. Run anything that touches the environment inside a Slurm job.
 
 - [x] GitHub repo
 - [x] LIBERO + LIBERO-PRO submodules
-- [x] ARC environment resolves (`uv sync`, Python 3.11, hf-libero 0.1.4, mujoco 3.8.1, robosuite 1.4.0, torch 2.14.1)
+- [x] ARC environment resolves (`uv sync`, Python 3.12, lerobot 0.6.1, hf-libero 0.1.4, mujoco 3.8.1, robosuite 1.4.0, torch 2.11.0)
+- [x] lerobot's `LiberoEnv` wrapper verified on a compute node (`scripts/smoke_lerobot_libero.sbatch`); object poses must be read from the underlying env, see `docs/libero_eval_setup.md` §7b
 - [x] Environment smoke test on a compute node (`scripts/smoke_libero.sbatch`; log in `docs/libero_eval_setup.md` §8)
 - [x] `libero_10` dataset on scratch (`/scratch/$USER/world_model_monitor/datasets/libero_10`, 13 GB)
 - [x] Pose-tracking justification (`docs/pose_tracking_justification.md`)
