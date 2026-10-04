@@ -4,3 +4,6 @@
 [submodule "third_party/LIBERO-PRO"]
 	path = third_party/LIBERO-PRO
 	url = https://github.com/Zxy-MLlab/LIBERO-PRO
+[submodule "third_party/LIBERO-plus"]
+	path = third_party/LIBERO-plus
+	url = https://github.com/sylvestf/LIBERO-plus
