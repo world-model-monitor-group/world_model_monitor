@@ -31,6 +31,12 @@ def test_sbatch_scripts_use_direnv_env_and_project_python():
         text = f.read_text()
         assert 'eval "$(direnv export bash)"' in text, f"{f.name} must load .envrc"
         assert ".venv/bin/python" in text, f"{f.name} must use the project venv"
+        # sbatch forwards the submitting shell's environment, including DIRENV_DIFF/DIRENV_WATCHES.
+        # With those present, `direnv export` inside the job is a no-op (job 7849137 had an empty
+        # PYTHONPATH and the LIBERO-plus toggle silently did nothing).
+        unset = text.find("unset DIRENV_DIR DIRENV_FILE DIRENV_DIFF DIRENV_WATCHES")
+        load = text.find('eval "$(direnv export bash)"')
+        assert 0 <= unset < load, f"{f.name} must unset DIRENV_* before loading .envrc"
 
 
 def test_pyproject_keeps_resolution_pins():

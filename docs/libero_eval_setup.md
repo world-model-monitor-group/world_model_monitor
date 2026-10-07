@@ -352,6 +352,36 @@ same code at v0.6.1):
   does not bite here. hf-libero's own `benchmark.get_task_init_states` also worked on torch 2.14
   and 2.11 in our smoke jobs.
 
+### LIBERO-plus (installed, opt-in)
+
+LIBERO-plus (Fei et al., <https://arxiv.org/abs/2510.13626>, code `sylvestf/LIBERO-plus`, *observed*)
+replaces the `libero` package with one whose four standard suites carry **2402 / 2518 / … tasks**
+across 7 perturbation categories (Background Textures, Camera Viewpoints, Language Instructions,
+Light Conditions, Objects Layout, Robot Initial States, Sensor Noise) with difficulty levels 1–5;
+the mapping is `libero/libero/benchmark/task_classification.json` (*observed*). Its README says to
+evaluate with `num_trials_per_task = 1` since each task is already a perturbed variant.
+
+How it is wired here (all *observed* on ARC, job 7849192):
+
+- Source: submodule `third_party/LIBERO-plus` @ `4976dc3` (2026-01-21). Assets (6.4 GB
+  `assets.zip` from HF dataset `Sylvest/LIBERO-plus`) are unpacked to
+  `third_party/LIBERO-plus/libero/libero/assets` (11 GB on disk) because LIBERO-plus resolves
+  textures package-relative, ignoring `config.yaml` (lerobot's `Dockerfile.benchmark.libero_plus`
+  says the same). That directory is excluded via the submodule's local `info/exclude`.
+- Package precedence: hf-libero's `libero` is a regular package and LIBERO-plus's is a namespace
+  package, so PYTHONPATH order alone cannot override it. `third_party/libero_plus_shim/libero/__init__.py`
+  is a regular package whose `__path__` points at the clone; with the shim first on PYTHONPATH,
+  `import libero` resolves there. No uninstalling.
+- Toggle: `WMM_LIBERO_VARIANT=plus` in `.envrc` sets PYTHONPATH, `LIBERO_CONFIG_PATH=.libero-plus`,
+  loads the `ImageMagick/7.1.2-7-GCCcore-14.3.0` module and `MAGICK_HOME` (LIBERO-plus's
+  `env_wrapper.py` imports `wand`). Write the config with
+  `WMM_LIBERO_VARIANT=plus bash scripts/write_libero_config.sh`.
+- Extra deps in `pyproject.toml`: `wand`, `scikit-image`, `gym==0.26.2` (its `venv.py` imports the
+  old `gym`; it builds and imports, with a deprecation banner).
+- lerobot: `LiberoEnv(..., is_libero_plus=True)` or `--env.type=libero_plus`. Smoke test
+  `scripts/smoke_libero_plus.sbatch` (pass `--export=ALL,WMM_TASK_ID=<n>` for a specific variant).
+- Standard LIBERO stays the default; the two variants never share a config directory.
+
 ### LIBERO-VPro
 
 LIBERO-VPro (Li et al., 2026, <https://arxiv.org/abs/2609.24350>, *observed* abstract) perturbs the
@@ -380,6 +410,7 @@ Filled in as steps are actually run. Do not mark a row done from memory.
 | `lerobot[libero]` 0.6.1 resolves alongside hf-libero | ARC | **done** 2026-10-03. Required bumping the project to **Python 3.12** (lerobot requires ≥3.12) and relaxing torch: lerobot caps `torch<2.12`, so with the old `torch>=2.14.1` pin uv silently picked **lerobot 0.3.2**, which predates the LIBERO wrapper. Final stack: lerobot 0.6.1, torch 2.11.0, torchvision 0.26.0, transformers 5.5.4, numpy 2.2.6, gymnasium 1.3.0, hf-libero 0.1.4, mujoco 3.8.1. |
 | lerobot `LiberoEnv` wrapper builds, resets to a benchmark init state, steps, and exposes poses underneath | ARC compute node (job 7847827, tc012) | **done**: `observation_space` keys `['pixels', 'robot_state']`, `pixels = {image: (128,128,3), image2: (128,128,3)}`, 5.2 Hz on CPU EGL. **Object poses are not in the gym observation**; `env._env.env._get_observations()` returns the raw robosuite dict with all 35 `*_pos`/`*_quat` keys. Script: `scripts/smoke_lerobot_libero.sbatch`. First attempt (job 7847802) failed because `.libero/config.yaml` still pointed at the `python3.11` site-packages after the bump; `scripts/write_libero_config.sh` regenerates it from the live venv. |
 | `pytest` (stdlib-only config regression tests, `tests/`) | ARC and Mac | **done**: 5 passed on both. |
+| LIBERO-plus via shim + lerobot wrapper (`is_libero_plus=True`), `libero_spatial` task 0 | ARC compute node (job 7849192, tc049) | **done** 2026-10-04: `libero` resolved to the clone, ImageMagick 7.1.2 via Wand, suite reports 2402 tasks, env renders 128×128 (mean 70.8), 4.3 Hz CPU EGL, 23 raw pose keys. First attempt (job 7849137) silently ran the *standard* variant: sbatch forwards the submitting shell's `DIRENV_DIFF`/`DIRENV_WATCHES`, so `direnv export` in the job was a no-op. All sbatch scripts now `unset DIRENV_*` first, and a test enforces it. |
 | Full 20-episode eval of a dummy/zero policy on one task | ARC compute node | pending |
 
 Three install gotchas that cost time and are now encoded in the repo:

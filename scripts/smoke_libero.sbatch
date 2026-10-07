@@ -14,6 +14,9 @@
 #SBATCH --output=/scratch/%u/world_model_monitor/logs/smoke_%j.out
 
 cd "$HOME/Research/world_model_monitor" || exit 1
+# Drop direnv state inherited from the submitting shell, or `direnv export` thinks .envrc is
+# already loaded and exports nothing (verified: job 7849137 ran with an empty PYTHONPATH).
+unset DIRENV_DIR DIRENV_FILE DIRENV_DIFF DIRENV_WATCHES
 eval "$(direnv export bash)"
 ulimit -v unlimited 2>/dev/null
 echo "node: $(hostname)  ulimit -v soft=$(ulimit -Sv) hard=$(ulimit -Hv)  MUJOCO_GL=$MUJOCO_GL"

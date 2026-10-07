@@ -25,6 +25,8 @@ argument and citations.
 | `pose_tracking/` | Pose extraction and pose-error monitoring code (in progress). |
 | `third_party/LIBERO` | Git submodule: official LIBERO source (reference / fork target). |
 | `third_party/LIBERO-PRO` | Git submodule: LIBERO-PRO perturbed evaluation suites. |
+| `third_party/LIBERO-plus` | Git submodule: LIBERO-plus (7 perturbation dimensions, ~10k task variants). Opt-in via `WMM_LIBERO_VARIANT=plus`; see `docs/libero_eval_setup.md` §7b. |
+| `third_party/libero_plus_shim` | One-file import shim that makes `import libero` resolve to LIBERO-plus without uninstalling hf-libero. |
 | `pyproject.toml`, `uv.lock` | UV-managed dependencies. Runtime LIBERO comes from the `hf-libero` PyPI package. |
 | `.envrc` | direnv: scratch caches, headless `MUJOCO_GL=egl`, repo-local LIBERO config. |
 
@@ -64,6 +66,7 @@ hard limit. Run anything that touches the environment inside a Slurm job.
 - [x] Environment smoke test on a compute node (`scripts/smoke_libero.sbatch`; log in `docs/libero_eval_setup.md` §8)
 - [x] `libero_10` dataset on scratch (`/scratch/$USER/world_model_monitor/datasets/libero_10`, 13 GB)
 - [x] Pose-tracking justification (`docs/pose_tracking_justification.md`)
+- [x] LIBERO-plus installed and verified on a compute node (`scripts/smoke_libero_plus.sbatch`); assets (11 GB) live in the submodule tree on ARC, not in git
 - [ ] 20-episode eval loop for an external policy / world model
 - [ ] Pose-error monitor implementation
 - [ ] Decide whether to fork LIBERO / LIBERO-PRO (needed only if we must patch env observables, e.g. fixture joints)
