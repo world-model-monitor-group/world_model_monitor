@@ -6,71 +6,64 @@ Runtime monitoring of a learned world model on the
 ## What this is
 
 A world model predicts how the scene will evolve under the robot's actions. This project
-builds a **monitor** that watches those predictions at runtime and flags when they diverge
-from reality, so a downstream controller can be stopped, re-planned, or handed to a fallback
-before the robot acts on a hallucinated future.
+builds a monitor that watches those predictions at runtime and flags when they diverge from
+reality, so a downstream controller can stop, re-plan, or hand off to a fallback before the
+robot acts on a hallucinated future.
 
-The monitoring signal is **object and end-effector pose**: the simulator (robosuite + MuJoCo)
-exposes ground-truth poses, so predicted vs. observed pose error is a cheap, interpretable
-per-step signal that does not require decoding images. See
-[`docs/pose_tracking_justification.md`](docs/pose_tracking_justification.md) for the
-argument and citations.
+The monitoring signal is object and end-effector pose: the simulator (robosuite + MuJoCo)
+exposes ground-truth poses, so predicted-vs-observed pose error is a cheap, interpretable
+per-step signal that does not require decoding images.
 
 ## Layout
 
 | Path | Purpose |
 | --- | --- |
-| `docs/libero_eval_setup.md` | Install on ARC, datasets, the official success-rate protocol, metrics, and which observation keys carry ground-truth poses. |
-| `docs/pose_tracking_justification.md` | Why pose tracking is the monitoring signal, with cited evidence. |
 | `pose_tracking/` | Pose extraction and pose-error monitoring code (in progress). |
-| `third_party/LIBERO` | Git submodule: official LIBERO source (reference / fork target). |
+| `scripts/` | Smoke tests and Slurm templates for the environment stack. |
+| `tests/` | Dependency-free regression checks on the cluster configuration. |
+| `third_party/LIBERO` | Git submodule: official LIBERO source. |
 | `third_party/LIBERO-PRO` | Git submodule: LIBERO-PRO perturbed evaluation suites. |
-| `third_party/LIBERO-plus` | Git submodule: LIBERO-plus (7 perturbation dimensions, ~10k task variants). Opt-in via `WMM_LIBERO_VARIANT=plus`; see `docs/libero_eval_setup.md` §7b. |
-| `third_party/libero_plus_shim` | One-file import shim that makes `import libero` resolve to LIBERO-plus without uninstalling hf-libero. |
-| `pyproject.toml`, `uv.lock` | UV-managed dependencies. Runtime LIBERO comes from the `hf-libero` PyPI package. |
-| `.envrc` | direnv: scratch caches, headless `MUJOCO_GL=egl`, repo-local LIBERO config. |
+| `third_party/LIBERO-plus` | Git submodule: LIBERO-plus (7 perturbation dimensions). Opt-in via `WMM_LIBERO_VARIANT=plus`. |
+| `third_party/libero_plus_shim` | Import shim so `import libero` resolves to LIBERO-plus without uninstalling hf-libero. |
+| `pyproject.toml`, `uv.lock` | UV-managed dependencies. Runtime LIBERO comes from the `hf-libero` package; the eval harness is `lerobot[libero]`. |
+| `.envrc` | direnv: scratch caches, headless `MUJOCO_GL=egl`, repo-local LIBERO config, variant toggle. |
 
-## Where it runs
-
-**ARC (Tinkercliffs)** is the only supported target. The official LIBERO dependency pins do not
-build on macOS arm64 and the datasets are multi-GB; see `docs/libero_eval_setup.md` §2 for the
-measured incompatibilities. Do not `uv sync` on the Mac.
+## Setup (ARC / Tinkercliffs)
 
 ```bash
-ssh tc2
 git clone --recurse-submodules git@github.com:adamtrnguyen/world_model_monitor.git ~/Research/world_model_monitor
 cd ~/Research/world_model_monitor
 direnv allow
 uv sync
-bash scripts/write_libero_config.sh   # rerun after any Python bump; paths are absolute
+bash scripts/write_libero_config.sh      # rerun after any Python bump; paths are absolute
+sbatch scripts/smoke_libero.sbatch       # verify the environment on a compute node
 ```
 
-Tests (`uv run pytest`) are stdlib-only regression checks on the cluster config; the simulator is
-exercised by the Slurm smoke scripts, not by pytest.
+Python is managed with [uv](https://docs.astral.sh/uv/). Do not use `pip` directly.
 
-Python is managed with [uv](https://docs.astral.sh/uv/). Never use `pip` directly.
+Notes:
+- Login nodes cannot run the simulator (`import cv2` segfaults under their 8 GB virtual-memory
+  limit). Run anything that touches the environment inside a Slurm job; the templates in
+  `scripts/` already set `--propagate=NONE` so that limit is not inherited.
+- LIBERO prompts interactively on first import unless `$LIBERO_CONFIG_PATH/config.yaml` exists;
+  `.envrc` points that at a gitignored directory and `scripts/write_libero_config.sh` writes it.
+- LIBERO-plus needs its 6.4 GB asset pack (HF dataset `Sylvest/LIBERO-plus`, `assets.zip`)
+  unpacked to `third_party/LIBERO-plus/libero/libero/assets`, plus the `ImageMagick` module,
+  which `.envrc` loads when `WMM_LIBERO_VARIANT=plus`.
+- Datasets live on scratch under `$WMM_SCRATCH/datasets` (`libero_10` is there). Scratch purges
+  by file mtime; treat it as rebuild input.
 
-LIBERO's `import` calls `input()` on first run unless `$LIBERO_CONFIG_PATH/config.yaml` exists;
-`.envrc` points that at `.libero/` in the repo (gitignored). The exact file to write is in
-`docs/libero_eval_setup.md` §3.
+## Evaluation protocol
 
-Login nodes cannot run the simulator: `import cv2` segfaults under their 8 GB virtual-memory
-hard limit. Run anything that touches the environment inside a Slurm job.
+Official LIBERO: 20 rollouts per task, 600 max steps, success = all BDDL goal predicates true.
+VLA-community (OpenVLA / openpi): 50 rollouts per task, suite-specific horizons
+(spatial 220, object 280, goal 300, libero_10 520), 3 seeds. lerobot: `lerobot-eval --env.type=libero`,
+10 episodes per task. Pick one and state it in every results table.
 
 ## Status
 
-- [x] GitHub repo
-- [x] LIBERO + LIBERO-PRO submodules
-- [x] ARC environment resolves (`uv sync`, Python 3.12, lerobot 0.6.1, hf-libero 0.1.4, mujoco 3.8.1, robosuite 1.4.0, torch 2.11.0)
-- [x] lerobot's `LiberoEnv` wrapper verified on a compute node (`scripts/smoke_lerobot_libero.sbatch`); object poses must be read from the underlying env, see `docs/libero_eval_setup.md` §7b
-- [x] Environment smoke test on a compute node (`scripts/smoke_libero.sbatch`; log in `docs/libero_eval_setup.md` §8)
-- [x] `libero_10` dataset on scratch (`/scratch/$USER/world_model_monitor/datasets/libero_10`, 13 GB)
-- [x] Pose-tracking justification (`docs/pose_tracking_justification.md`)
-- [x] LIBERO-plus installed and verified on a compute node (`scripts/smoke_libero_plus.sbatch`); assets (11 GB) live in the submodule tree on ARC, not in git
+- [x] Repo, submodules, ARC environment (Python 3.12, lerobot 0.6.1, hf-libero 0.1.4, mujoco 3.8.1)
+- [x] Environment and lerobot wrapper verified on a compute node; LIBERO-plus verified
 - [ ] 20-episode eval loop for an external policy / world model
 - [ ] Pose-error monitor implementation
-- [ ] Decide whether to fork LIBERO / LIBERO-PRO (needed only if we must patch env observables, e.g. fixture joints)
-
-Scripts: `scripts/smoke_libero.py` and `scripts/smoke_libero.sbatch`. Submit with
-`sbatch scripts/smoke_libero.sbatch`; it needs `--propagate=NONE` (already set) because batch
-jobs otherwise inherit the login node's 8 GB virtual-memory limit and MuJoCo fails to compile.
+- [ ] VPro-style observation perturbations (no upstream code release)
