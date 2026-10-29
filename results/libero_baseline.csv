@@ -1,0 +1,102 @@
+experiment,dataset,split,subject_type,subject,condition,group,cutoff_steps,metric,value,ci_low,ci_high,n,notes,run_id
+libero_baseline,libero,test,policy,smolvla,normal,all,,success_rate,0.9,0.595844,0.982124,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero,test,policy,smolvla,normal,lag=0.00s,,success_rate,0.9,0.595844,0.982124,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero,test,policy,smolvla,normal,all,,success_at_280,0.9,0.595844,0.982124,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,smolvla,B1.freeze_agent,all,,success_rate,0.0,0.0,0.27754,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,smolvla,B1.freeze_agent,all,,success_at_280,0.0,0.0,0.27754,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,smolvla,B1.freeze_agent,all,,drop,0.9,0.7,1.0,10,"paired bootstrap over (task, trial)",20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,smolvla,B1.freeze_agent,all,,flip_s_to_f,0.9,,,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,smolvla,B1.freeze_agent,all,,flip_f_to_s,0.0,,,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,smolvla,B1.delay5_agent,all,,success_rate,0.8,0.490157,0.943319,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,smolvla,B1.delay5_agent,all,,success_at_280,0.8,0.490157,0.943319,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,smolvla,B1.delay5_agent,all,,drop,0.1,0.0,0.3,10,"paired bootstrap over (task, trial)",20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,smolvla,B1.delay5_agent,all,,flip_s_to_f,0.1,,,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,smolvla,B1.delay5_agent,all,,flip_f_to_s,0.0,,,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,smolvla,B1.delay1_agent,all,,success_rate,1.0,0.72246,1.0,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,smolvla,B1.delay1_agent,all,,success_at_280,1.0,0.72246,1.0,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,smolvla,B1.delay1_agent,all,,drop,-0.1,-0.3,0.0,10,"paired bootstrap over (task, trial)",20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,smolvla,B1.delay1_agent,all,,flip_s_to_f,0.0,,,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,smolvla,B1.delay1_agent,all,,flip_f_to_s,0.1,,,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,smolvla,B1.delay0.5s_agent,all,,success_rate,0.5,0.23659,0.76341,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,smolvla,B1.delay0.5s_agent,all,,success_at_280,0.4,0.168178,0.68733,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,smolvla,B1.delay0.5s_agent,all,,drop,0.4,0.1,0.7,10,"paired bootstrap over (task, trial)",20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,smolvla,B1.delay0.5s_agent,all,,flip_s_to_f,0.4,,,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,smolvla,B1.delay0.5s_agent,all,,flip_f_to_s,0.0,,,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,smolvla,B1.delay2.5s_agent,all,,success_rate,0.0,0.0,0.27754,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,smolvla,B1.delay2.5s_agent,all,,success_at_280,0.0,0.0,0.27754,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,smolvla,B1.delay2.5s_agent,all,,drop,0.9,0.7,1.0,10,"paired bootstrap over (task, trial)",20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,smolvla,B1.delay2.5s_agent,all,,flip_s_to_f,0.9,,,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,smolvla,B1.delay2.5s_agent,all,,flip_f_to_s,0.0,,,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,smolvla,B1.freeze_both,all,,success_rate,0.0,0.0,0.27754,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,smolvla,B1.freeze_both,lag=freeze,,success_rate,0.0,0.0,0.27754,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,smolvla,B1.freeze_both,all,,success_at_280,0.0,0.0,0.27754,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,smolvla,B1.freeze_both,all,,drop,0.9,0.7,1.0,10,"paired bootstrap over (task, trial)",20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,smolvla,B1.freeze_both,lag=freeze,,drop,0.9,0.7,1.0,10,"paired bootstrap over (task, trial)",20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,smolvla,B1.freeze_both,all,,flip_s_to_f,0.9,,,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,smolvla,B1.freeze_both,all,,flip_f_to_s,0.0,,,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,smolvla,B1.delay5_both,all,,success_rate,0.4,0.168178,0.68733,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,smolvla,B1.delay5_both,lag=0.25s,,success_rate,0.4,0.168178,0.68733,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,smolvla,B1.delay5_both,all,,success_at_280,0.3,0.107789,0.603227,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,smolvla,B1.delay5_both,all,,drop,0.5,0.2,0.8,10,"paired bootstrap over (task, trial)",20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,smolvla,B1.delay5_both,lag=0.25s,,drop,0.5,0.2,0.8,10,"paired bootstrap over (task, trial)",20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,smolvla,B1.delay5_both,all,,flip_s_to_f,0.5,,,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,smolvla,B1.delay5_both,all,,flip_f_to_s,0.0,,,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,smolvla,B1.delay1_both,all,,success_rate,0.7,0.396773,0.892211,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,smolvla,B1.delay1_both,lag=0.05s,,success_rate,0.7,0.396773,0.892211,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,smolvla,B1.delay1_both,all,,success_at_280,0.7,0.396773,0.892211,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,smolvla,B1.delay1_both,all,,drop,0.2,0.0,0.5,10,"paired bootstrap over (task, trial)",20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,smolvla,B1.delay1_both,lag=0.05s,,drop,0.2,0.0,0.5,10,"paired bootstrap over (task, trial)",20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,smolvla,B1.delay1_both,all,,flip_s_to_f,0.2,,,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,smolvla,B1.delay1_both,all,,flip_f_to_s,0.0,,,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,smolvla,B1.delay0.5s_both,all,,success_rate,0.1,0.0178757,0.404156,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,smolvla,B1.delay0.5s_both,lag=0.50s,,success_rate,0.1,0.0178757,0.404156,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,smolvla,B1.delay0.5s_both,all,,success_at_280,0.1,0.0178757,0.404156,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,smolvla,B1.delay0.5s_both,all,,drop,0.8,0.5,1.0,10,"paired bootstrap over (task, trial)",20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,smolvla,B1.delay0.5s_both,lag=0.50s,,drop,0.8,0.5,1.0,10,"paired bootstrap over (task, trial)",20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,smolvla,B1.delay0.5s_both,all,,flip_s_to_f,0.8,,,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,smolvla,B1.delay0.5s_both,all,,flip_f_to_s,0.0,,,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,smolvla,B1.delay2.5s_both,all,,success_rate,0.0,0.0,0.27754,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,smolvla,B1.delay2.5s_both,lag=2.50s,,success_rate,0.0,0.0,0.27754,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,smolvla,B1.delay2.5s_both,all,,success_at_280,0.0,0.0,0.27754,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,smolvla,B1.delay2.5s_both,all,,drop,0.9,0.7,1.0,10,"paired bootstrap over (task, trial)",20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,smolvla,B1.delay2.5s_both,lag=2.50s,,drop,0.9,0.7,1.0,10,"paired bootstrap over (task, trial)",20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,smolvla,B1.delay2.5s_both,all,,flip_s_to_f,0.9,,,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,smolvla,B1.delay2.5s_both,all,,flip_f_to_s,0.0,,,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero,test,policy,openvla,normal,all,,success_rate,1.0,0.72246,1.0,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero,test,policy,openvla,normal,lag=0.00s,,success_rate,1.0,0.72246,1.0,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero,test,policy,openvla,normal,all,,success_at_280,0.9,0.595844,0.982124,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,openvla,B1.freeze_agent,all,,success_rate,0.0,0.0,0.27754,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,openvla,B1.freeze_agent,lag=freeze,,success_rate,0.0,0.0,0.27754,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,openvla,B1.freeze_agent,all,,success_at_280,0.0,0.0,0.27754,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,openvla,B1.freeze_agent,all,,drop,1.0,1.0,1.0,10,"paired bootstrap over (task, trial)",20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,openvla,B1.freeze_agent,lag=freeze,,drop,1.0,1.0,1.0,10,"paired bootstrap over (task, trial)",20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,openvla,B1.freeze_agent,all,,flip_s_to_f,1.0,,,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,openvla,B1.freeze_agent,all,,flip_f_to_s,0.0,,,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,openvla,B1.delay5_agent,all,,success_rate,0.1,0.0178757,0.404156,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,openvla,B1.delay5_agent,lag=0.25s,,success_rate,0.1,0.0178757,0.404156,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,openvla,B1.delay5_agent,all,,success_at_280,0.1,0.0178757,0.404156,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,openvla,B1.delay5_agent,all,,drop,0.9,0.7,1.0,10,"paired bootstrap over (task, trial)",20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,openvla,B1.delay5_agent,lag=0.25s,,drop,0.9,0.7,1.0,10,"paired bootstrap over (task, trial)",20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,openvla,B1.delay5_agent,all,,flip_s_to_f,0.9,,,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,openvla,B1.delay5_agent,all,,flip_f_to_s,0.0,,,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,openvla,B1.delay1_agent,all,,success_rate,0.9,0.595844,0.982124,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,openvla,B1.delay1_agent,lag=0.05s,,success_rate,0.9,0.595844,0.982124,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,openvla,B1.delay1_agent,all,,success_at_280,0.7,0.396773,0.892211,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,openvla,B1.delay1_agent,all,,drop,0.1,0.0,0.3,10,"paired bootstrap over (task, trial)",20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,openvla,B1.delay1_agent,lag=0.05s,,drop,0.1,0.0,0.3,10,"paired bootstrap over (task, trial)",20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,openvla,B1.delay1_agent,all,,flip_s_to_f,0.1,,,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,openvla,B1.delay1_agent,all,,flip_f_to_s,0.0,,,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,openvla,B1.delay0.5s_agent,all,,success_rate,0.0,0.0,0.27754,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,openvla,B1.delay0.5s_agent,lag=0.50s,,success_rate,0.0,0.0,0.27754,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,openvla,B1.delay0.5s_agent,all,,success_at_280,0.0,0.0,0.27754,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,openvla,B1.delay0.5s_agent,all,,drop,1.0,1.0,1.0,10,"paired bootstrap over (task, trial)",20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,openvla,B1.delay0.5s_agent,lag=0.50s,,drop,1.0,1.0,1.0,10,"paired bootstrap over (task, trial)",20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,openvla,B1.delay0.5s_agent,all,,flip_s_to_f,1.0,,,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,openvla,B1.delay0.5s_agent,all,,flip_f_to_s,0.0,,,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,openvla,B1.delay2.5s_agent,all,,success_rate,0.0,0.0,0.27754,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,openvla,B1.delay2.5s_agent,lag=2.50s,,success_rate,0.0,0.0,0.27754,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,openvla,B1.delay2.5s_agent,all,,success_at_280,0.0,0.0,0.27754,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,openvla,B1.delay2.5s_agent,all,,drop,1.0,1.0,1.0,10,"paired bootstrap over (task, trial)",20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,openvla,B1.delay2.5s_agent,lag=2.50s,,drop,1.0,1.0,1.0,10,"paired bootstrap over (task, trial)",20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,openvla,B1.delay2.5s_agent,all,,flip_s_to_f,1.0,,,10,,20261029-040101-libero_baseline-libero_object_b1
+libero_baseline,libero_vpro,test,policy,openvla,B1.delay2.5s_agent,all,,flip_f_to_s,0.0,,,10,,20261029-040101-libero_baseline-libero_object_b1
