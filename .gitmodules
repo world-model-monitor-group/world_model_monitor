@@ -1,9 +1,3 @@
-[submodule "third_party/LIBERO"]
-	path = third_party/LIBERO
-	url = https://github.com/Lifelong-Robot-Learning/LIBERO
-[submodule "third_party/LIBERO-PRO"]
-	path = third_party/LIBERO-PRO
-	url = https://github.com/Zxy-MLlab/LIBERO-PRO
-[submodule "third_party/LIBERO-plus"]
-	path = third_party/LIBERO-plus
-	url = https://github.com/sylvestf/LIBERO-plus
+[submodule "third_party/LIBERO-VPro"]
+	path = third_party/LIBERO-VPro
+	url = https://github.com/huiqiongli/LIBERO-VPro-Dataset
