@@ -1,0 +1,49 @@
+% generated from runs: 20261029-052742-foundation_pose-events
+\begin{table}[t]
+\small
+\caption{FoundationPose error by event type and source, frames 1--20 pooled. On agentview FoundationPose loses the object in 14\% of drop and 4--6\% of slip frames; the object term still alarms, as the drifting estimate disagrees with the end-effector motion. Ground-truth frame-0 mask and noise-free depth (privileged): an upper bound.}
+\label{tab:foundation_pose_accuracy_by_type}
+\begin{tabular}{llllll}
+\toprule
+ & Pos.\ med.\ (cm) & Pos.\ p90 (cm) & Displ.\ mean (cm) & Lost & Pos.\ $>$ 5\,cm \\
+Group &  &  &  &  &  \\
+\midrule
+agentview 256\,px, Grasp & 0.166 & 0.293 & 0.613 & 0.025 & 0.049 \\
+agentview 256\,px, Transport & 0.166 & 0.330 & 1.011 & 0.063 & 0.073 \\
+agentview 256\,px, Grasp w/o shift\_object & 0.159 & 0.256 & 0.114 & 0.000 & 0.000 \\
+agentview 256\,px, grasp: shift\_object & 0.211 & 10.401 & 2.887 & 0.142 & 0.272 \\
+agentview 256\,px, grasp: suppress\_close & 0.150 & 0.226 & 0.078 & 0.000 & 0.000 \\
+agentview 256\,px, grasp: natural & 0.163 & 0.264 & 0.123 & 0.000 & 0.000 \\
+agentview 256\,px, transport: drop & 0.177 & 11.309 & 2.185 & 0.141 & 0.165 \\
+agentview 256\,px, transport: slip & 0.161 & 0.310 & 0.953 & 0.061 & 0.069 \\
+agentview 256\,px, transport: natural & 0.165 & 0.230 & 0.090 & 0.000 & 0.000 \\
+agentview 512\,px, Grasp & 0.121 & 0.190 & 0.658 & 0.025 & 0.049 \\
+agentview 512\,px, Transport & 0.123 & 0.214 & 0.896 & 0.056 & 0.067 \\
+agentview 512\,px, Grasp w/o shift\_object & 0.116 & 0.177 & 0.062 & 0.000 & 0.000 \\
+agentview 512\,px, grasp: shift\_object & 0.153 & 10.857 & 3.376 & 0.142 & 0.272 \\
+agentview 512\,px, grasp: suppress\_close & 0.110 & 0.176 & 0.057 & 0.000 & 0.000 \\
+agentview 512\,px, grasp: natural & 0.117 & 0.178 & 0.063 & 0.000 & 0.000 \\
+agentview 512\,px, transport: drop & 0.132 & 10.514 & 2.064 & 0.136 & 0.164 \\
+agentview 512\,px, transport: slip & 0.123 & 0.194 & 0.753 & 0.045 & 0.052 \\
+agentview 512\,px, transport: natural & 0.116 & 0.172 & 0.050 & 0.000 & 0.000 \\
+wrist 256\,px, Grasp & 0.080 & 3.537 & 1.170 & 0.060 & 0.090 \\
+wrist 256\,px, Transport & 0.073 & 0.208 & 0.126 & 0.000 & 0.000 \\
+wrist 256\,px, Grasp w/o shift\_object & 0.068 & 0.225 & 0.101 & 0.000 & 0.000 \\
+wrist 256\,px, grasp: shift\_object & 5.038 & 15.718 & 6.041 & 0.333 & 0.503 \\
+wrist 256\,px, grasp: suppress\_close & 0.086 & 0.205 & 0.106 & 0.000 & 0.000 \\
+wrist 256\,px, grasp: natural & 0.065 & 0.232 & 0.100 & 0.000 & 0.000 \\
+wrist 256\,px, transport: drop & 0.073 & 0.204 & 0.127 & 0.000 & 0.000 \\
+wrist 256\,px, transport: slip & 0.066 & 0.163 & 0.162 & 0.000 & 0.000 \\
+wrist 256\,px, transport: natural & 0.082 & 0.236 & 0.094 & 0.000 & 0.000 \\
+wrist 512\,px, Grasp & 0.070 & 3.628 & 1.083 & 0.059 & 0.090 \\
+wrist 512\,px, Transport & 0.071 & 0.191 & 0.193 & 0.005 & 0.005 \\
+wrist 512\,px, Grasp w/o shift\_object & 0.062 & 0.171 & 0.080 & 0.000 & 0.000 \\
+wrist 512\,px, grasp: shift\_object & 5.085 & 13.800 & 5.650 & 0.328 & 0.503 \\
+wrist 512\,px, grasp: suppress\_close & 0.070 & 0.208 & 0.075 & 0.000 & 0.000 \\
+wrist 512\,px, grasp: natural & 0.060 & 0.162 & 0.082 & 0.000 & 0.000 \\
+wrist 512\,px, transport: drop & 0.067 & 0.162 & 0.145 & 0.000 & 0.000 \\
+wrist 512\,px, transport: slip & 0.068 & 0.233 & 0.352 & 0.016 & 0.016 \\
+wrist 512\,px, transport: natural & 0.079 & 0.200 & 0.103 & 0.000 & 0.000 \\
+\bottomrule
+\end{tabular}
+\end{table}

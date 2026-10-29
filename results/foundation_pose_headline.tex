@@ -1,0 +1,28 @@
+% generated from runs: 20261029-052742-foundation_pose-events
+\begin{table}[t]
+\small
+\caption{Monitor at 0.25\,s with FoundationPose object positions vs the ground-truth oracle, same events. False alarms on natural successes; held faults separate. Decision-ready = cutoff time + pose latency + scoring time. Ground-truth frame-0 mask and noise-free depth (privileged): an upper bound.}
+\label{tab:foundation_pose_headline}
+\begin{tabular}{llllllllllllllll}
+\toprule
+ &  & AUROC & Failure recall & False-alarm rate & Held-fault alarm rate & Accuracy & Failure precision & F1 & Decision-ready (s) & Time to detect, median (steps) & Time to detect, p25 (steps) & Time to detect, p75 (steps) & Detected by 1\,s & Any-alarm false-alarm rate, $\le$0.25\,s & Any-alarm false-alarm rate, $\le$1\,s \\
+Method & Group &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+\midrule
+\multirow[t]{4}{*}{FoundationPose, combined} & agentview 256\,px & 0.819 \scriptsize[0.749, 0.877] & 0.481 \scriptsize[0.387, 0.576] & 0.067 \scriptsize[0.033, 0.131] & 0.119 \scriptsize[0.052, 0.250] & 0.708 \scriptsize[0.643, 0.766] & 0.877 \scriptsize[0.768, 0.939] & 0.621 & 0.335 & 4.000 & 1.000 & 6.000 & 1.000 \scriptsize[0.964, 1.000] & 0.095 \scriptsize[0.053, 0.166] & 0.162 \scriptsize[0.104, 0.244] \\
+ & agentview 512\,px & 0.832 \scriptsize[0.767, 0.888] & 0.683 \scriptsize[0.588, 0.764] & 0.067 \scriptsize[0.033, 0.131] & 0.310 \scriptsize[0.191, 0.460] & 0.809 \scriptsize[0.750, 0.856] & 0.910 \scriptsize[0.826, 0.956] & 0.780 & 0.338 & 4.000 & 1.000 & 6.000 & 1.000 \scriptsize[0.964, 1.000] & 0.095 \scriptsize[0.053, 0.166] & 0.181 \scriptsize[0.119, 0.265] \\
+ & wrist 256\,px & 0.822 \scriptsize[0.754, 0.877] & 0.567 \scriptsize[0.471, 0.658] & 0.019 \scriptsize[0.005, 0.067] & 0.238 \scriptsize[0.135, 0.385] & 0.775 \scriptsize[0.714, 0.826] & 0.967 \scriptsize[0.888, 0.991] & 0.715 & 0.348 & 4.000 & 1.000 & 6.000 & 1.000 \scriptsize[0.964, 1.000] & 0.105 \scriptsize[0.060, 0.178] & 0.152 \scriptsize[0.096, 0.233] \\
+ & wrist 512\,px & 0.825 \scriptsize[0.762, 0.882] & 0.548 \scriptsize[0.452, 0.640] & 0.076 \scriptsize[0.039, 0.143] & 0.262 \scriptsize[0.153, 0.411] & 0.737 \scriptsize[0.673, 0.792] & 0.877 \scriptsize[0.775, 0.936] & 0.675 & 0.356 & 5.000 & 1.000 & 6.000 & 1.000 \scriptsize[0.964, 1.000] & 0.086 \scriptsize[0.046, 0.155] & 0.162 \scriptsize[0.104, 0.244] \\
+\cmidrule(l){1-16}
+\multirow[t]{4}{*}{FoundationPose, object term} & agentview 256\,px & 0.849 \scriptsize[0.797, 0.898] & 0.567 \scriptsize[0.471, 0.658] & 0.038 \scriptsize[0.015, 0.094] & 0.286 \scriptsize[0.172, 0.436] & 0.766 \scriptsize[0.704, 0.818] & 0.937 \scriptsize[0.848, 0.975] & 0.707 & 0.335 & 5.000 & 1.000 & 7.000 & 1.000 \scriptsize[0.964, 1.000] & 0.076 \scriptsize[0.039, 0.143] & 0.095 \scriptsize[0.053, 0.166] \\
+ & agentview 512\,px & 0.863 \scriptsize[0.812, 0.909] & 0.558 \scriptsize[0.462, 0.649] & 0.019 \scriptsize[0.005, 0.067] & 0.286 \scriptsize[0.172, 0.436] & 0.770 \scriptsize[0.709, 0.822] & 0.967 \scriptsize[0.886, 0.991] & 0.707 & 0.338 & 5.000 & 1.000 & 7.000 & 1.000 \scriptsize[0.964, 1.000] & 0.038 \scriptsize[0.015, 0.094] & 0.067 \scriptsize[0.033, 0.131] \\
+ & wrist 256\,px & 0.835 \scriptsize[0.777, 0.884] & 0.558 \scriptsize[0.462, 0.649] & 0.038 \scriptsize[0.015, 0.094] & 0.286 \scriptsize[0.172, 0.436] & 0.761 \scriptsize[0.699, 0.814] & 0.935 \scriptsize[0.846, 0.975] & 0.699 & 0.348 & 5.000 & 1.000 & 7.000 & 1.000 \scriptsize[0.964, 1.000] & 0.076 \scriptsize[0.039, 0.143] & 0.086 \scriptsize[0.046, 0.155] \\
+ & wrist 512\,px & 0.832 \scriptsize[0.773, 0.886] & 0.567 \scriptsize[0.471, 0.658] & 0.029 \scriptsize[0.010, 0.081] & 0.333 \scriptsize[0.210, 0.484] & 0.770 \scriptsize[0.709, 0.822] & 0.952 \scriptsize[0.867, 0.983] & 0.711 & 0.356 & 5.000 & 1.000 & 7.250 & 1.000 \scriptsize[0.964, 1.000] & 0.057 \scriptsize[0.026, 0.119] & 0.086 \scriptsize[0.046, 0.155] \\
+\cmidrule(l){1-16}
+Oracle, combined & same events & 0.832 \scriptsize[0.767, 0.889] & 0.702 \scriptsize[0.608, 0.781] & 0.086 \scriptsize[0.046, 0.155] & 0.333 \scriptsize[0.210, 0.484] & 0.809 \scriptsize[0.750, 0.856] & 0.890 \scriptsize[0.804, 0.941] & 0.785 & 0.250 & 2.000 & 1.000 & 6.000 & 1.000 \scriptsize[0.964, 1.000] & 0.095 \scriptsize[0.053, 0.166] & 0.162 \scriptsize[0.104, 0.244] \\
+\cmidrule(l){1-16}
+Oracle, object term & same events & 0.863 \scriptsize[0.812, 0.908] & 0.577 \scriptsize[0.481, 0.667] & 0.010 \scriptsize[0.002, 0.052] & 0.286 \scriptsize[0.172, 0.436] & 0.785 \scriptsize[0.724, 0.835] & 0.984 \scriptsize[0.913, 0.997] & 0.727 & 0.250 & 5.000 & 1.000 & 7.000 & 1.000 \scriptsize[0.964, 1.000] & 0.057 \scriptsize[0.026, 0.119] & 0.067 \scriptsize[0.033, 0.131] \\
+\cmidrule(l){1-16}
+Oracle, robot term & same events & 0.669 \scriptsize[0.589, 0.735] & 0.269 \scriptsize[0.193, 0.362] & 0.010 \scriptsize[0.002, 0.052] & 0.071 \scriptsize[0.025, 0.190] & 0.632 \scriptsize[0.564, 0.694] & 0.966 \scriptsize[0.828, 0.994] & 0.421 & 0.250 & 9.000 & 5.000 & 9.000 & 1.000 \scriptsize[0.964, 1.000] & 0.038 \scriptsize[0.015, 0.094] & 0.095 \scriptsize[0.053, 0.166] \\
+\bottomrule
+\end{tabular}
+\end{table}
