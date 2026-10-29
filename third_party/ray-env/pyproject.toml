@@ -1,0 +1,17 @@
+[project]
+name = "ray-env"
+version = "0.1.0"
+# The shared Ray cluster runs Python 3.11 + Ray 2.56.1; drivers and workers must match it.
+# lerobot >= 0.5 needs Python >= 3.12, so cluster.py runs each job in the main venv.
+requires-python = "==3.11.*"
+dependencies = [
+    "ray[default]==2.56.1",
+    "tqdm>=4.70.1",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+only-include = ["cluster.py"]
