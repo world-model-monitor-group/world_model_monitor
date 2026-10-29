@@ -9,11 +9,11 @@ Each cutoff is a separate offline query.  No frame after the requested cutoff is
 """
 
 import argparse
-import hashlib
 import json
 import os
 import platform
 
+from vlm_dataset import load_monitor_dataset
 from vlm_inputs import CROP_MODES, crop_recipe
 from vlm_specialists import (AHA_FRAMES, GUARDIAN_MODELS, GuardianMonitor,
                                  IFailSenseMonitor, guardian_prompt, ifailsense_prompt)
@@ -33,14 +33,7 @@ CODE_REVISIONS = {
 
 
 def _read_events(dataset_dir, limit):
-    dataset_path = os.path.join(dataset_dir, "dataset.jsonl")
-    with open(dataset_path) as stream:
-        events = [json.loads(line) for line in stream if line.strip()]
-    if limit:
-        events = events[:limit]
-    if not events:
-        raise SystemExit("dataset has no events")
-    return dataset_path, events
+    return load_monitor_dataset(dataset_dir, limit)
 
 
 def _required_frames(specialist, event, cutoff_steps):
@@ -94,7 +87,7 @@ def main():
     if args.specialist == "ifailsense" and args.crop_mode != "none":
         parser.error("I-FailSense uses its paper-native grid and does not support --crop_mode")
 
-    dataset_path, events = _read_events(args.dataset_dir, args.limit)
+    dataset_path, events, labels, dataset_sha256 = _read_events(args.dataset_dir, args.limit)
     _validate_images(args.specialist, events, args.dataset_dir, args.cutoff_steps, cameras)
 
     canonical_model = (GUARDIAN_MODELS[args.specialist] if args.specialist in GUARDIAN_MODELS
@@ -116,7 +109,7 @@ def main():
         input_recipe = "aha_calvin_2p_825x495_grid; future cells blank at early cutoffs"
     config = {
         "dataset": os.path.abspath(dataset_path),
-        "dataset_sha256": hashlib.sha256(open(dataset_path, "rb").read()).hexdigest(),
+        "dataset_sha256": dataset_sha256,
         "specialist": args.specialist,
         "model": canonical_model,
         "model_path": os.path.abspath(model_path) if os.path.exists(model_path) else model_path,
@@ -184,16 +177,17 @@ def main():
         for index, event in enumerate(todo, 1):
             output = monitor.classify(event, args.dataset_dir, args.cutoff_steps, cameras,
                                       crop_mode=args.crop_mode)
+            truth = labels[event["event_id"]]
             record = {
                 "event_id": event["event_id"],
                 "event_type": event["event_type"],
-                "source": event["source"],
-                "gt_label": event["label"],
+                "source": truth.get("source", ""),
+                "gt_label": truth["label"],
                 **output,
             }
             stream.write(json.dumps(record) + "\n")
             stream.flush()
-            print(f"[{index}/{len(todo)}] {event['event_id']} gt={event['label']} "
+            print(f"[{index}/{len(todo)}] {event['event_id']} gt={truth['label']} "
                   f"pred={output['classification']} parse_ok={output['parse_ok']} "
                   f"inference={output['inference_latency_ms']:.0f}ms "
                   f"total={output['total_latency_ms']:.0f}ms", flush=True)
@@ -201,5 +195,4 @@ def main():
 
 if __name__ == "__main__":
     main()
-
 

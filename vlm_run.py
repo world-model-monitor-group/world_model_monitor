@@ -1,8 +1,9 @@
 """
 vlm_run.py  (Milestones 3 + 6)
 
-Runs VLMMonitor over a frozen dataset (dataset.jsonl from extract_events.py) and logs one prediction
-per event. Ground truth is copied into the log for convenience but is never shown to the model.
+Runs VLMMonitor over a frozen dataset and logs one prediction per event.  It reads model inputs from
+inputs.jsonl and joins labels.jsonl only after inference; combined dataset.jsonl is a legacy fallback.
+Ground truth is copied into the log for convenience but is never shown to the model.
 Resumable: event_ids already present in the output file are skipped.
 
     python vlm_run.py --dataset_dir $WORK/events_v1 --variant A --out_dir $WORK/monitor_runs
@@ -15,12 +16,12 @@ Output: <out_dir>/<run_name>/predictions.jsonl and run_config.json
 """
 
 import argparse
-import hashlib
 import json
 import os
 import platform
 
 from vlm_inputs import CROP_MODES, crop_recipe
+from vlm_dataset import load_monitor_dataset
 from vlm_core import (DEFAULT_FRAMES, LABELS, MONITOR_MODES, PROMPT_VERSIONS, READOUTS,
                          RUNTIME_TEXT_OPTIONS, SCORE_AB_PREFIX, SCORE_AB_TEXT, SCORE_CHOICES, SCORE_PREFIX,
                          TEMPORAL_FRAMES, VLMMonitor, build_prompt, frames_for_cutoff, resolve_runtime_text,
@@ -97,12 +98,7 @@ def main():
                                  + ("" if args.dtype == "bfloat16" else f"_{args.dtype}"))
     run_dir = os.path.join(args.out_dir, run_name)
     os.makedirs(run_dir, exist_ok=True)
-    ds_path = os.path.join(args.dataset_dir, "dataset.jsonl")
-    events = [json.loads(l) for l in open(ds_path)]
-    if args.limit:
-        events = events[: args.limit]
-    if not events:
-        raise SystemExit("dataset has no events")
+    ds_path, events, labels, dataset_sha256 = load_monitor_dataset(args.dataset_dir, args.limit)
 
     def event_frames(event):
         if args.cutoff_steps:
@@ -120,7 +116,7 @@ def main():
                     raise SystemExit(f"{ev['event_id']}: missing requested image {key}")
 
     cfg = {"dataset": os.path.abspath(ds_path),
-           "dataset_sha256": hashlib.sha256(open(ds_path, "rb").read()).hexdigest(),
+           "dataset_sha256": dataset_sha256,
            "variant": args.variant, "prompt_version": args.prompt_version,
            "monitor_mode": args.monitor_mode, "cutoff_steps": args.cutoff_steps or None,
            "runtime_text": args.runtime_text, "runtime_check": runtime_check,
@@ -137,6 +133,7 @@ def main():
                            if args.readout == "score" else None,
            "score_choice_map": ({choice: label for label, choice in SCORE_AB_TEXT.items()}
                                 if args.readout == "score" and args.score_choices == "ab" else None),
+           "ground_truth_exposed_to_model": False,
            "exploratory": args.exploratory,
            "system_prompt": system_prompt(args.prompt_version, args.monitor_mode),
            "example_prompt": build_prompt(events[0], args.variant, args.prompt_version, args.monitor_mode,
@@ -179,16 +176,15 @@ def main():
                                    runtime_text=args.runtime_text, image_upscale=args.image_upscale,
                                    readout=args.readout, score_choices=args.score_choices,
                                    crop_mode=args.crop_mode)
-            rec = {"event_id": ev["event_id"], "event_type": ev["event_type"], "source": ev["source"],
-                   "gt_label": ev["label"], **out}
+            truth = labels[ev["event_id"]]
+            rec = {"event_id": ev["event_id"], "event_type": ev["event_type"],
+                   "source": truth.get("source", ""), "gt_label": truth["label"], **out}
             f.write(json.dumps(rec) + "\n")
             f.flush()
-            print(f"[{i + 1}/{len(todo)}] {ev['event_id']} gt={ev['label']} pred={out['classification']} "
+            print(f"[{i + 1}/{len(todo)}] {ev['event_id']} gt={truth['label']} pred={out['classification']} "
                   f"conf={out['confidence']:.2f} parse_ok={out['parse_ok']} "
                   f"gen={out['generation_latency_ms']:.0f}ms total={out['total_latency_ms']:.0f}ms")
 
 
 if __name__ == "__main__":
     main()
-
-

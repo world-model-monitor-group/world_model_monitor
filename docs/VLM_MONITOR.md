@@ -32,9 +32,11 @@ The datasets are similar in intent but not identical:
   rollouts and applies the same grasp-label rule, but its attempts come from the repository's own
   baseline runs and are not the exact same 69 examples.
 
-For a strict monitor-vs-monitor comparison, every monitor should eventually be run on one frozen
-event manifest.  The current files should be described as aligned preliminary experiments, not as a
-paired comparison on identical events.
+For a strict monitor-vs-monitor comparison, run the VLMs on `data/events`.  The code now enforces a
+single frozen event manifest: inference reads `inputs.jsonl` without outcomes, while scoring joins
+`labels.jsonl` and verifies that `poses.jsonl` contains exactly the same event IDs.  Until those new
+GPU runs finish, the tracked `events_v1` numbers below remain aligned preliminary experiments rather
+than a paired numerical comparison.
 
 The shared VLM archive SHA-256 is
 `d3f73129aff041d1322c08ed18cad2c22da795ac7f3c24fc9dd681b67c10ebb9`.
@@ -99,3 +101,18 @@ tradeoff, and none currently provides both an early response and a usable false-
 
 Raw images, checkpoints and prediction logs remain untracked under `data/` and `outputs/`.  The
 compact confirmed metrics are tracked in `results/vlm_monitor.csv`.
+
+## Running the paired comparison
+
+Generate `data/events` once with `gen_events.py`, then run each VLM at cutoffs 5, 10 and 20 using
+`--dataset_dir data/events`.  Use full agent+wrist images for the primary result; the post-hoc fixed
+crop is not the primary comparison.  Finally pass all prediction directories to:
+
+```bash
+python vlm_results.py data/events outputs/vlm_common/* --tag paired_events
+```
+
+The importer uses natural SUCCESS events as negatives, reports injected faults that still succeeded
+as `held_fault_alarm_rate`, reports grasp and transport separately, and includes model processing in
+the one-second actionable-alarm calculation.  A missing or extra event in any VLM log causes a hard
+error rather than a silently unpaired comparison.

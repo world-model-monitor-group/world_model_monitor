@@ -56,6 +56,25 @@ Repeat with cutoffs 10 and 20 (0.5 and 1.0 s).  `vlm_run_specialist.py --help` d
 I-FailSense checkout/checkpoint arguments.  The tracked `results/vlm_monitor.*` files contain the
 confirmed Nexus runs; see `docs/VLM_MONITOR.md` for protocol, limitations and interpretation.
 
+For a paired monitor comparison, use `data/events` instead of `data/events_v1`.  `gen_events.py`
+already writes the same exact grasp/transport events in both the pose-monitor and VLM formats.  The
+VLM loaders read `inputs.jsonl` only during inference and join `labels.jsonl` afterward:
+
+```bash
+COMMON_OUT=outputs/vlm_common
+for K in 5 10 20; do
+  python vlm_run.py --dataset_dir data/events --variant B --cameras agentview,wrist \
+    --cutoff_steps "$K" --out_dir "$COMMON_OUT" --run_name "qwen_common_t$(printf '%02d' "$K")"
+  python vlm_run_specialist.py --dataset_dir data/events --specialist guardian-thinking \
+    --cameras agentview,wrist --cutoff_steps "$K" --out_dir "$COMMON_OUT"
+done
+python vlm_results.py data/events "$COMMON_OUT"/* --tag paired_events
+```
+
+These runs are directly paired with `oracle.py` and `foundation_pose.py`: identical event IDs,
+images, labels and cutoffs.  The importer refuses to score the run if the input, label, pose and
+prediction ID sets differ.
+
 Each deliverable writes `results/<script>.csv` (every number in its tables), `results/<script>_*.tex`
 and `results/<script>_numbers.tex` (`\res{...}` macros). Raw runs go to `outputs/<script>/<run_id>/`.
 

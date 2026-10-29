@@ -102,12 +102,19 @@ This is the VLM branch proposed in the group plan.  Unlike the oracle and Founda
 the VLM receives no simulator pose, contact, lift, source/injection name, or ground-truth label.  It
 receives the task/subtask text plus agent and wrist images before the grasp and at exactly one cutoff.
 
-`events_v1` is not the scripted `data/events` dataset above.  It is a frozen 69-event development set
+The original `events_v1` benchmark is not the scripted `data/events` dataset above.  It is a frozen 69-event development set
 (34 SUCCESS, 35 FAILURE) extracted from OpenVLA rollouts on LIBERO-Object tasks 0--2.  The 90 source
 episodes use the same ten initial states under natural, suppress-close and shift-object conditions.
 Labels use simulator contact, lift and object-with-gripper motion over the 20-step grasp window.  The
-dataset was stratified after extraction and prompt/crop choices were later revised on it, so results
+dataset was stratified after extraction and prompt/crop choices were later revised on it, so its results
 must be reported as development/exploratory rather than a clean held-out test.
+
+For the paired comparison, VLMs instead run directly on `data/events`.  `inputs.jsonl`,
+`labels.jsonl` and `poses.jsonl` must have identical event-ID sets.  Model inference reads only
+`inputs.jsonl`; ground truth and source are joined after the prediction is produced.  This makes the
+VLM, oracle and FoundationPose results use exactly the same physical events rather than merely similar
+LIBERO tasks.  Because the VLM prompt was developed on `events_v1`, unmodified full-frame evaluation
+on `data/events` is a held-out transfer test.
 
 Monitors:
 
@@ -119,5 +126,7 @@ Monitors:
 Each cutoff 5 / 10 / 20 steps is an independent query and never reads a later frame.  Metrics match
 the other monitor deliverables: accuracy, precision, failure recall, F1, false-alarm rate, inference
 time and decision-ready time (observation cutoff + measured processing).  Operational recall counts
-only alarms actually available by the one-second deadline.  See `docs/VLM_MONITOR.md` and
+only alarms actually available by the one-second deadline.  On `data/events`, the primary negative
+class is natural SUCCESS, exactly as in `oracle.py`; injected faults that still succeed are reported
+separately as held faults.  See `docs/VLM_MONITOR.md` and
 `results/vlm_monitor.csv`.

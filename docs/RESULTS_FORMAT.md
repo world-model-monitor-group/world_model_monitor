@@ -38,7 +38,7 @@ produces.
 | `oracle_degraded` | `auroc`, `auroc_by_event_type` |
 | `foundation_pose` | `accuracy`, `accuracy_by_type`, `headline`, `by_event_type`, `by_source`, `label_sanity`, `degraded_subset` |
 | `oracle_rollouts` | `detection`, `any_alarm`, `by_setting`, `coverage`, `frame_baseline` |
-| `vlm_monitor` | `headline`, `operational` |
+| `vlm_monitor` | `headline`, `operational`, `by_event_type` |
 
 ## run.json
 
