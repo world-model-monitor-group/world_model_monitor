@@ -40,4 +40,6 @@ outputs/
 
 # LIBERO per-machine path config (written by setup; contains absolute paths)
 .libero/
-.libero-plus/
+
+# Agent working notes (not shared)
+CLAUDE.md
