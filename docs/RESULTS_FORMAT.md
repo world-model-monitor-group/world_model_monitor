@@ -21,7 +21,8 @@ results/                            tracked; written only by the deliverable scr
 Experiments (= script names): `libero_baseline` (policy success, Normal vs LIBERO-VPro B1),
 `oracle` (monitor with ground-truth pose), `oracle_degraded` (monitor under pose noise / dropout /
 lag), `foundation_pose` (estimated vs ground-truth pose; monitor using estimated poses),
-`oracle_rollouts` (monitor on the policies' own grasp attempts).
+`oracle_rollouts` (monitor on the policies' own grasp attempts), and `vlm_monitor` (image-only VLM
+monitor logs imported by `vlm_results.py`).
 
 ## Tables
 
@@ -37,6 +38,7 @@ produces.
 | `oracle_degraded` | `auroc`, `auroc_by_event_type` |
 | `foundation_pose` | `accuracy`, `accuracy_by_type`, `headline`, `by_event_type`, `by_source`, `label_sanity`, `degraded_subset` |
 | `oracle_rollouts` | `detection`, `any_alarm`, `by_setting`, `coverage`, `frame_baseline` |
+| `vlm_monitor` | `headline`, `operational` |
 
 ## run.json
 

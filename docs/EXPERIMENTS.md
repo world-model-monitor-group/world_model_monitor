@@ -11,6 +11,7 @@ One script per deliverable (steps A–F in `README.md`). Each writes `results/<s
 | `oracle_degraded.py` | 2b. monitor under pose noise, dropout, lag | `data/events` |
 | `foundation_pose.py` | 2c. FoundationPose pose error; monitor with its poses | `data/events` renders |
 | `oracle_rollouts.py` | 3. monitor on the policies' own grasps | deliverable 1's state logs |
+| `vlm_run.py`, `vlm_run_specialist.py` | 4. image-only VLM monitors | external frozen `data/events_v1` |
 
 ## 1. `libero_baseline.py` — does camera staleness break frozen VLAs?
 
@@ -94,3 +95,29 @@ episode-level recall; false-alarm episode rate).
 Reference baselines: a frame-repeat check (alarms on a repeated policy-fed frame: catches
 freeze, misses delay after its initial hold); a check of frame capture times would catch every B1 setting. The
 monitor targets the failures those checks cannot see.
+
+## 4. VLM monitors — can images alone reveal the mismatch early enough?
+
+This is the VLM branch proposed in the group plan.  Unlike the oracle and FoundationPose monitors,
+the VLM receives no simulator pose, contact, lift, source/injection name, or ground-truth label.  It
+receives the task/subtask text plus agent and wrist images before the grasp and at exactly one cutoff.
+
+`events_v1` is not the scripted `data/events` dataset above.  It is a frozen 69-event development set
+(34 SUCCESS, 35 FAILURE) extracted from OpenVLA rollouts on LIBERO-Object tasks 0--2.  The 90 source
+episodes use the same ten initial states under natural, suppress-close and shift-object conditions.
+Labels use simulator contact, lift and object-with-gripper motion over the 20-step grasp window.  The
+dataset was stratified after extraction and prompt/crop choices were later revised on it, so results
+must be reported as development/exploratory rather than a clean held-out test.
+
+Monitors:
+
+- `qwen2.5-vl-7b`: general zero-shot Qwen2.5-VL-7B-Instruct with an action-effect prompt;
+- `guardian-vanilla` and `guardian-thinking`: paper-native Guardian-FailCot execution-verification
+  prompts and fine-tuned adapters;
+- `ifailsense`: paper-native I-FailSense CALVIN two-camera classifier/voting input.
+
+Each cutoff 5 / 10 / 20 steps is an independent query and never reads a later frame.  Metrics match
+the other monitor deliverables: accuracy, precision, failure recall, F1, false-alarm rate, inference
+time and decision-ready time (observation cutoff + measured processing).  Operational recall counts
+only alarms actually available by the one-second deadline.  See `docs/VLM_MONITOR.md` and
+`results/vlm_monitor.csv`.

@@ -1,8 +1,9 @@
 # world_model_monitor
 
 Frozen vision-language-action policies (SmolVLA, OpenVLA) on LIBERO-Object, with and without
-LIBERO-VPro camera staleness, and an action–effect monitor that flags when a grasp did not have its
-expected effect on the object.
+LIBERO-VPro camera staleness, and external action–effect monitors that flag when a grasp did not have
+its expected effect.  The monitors include simulator-pose and FoundationPose baselines plus VLM
+observers (Qwen2.5-VL, Guardian-FailCot and I-FailSense).
 
 ## Setup
 
@@ -37,6 +38,24 @@ within 0.014, false-alarm rate within 0.035).
 | E | `foundation_pose.py` | `results/foundation_pose.*` — FoundationPose error; monitor with its poses | A |
 | F | `oracle_rollouts.py` | `results/oracle_rollouts.*` — monitor on the policies' own grasps | B |
 
+The VLM deliverable uses the separately frozen `events_v1` benchmark rather than `data/events`, so it
+is not part of `reproduce.sh` (which must run without external data).  Put the 69-event archive at
+`data/events_v1/` and verify its published archive SHA-256
+`d3f73129aff041d1322c08ed18cad2c22da795ac7f3c24fc9dd681b67c10ebb9`.  Then run Qwen or a specialist
+at the three observation cutoffs and import their logs into the common results schema:
+
+```bash
+python vlm_run.py --dataset_dir data/events_v1 --variant B --cameras agentview,wrist \
+  --cutoff_steps 5 --out_dir outputs/vlm --run_name qwen7b_direct_agent_wrist_t05
+python vlm_run_specialist.py --dataset_dir data/events_v1 --specialist guardian-thinking \
+  --cameras agentview,wrist --cutoff_steps 5 --out_dir outputs/vlm
+python vlm_results.py data/events_v1 outputs/vlm/*
+```
+
+Repeat with cutoffs 10 and 20 (0.5 and 1.0 s).  `vlm_run_specialist.py --help` documents the pinned
+I-FailSense checkout/checkpoint arguments.  The tracked `results/vlm_monitor.*` files contain the
+confirmed Nexus runs; see `docs/VLM_MONITOR.md` for protocol, limitations and interpretation.
+
 Each deliverable writes `results/<script>.csv` (every number in its tables), `results/<script>_*.tex`
 and `results/<script>_numbers.tex` (`\res{...}` macros). Raw runs go to `outputs/<script>/<run_id>/`.
 
@@ -44,8 +63,9 @@ and `results/<script>_numbers.tex` (`\res{...}` macros). Raw runs go to `outputs
 
 | Path | |
 |---|---|
-| `*.py` | the six scripts above, plus `vla.py` (policy rollouts with LIBERO-VPro), `openvla_server.py`, `state.py`, `results.py` |
+| `*.py` | the six scripts above, VLM inference/evaluation scripts, plus shared policy/state/results helpers |
 | `docs/EXPERIMENTS.md` | what each deliverable measures and how |
 | `docs/RESULTS_FORMAT.md` | file formats of `outputs/` and `results/` |
+| `docs/VLM_MONITOR.md` | VLM benchmark, models, prompts and confirmed results |
 | `third_party/LIBERO-VPro` | LIBERO-VPro, unmodified |
 | `third_party/openvla-env`, `third_party/ray-env` | the OpenVLA and Ray environments |
