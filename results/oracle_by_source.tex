@@ -1,0 +1,36 @@
+% generated from runs: 20261029-052205-oracle-events
+\begin{table}[t]
+\small
+\caption{Oracle monitor at 0.25\,s by event type and source.}
+\label{tab:oracle_by_source}
+\begin{tabular}{lllll}
+\toprule
+ &  & Failure recall & False-alarm rate & Held-fault alarm rate \\
+Group & Method &  &  &  \\
+\midrule
+\multirow[t]{3}{*}{grasp: shift\_object} & Oracle, combined & 1.000 & -- & -- \\
+ & Oracle, object term & 1.000 & -- & -- \\
+ & Oracle, robot term & 0.000 & -- & -- \\
+\cmidrule(l){1-5}
+\multirow[t]{3}{*}{grasp: suppress\_close} & Oracle, combined & 1.000 & -- & -- \\
+ & Oracle, object term & 0.176 & -- & -- \\
+ & Oracle, robot term & 1.000 & -- & -- \\
+\cmidrule(l){1-5}
+\multirow[t]{3}{*}{grasp: natural} & Oracle, combined & 0.529 & 0.062 & -- \\
+ & Oracle, object term & 0.529 & 0.021 & -- \\
+ & Oracle, robot term & 0.000 & 0.000 & -- \\
+\cmidrule(l){1-5}
+\multirow[t]{3}{*}{transport: drop} & Oracle, combined & 0.361 & -- & 0.000 \\
+ & Oracle, object term & 0.389 & -- & 0.000 \\
+ & Oracle, robot term & 0.000 & -- & 0.000 \\
+\cmidrule(l){1-5}
+\multirow[t]{3}{*}{transport: slip} & Oracle, combined & 1.000 & -- & 0.452 \\
+ & Oracle, object term & 1.000 & -- & 0.387 \\
+ & Oracle, robot term & 0.688 & -- & 0.097 \\
+\cmidrule(l){1-5}
+\multirow[t]{3}{*}{transport: natural} & Oracle, combined & -- & 0.105 & -- \\
+ & Oracle, object term & -- & 0.000 & -- \\
+ & Oracle, robot term & -- & 0.018 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}

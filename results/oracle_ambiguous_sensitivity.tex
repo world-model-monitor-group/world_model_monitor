@@ -1,0 +1,20 @@
+% generated from runs: 20261029-052205-oracle-events
+\begin{table}[t]
+\small
+\caption{Oracle monitor at 0.25\,s: extra rows scoring AMBIGUOUS as FAILURE / SUCCESS.}
+\label{tab:oracle_ambiguous_sensitivity}
+\begin{tabular}{lllll}
+\toprule
+ &  & AUROC & Failure recall & False-alarm rate \\
+Condition & Method &  &  &  \\
+\midrule
+\multirow[t]{3}{*}{AMBIGUOUS as FAILURE} & Oracle, combined & 0.841 & 0.705 & 0.086 \\
+ & Oracle, object term & 0.859 & 0.596 & 0.010 \\
+ & Oracle, robot term & 0.621 & 0.205 & 0.010 \\
+\cmidrule(l){1-5}
+\multirow[t]{3}{*}{AMBIGUOUS as SUCCESS} & Oracle, combined & 0.811 & 0.452 & 0.008 \\
+ & Oracle, object term & 0.834 & 0.471 & 0.025 \\
+ & Oracle, robot term & 0.666 & 0.269 & 0.017 \\
+\bottomrule
+\end{tabular}
+\end{table}

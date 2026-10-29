@@ -1,0 +1,16 @@
+% generated from runs: 20261029-052205-oracle-events
+\begin{table}[t]
+\small
+\caption{Oracle monitor at 0.25\,s. False alarms on natural successes; held faults separate. Conformal thresholds (n = 22--33): $\le$5\% expected false-alarm rate per single check.}
+\label{tab:oracle_headline}
+\begin{tabular}{lllllllllllllll}
+\toprule
+ & AUROC & Failure recall & False-alarm rate & Accuracy & Decision-ready (s) & Detected by 1\,s & Any-alarm false-alarm rate, $\le$1\,s & Any-alarm false-alarm rate, $\le$0.25\,s & Failure precision & F1 & Held-fault alarm rate & Time to detect, median (steps) & Time to detect, p25 (steps) & Time to detect, p75 (steps) \\
+Method &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+\midrule
+Oracle, combined & 0.832 & 0.702 & 0.086 & 0.809 & 0.250 & 1.000 & 0.162 & 0.095 & 0.890 & 0.785 & 0.333 & 2.000 & 1.000 & 6.000 \\
+Oracle, object term & 0.863 & 0.577 & 0.010 & 0.785 & 0.250 & 1.000 & 0.067 & 0.057 & 0.984 & 0.727 & 0.286 & 5.000 & 1.000 & 7.000 \\
+Oracle, robot term & 0.669 & 0.269 & 0.010 & 0.632 & 0.250 & 1.000 & 0.095 & 0.038 & 0.966 & 0.421 & 0.071 & 9.000 & 5.000 & 9.000 \\
+\bottomrule
+\end{tabular}
+\end{table}

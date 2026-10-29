@@ -1,0 +1,24 @@
+% generated from runs: 20261029-052205-oracle-events
+\begin{table}[t]
+\small
+\caption{Oracle monitor at 0.25\,s by event type (thresholds pooled over all events). AMBIGUOUS events are excluded; extra rows scoring AMBIGUOUS as FAILURE / SUCCESS are reported separately.}
+\label{tab:oracle_by_event_type}
+\begin{tabular}{lllllll}
+\toprule
+ &  & AUROC & Failure recall & False-alarm rate & Held-fault alarm rate & Time to detect, median (steps) \\
+Group & Method &  &  &  &  &  \\
+\midrule
+\multirow[t]{3}{*}{Grasp} & Oracle, combined & 0.940 & 0.846 & 0.062 & -- & 1.000 \\
+ & Oracle, object term & 0.821 & 0.577 & 0.021 & -- & 1.000 \\
+ & Oracle, robot term & 0.686 & 0.327 & 0.000 & -- & 6.500 \\
+\cmidrule(l){1-7}
+\multirow[t]{3}{*}{Transport} & Oracle, combined & 0.745 & 0.558 & 0.105 & 0.333 & 5.000 \\
+ & Oracle, object term & 0.939 & 0.577 & 0.000 & 0.286 & 5.000 \\
+ & Oracle, robot term & 0.637 & 0.212 & 0.018 & 0.071 & 9.000 \\
+\cmidrule(l){1-7}
+\multirow[t]{3}{*}{Grasp w/o shift\_object} & Oracle, combined & 0.908 & 0.765 & 0.062 & -- & 1.000 \\
+ & Oracle, object term & 0.725 & 0.353 & 0.021 & -- & 6.500 \\
+ & Oracle, robot term & 0.757 & 0.500 & 0.000 & -- & 5.000 \\
+\bottomrule
+\end{tabular}
+\end{table}
