@@ -21,8 +21,9 @@ results/                            tracked; written only by the deliverable scr
 Experiments (= script names): `libero_baseline` (policy success, Normal vs LIBERO-VPro B1),
 `oracle` (monitor with ground-truth pose), `oracle_degraded` (monitor under pose noise / dropout /
 lag), `foundation_pose` (estimated vs ground-truth pose; monitor using estimated poses),
-`oracle_rollouts` (monitor on the policies' own grasp attempts), and `vlm_monitor` (image-only VLM
-monitor logs imported by `vlm_results.py`).
+`oracle_rollouts` (monitor on the policies' own grasp attempts), `vlm_monitor` (image-only VLM
+monitor logs imported by `vlm_results.py`), and `policy_monitor` (the policy's own predictions as the signal, on
+the same grasp attempts as `oracle_rollouts`).
 
 ## Tables
 
@@ -39,6 +40,7 @@ produces.
 | `foundation_pose` | `accuracy`, `accuracy_by_type`, `headline`, `by_event_type`, `by_source`, `label_sanity`, `degraded_subset` |
 | `oracle_rollouts` | `detection`, `any_alarm`, `by_setting`, `coverage`, `frame_baseline` |
 | `vlm_monitor` | `headline`, `operational`, `by_event_type` |
+| `policy_monitor` | `detection`, `any_alarm`, `by_setting`, `coverage` |
 
 ## run.json
 
@@ -79,7 +81,7 @@ One number per row. Columns, in this order:
 `episodes.csv` (libero_baseline): `policy, suite, task_id, trial, condition, category, success, steps,
 max_steps, replan_steps, wall_s, seed`
 
-`event_scores.csv` (oracle, oracle_degraded, foundation_pose, oracle_rollouts): `monitor, dataset, event_id, condition, cutoff_steps, score,
+`event_scores.csv` (oracle, oracle_degraded, foundation_pose, oracle_rollouts, policy_monitor): `monitor, dataset, event_id, condition, cutoff_steps, score,
 threshold, alarm, label, source, inference_s`
 
 `pose_errors.csv` (foundation_pose): `estimator, dataset, event_id, camera, resolution, step,

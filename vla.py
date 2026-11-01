@@ -328,12 +328,19 @@ class OpenVLAPolicy:
         pass
 
     def predict_chunk(self, obs: dict, task: str) -> list[np.ndarray]:
+        return self.predict_chunk_scores(obs, task, scores=False)[0]
+
+    def predict_chunk_scores(self, obs: dict, task: str, scores: bool = True):
+        """(actions, info). With scores, info holds OpenVLA's own uncertainty per action token (openvla_server.py:
+        entropy, action_std, top1_prob, action_mass, each a list of 7); the action is unchanged."""
         img = np.ascontiguousarray(obs["pixels"]["image"], np.uint8)
-        self._write(self.proc.stdin, {"cmd": "act", "task": task, "shape": list(img.shape)}, img.tobytes())
+        header = {"cmd": "act", "task": task, "shape": list(img.shape), **({"scores": True} if scores else {})}
+        self._write(self.proc.stdin, header, img.tobytes())
         reply, _ = self._read(self.proc.stdout)
         if reply is None:
             raise RuntimeError("openvla server died")
-        return [np.asarray(reply["action"], np.float32)]
+        info = {k: v for k, v in reply.items() if k != "action"}
+        return [np.asarray(reply["action"], np.float32)], info
 
     def close(self) -> None:
         try:

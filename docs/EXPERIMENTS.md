@@ -12,6 +12,7 @@ One script per deliverable (steps A–F in `README.md`). Each writes `results/<s
 | `foundation_pose.py` | 2c. FoundationPose pose error; monitor with its poses | `data/events` renders |
 | `oracle_rollouts.py` | 3. monitor on the policies' own grasps | deliverable 1's state logs |
 | `vlm_run.py`, `vlm_run_specialist.py` | 4. image-only VLM monitors | external frozen `data/events_v1` |
+| `policy_monitor.py` | 5. policy-based monitor on the policies' own grasps | deliverable 1's state logs (chunks, token entropy) |
 
 ## 1. `libero_baseline.py` — does camera staleness break frozen VLAs?
 
@@ -130,3 +131,38 @@ only alarms actually available by the one-second deadline.  On `data/events`, th
 class is natural SUCCESS, exactly as in `oracle.py`; injected faults that still succeed are reported
 separately as held faults.  See `docs/VLM_MONITOR.md` and
 `results/vlm_monitor.csv`.
+
+## 5. `policy_monitor.py` — can the policy's own predictions reveal the mismatch?
+
+The third monitor branch of the group plan: no pose, no second model. The monitor reads only what the frozen
+policy already computes and the robot's proprioception. `libero_baseline.py` logs, at every decision, SmolVLA's
+full 50-step action chunk (the rollout executes only its first action; the rest is the policy's forecast of what it
+will do next) and OpenVLA's action-token distributions (entropy and std per action dimension; `openvla_server.py`
+reproduces `predict_action` with `output_scores` and cross-checks it on the first call). `--no-chunk-log` turns
+this off; the executed actions are unchanged either way.
+
+Attempts, labels and event ids are exactly `oracle_rollouts.py`'s (same `episode()` extraction from the same
+state logs), so the policy monitor and the oracle on the policies' own grasps are paired attempt by attempt.
+Terms at cutoff k after the close at step j:
+
+| Term | Policies | Score |
+|---|---|---|
+| plan | SmolVLA | max over i ≤ k of ‖a_{j+i} − chunk_j[i]‖: the actions it took vs the plan it had at the close |
+| step | SmolVLA | max over i ≤ k of ‖a_{j+i} − chunk_{j+i−1}[1]‖: each action vs the previous decision's prediction of it |
+| entropy | OpenVLA | mean over steps 0..k and the 7 action tokens of the token entropy (nats) |
+| motion | both | ‖(eef_{j+k} − eef_j) − g · 0.05 m · Σ commanded deltas‖, g fitted on calibration successes |
+| combined | both | max over the policy's terms of term / τ_term |
+
+Scores are not comparable across policies, so thresholds are conformal per policy on its SUCCESS attempts
+(`oracle.conformal`, 95 %): `thresholds=cross-fitted` is the 2-fold cross-fitting of `oracle.py` pooled over
+settings (not held out across settings); `thresholds=normal` fits on the policy's Normal-setting successes and
+applies them to the camera-staleness settings (a transfer test: calibrate on clean rollouts, deploy under
+staleness). A policy with fewer than 8 calibration successes is not scored for that condition. Intervals
+resample episodes. Decision-ready time = cutoff + scoring time, plus the policy's own mean per-step inference time
+for plan, step and entropy (a_{j+k} is the action the policy chose from the observation at the cutoff; the time is
+spent anyway, the monitor adds no model); the motion term uses state only.
+
+Hypotheses the tables answer: under camera staleness the policy cannot see the mismatch, so plan and step should
+lose recall exactly where the pose monitor (`oracle_rollouts`, same attempts) does not; entropy may rise before
+the mismatch is visible at all; the motion term is expected to be weak on grasps (a light object does not
+change end-effector tracking) and is kept as the literal action-effect baseline.

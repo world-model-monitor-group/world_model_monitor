@@ -18,14 +18,15 @@ bash setup.sh
 
 ## Reproduce
 
-Run from the repo root. `bash reproduce.sh` runs steps A–F in order and keeps an existing `data/events/`;
+Run from the repo root. `bash reproduce.sh` runs steps A–G in order and keeps an existing `data/events/`;
 or run one step, with no arguments:
 
 ```bash
 uv run --no-sync --project third_party/ray-env python <script>.py
 ```
 
-Results are bit-reproducible on the same CPU and GPU type (the reported runs: Intel Xeon Platinum 8562Y+,
+Without the Ray cluster (a Colab GPU, a workstation) set `WMM_LOCAL=1` and the same commands run their jobs
+here, one at a time: `docs/COLAB.md`.  Results are bit-reproducible on the same CPU and GPU type (the reported runs: Intel Xeon Platinum 8562Y+,
 NVIDIA H200), timing columns aside, except `foundation_pose`: its GPU estimator varies run to run (AUROC
 within 0.014, false-alarm rate within 0.035).
 
@@ -37,6 +38,7 @@ within 0.014, false-alarm rate within 0.035).
 | D | `oracle_degraded.py` | `results/oracle_degraded.*` — monitor under pose noise, dropout, lag | A |
 | E | `foundation_pose.py` | `results/foundation_pose.*` — FoundationPose error; monitor with its poses | A |
 | F | `oracle_rollouts.py` | `results/oracle_rollouts.*` — monitor on the policies' own grasps | B |
+| G | `policy_monitor.py` | `results/policy_monitor.*` — the policy's own predictions as the monitor, same grasps as F | B |
 
 The VLM deliverable uses the separately frozen `events_v1` benchmark rather than `data/events`, so it
 is not part of `reproduce.sh` (which must run without external data).  Put the 69-event archive at
@@ -82,9 +84,11 @@ and `results/<script>_numbers.tex` (`\res{...}` macros). Raw runs go to `outputs
 
 | Path | |
 |---|---|
-| `*.py` | the six scripts above, VLM inference/evaluation scripts, plus shared policy/state/results helpers |
+| `*.py` | the seven scripts above, VLM inference/evaluation scripts, plus shared policy/state/results helpers |
 | `docs/EXPERIMENTS.md` | what each deliverable measures and how |
 | `docs/RESULTS_FORMAT.md` | file formats of `outputs/` and `results/` |
 | `docs/VLM_MONITOR.md` | VLM benchmark, models, prompts and confirmed results |
+| `docs/POLICY_MONITOR.md` | policy-based monitor: signals, what the state logs must contain, how to read it against F |
+| `docs/COLAB.md`, `docs/colab.ipynb` | running without the cluster (`WMM_LOCAL=1`, Google Colab) |
 | `third_party/LIBERO-VPro` | LIBERO-VPro, unmodified |
 | `third_party/openvla-env`, `third_party/ray-env` | the OpenVLA and Ray environments |

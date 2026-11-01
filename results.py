@@ -57,6 +57,30 @@ def _cell(value):
     return value
 
 
+LOCAL_ENV = "WMM_LOCAL"  # =1: the drivers run their jobs one after another here instead of on the Ray cluster
+
+
+def local_mode():
+    """True when WMM_LOCAL=1: a single machine without the shared Ray cluster (a Colab GPU, a workstation)."""
+    return os.environ.get(LOCAL_ENV, "") == "1"
+
+
+def run_local(jobs, log_dir):
+    """cluster.run_all without Ray: run each job {name: argv for the repo's python} in this interpreter's
+    environment, one at a time, output in <log_dir>/<name>.log. Returns [(name, returncode)] in order."""
+    log_dir = Path(log_dir)
+    log_dir.mkdir(parents=True, exist_ok=True)
+    done = []
+    for name, argv in jobs.items():
+        log = log_dir / f"{name}.log"
+        t0 = datetime.now()
+        with open(log, "w") as fh:
+            rc = subprocess.run([sys.executable, "-u", *argv], cwd=REPO, stdout=fh, stderr=subprocess.STDOUT).returncode
+        print(f"[local] {name}: rc={rc} in {(datetime.now() - t0).total_seconds():.0f} s, log {log}", flush=True)
+        done.append((name, rc))
+    return done
+
+
 def dataset_ref(name, path):
     """Identify a dataset by the hash of its SHA256SUMS (or labels.jsonl if there is none)."""
     path = Path(path)
