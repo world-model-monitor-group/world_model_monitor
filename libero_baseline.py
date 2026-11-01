@@ -12,9 +12,13 @@ outcomes), OpenVLA several (called per env); the episodes of each policy are dea
 trial-major and in the priority order of --settings (each argument is a comma-separated group), and
 a job stops starting episodes after --budget-s. A blank frame fails the episode as invalid (never a
 policy failure). Every env step logs ground-truth state (no extra rendering) to
-states/<policy>__<setting>__t<task>__r<trial>.npz, schema in run.json config.
+states/<policy>__<setting>__t<task>__r<trial>.npz, schema in run.json config. The log also keeps what the policy
+predicted and did not execute (policy_monitor.py's input): SmolVLA's full action chunk at every decision (the
+rollout executes only its first action) and OpenVLA's action-token uncertainty; neither changes the executed
+actions (`--no-chunk-log` turns this off).
 
     direnv exec . uv run --no-sync --project third_party/ray-env python libero_baseline.py [--trials 1]
+    WMM_LOCAL=1 uv run python libero_baseline.py ...       (no Ray: one process per policy, in sequence; docs/COLAB.md)
     python libero_baseline.py rollouts <run_dir> ...   (one Ray job; main venv)
     python libero_baseline.py check <out_dir>          (VPro selftest; batched N=1 vs vla.run_episode, log overhead)
     python libero_baseline.py report <run_dir>         (episodes -> metrics, results/libero_baseline*)
@@ -85,6 +89,12 @@ STATE_SCHEMA = {
     "src_agent": "(T,) int, policy decision whose agentview frame the policy saw at step k+1 (VPro)",
     "src_wrist": "(T,) int, same for the wrist view",
     "decision": "(T,) int, policy decision index in effect at step k+1",
+    "chunk": "(T, C, 7) the full post-processed action chunk of the decision in effect at step k+1 (C = chunk_size: "
+             "SmolVLA 50, OpenVLA 1); chunk[k, 0] == action[k] when n_action_steps = 1. Absent with --no-chunk-log",
+    "entropy": "(T, 7) OpenVLA: entropy (nats) of each action token's distribution over the 256 action bins at that "
+               "decision; NaN for SmolVLA. Absent with --no-chunk-log",
+    "action_std": "(T, 7) OpenVLA: std of the normalized action (bin centres in [-1, 1]) under that distribution; "
+                  "NaN for SmolVLA. Absent with --no-chunk-log",
 }
 
 TABLES = [
@@ -259,14 +269,14 @@ def _make_current(env):
 class Episode:
     """One LIBERO episode stepped from outside, matching vla.run_episode step for step."""
 
-    def __init__(self, key, policy, log_state):
+    def __init__(self, key, policy, log_state, log_chunks=True):
         import torch
 
         import vla
         from gen_events import collect_geoms
         from state import read_state
 
-        self.key, self.policy = key, policy
+        self.key, self.policy, self.log_chunks = key, policy, log_chunks
         self.name, (self.policy_name, self.setting, self.task, self.trial) = key_name(key), key
         self.t0 = time.time()
         self.max_steps = vla.VPRO_SUITE_MAX_STEPS[SUITE]
@@ -281,6 +291,7 @@ class Episode:
         # set_seed(seed * 1000 + trial), independent of which other envs share the batch
         self.noise = torch.Generator(device=getattr(policy, "device", "cpu")).manual_seed(SEED * 1000 + self.trial)
         self.pending, self.decision, self.steps, self.success, self.policy_s = [], -1, 0, False, 0.0
+        self.chunk = self.entropy = self.action_std = None  # the current decision's full chunk and uncertainty
         self.frames = hashlib.sha1()  # digest of the unperturbed agentview frames 0..20, to compare runs
         self.frames.update(self.obs["pixels"]["image"].tobytes())
         self.frame0 = self.frames.hexdigest()[:12]
@@ -291,7 +302,7 @@ class Episode:
             self.geoms = collect_geoms(self.env._env.env.sim, self.target)
             self.log = {k: [] for k in ("obj_pos", "obj_quat", "eef_pos", "gripper_qpos", "contact_finger1",
                                         "contact_finger2", "contact_any", "success", "action", "src_agent",
-                                        "src_wrist", "decision")}
+                                        "src_wrist", "decision", *(("chunk", "entropy", "action_std") if log_chunks else ()))}
             self._record()
 
     def _record(self):
@@ -317,6 +328,17 @@ class Episode:
             raise BlankFrame(f"{self.name}: blank frame at decision {self.decision} (std {std:.3f})")
         return dict(self.obs, pixels={"image": a_in, "image2": w_in})
 
+    def set_pending(self, actions, chunk=None, info=None):
+        """A new decision: the actions to execute, the full chunk they came from (default: the actions
+        themselves) and the policy's uncertainty info (openvla_server.py; default: NaN)."""
+        import numpy as np
+
+        self.pending = list(actions)
+        self.chunk = np.asarray(chunk if chunk is not None else np.stack(self.pending), np.float32)
+        info = info or {}
+        self.entropy = np.asarray(info.get("entropy", [np.nan] * 7), np.float32)
+        self.action_std = np.asarray(info.get("action_std", [np.nan] * 7), np.float32)
+
     def step(self):
         import numpy as np
 
@@ -332,6 +354,10 @@ class Episode:
             self.log["src_agent"].append(self.entries["agentview"]["source"])
             self.log["src_wrist"].append(self.entries["wrist"]["source"])
             self.log["decision"].append(self.decision)
+            if self.log_chunks:
+                self.log["chunk"].append(self.chunk)
+                self.log["entropy"].append(self.entropy)
+                self.log["action_std"].append(self.action_std)
             self._record()
         return self.success or terminated or self.steps >= self.max_steps
 
@@ -356,8 +382,10 @@ class Episode:
         return row
 
 
-def smolvla_chunks(policy, observations, texts, generators):
-    """LerobotChunkPolicy.predict_chunk for a batch of envs, with each env's own noise generator."""
+def smolvla_chunks(policy, observations, texts, generators, full=False):
+    """LerobotChunkPolicy.predict_chunk for a batch of envs, with each env's own noise generator: per env the
+    actions to execute (the chunk's first n_action_steps), and with `full` also the whole post-processed chunk
+    (chunk_size, 7) per env. The executed actions are computed exactly as without `full`."""
     import numpy as np
     import torch
     from lerobot.envs.utils import preprocess_observation
@@ -375,13 +403,21 @@ def smolvla_chunks(policy, observations, texts, generators):
     noise = torch.cat([torch.normal(0.0, 1.0, (1, cfg.chunk_size, cfg.max_action_dim), generator=g,
                                     device=g.device) for g in generators])
     with torch.inference_mode():
-        chunk = policy.policy.predict_action_chunk(batch, noise=noise)[:, : policy.n_action_steps]
+        whole = policy.policy.predict_action_chunk(batch, noise=noise)
+    chunk = whole[:, : policy.n_action_steps]
     out = [[] for _ in observations]
     for k in range(chunk.shape[1]):
         a = policy.env_postprocessor({ACTION: policy.postprocessor(chunk[:, k])})[ACTION]
         for i, row in enumerate(a.to("cpu").float().numpy()):
             out[i].append(row)
-    return out
+    if not full:
+        return out
+    fulls = [[] for _ in observations]
+    for k in range(whole.shape[1]):
+        a = policy.env_postprocessor({ACTION: policy.postprocessor(whole[:, k])})[ACTION]
+        for i, row in enumerate(a.to("cpu").float().numpy()):
+            fulls[i].append(row)
+    return out, [np.stack(f) for f in fulls]
 
 
 def load_policies(names):
@@ -395,7 +431,7 @@ def load_policies(names):
     return loaded
 
 
-def run_batch(keys, policies, batch, out_jsonl, states_dir, log_state=True, budget_s=None):
+def run_batch(keys, policies, batch, out_jsonl, states_dir, log_state=True, budget_s=None, log_chunks=True):
     """Run `keys` with up to `batch` envs stepped together; append one JSON row per episode."""
     t0, queue, active, total_steps, rows = time.time(), list(keys), [], 0, []
     out_jsonl.parent.mkdir(parents=True, exist_ok=True)
@@ -412,7 +448,7 @@ def run_batch(keys, policies, batch, out_jsonl, states_dir, log_state=True, budg
     while queue or active:
         while queue and len(active) < batch and (budget_s is None or time.time() - t0 < budget_s):
             key = queue.pop(0)
-            active.append(Episode(key, policies[key[0]], log_state))
+            active.append(Episode(key, policies[key[0]], log_state, log_chunks))
             if len(rows) + len(active) == 1:
                 from OpenGL import GL
 
@@ -434,13 +470,18 @@ def run_batch(keys, policies, batch, out_jsonl, states_dir, log_state=True, budg
         if smol:
             tp = time.time()
             chunks = smolvla_chunks(policies["smolvla"], [inputs[id(e)] for e in smol], [e.text for e in smol],
-                                    [e.noise for e in smol])
-            for e, chunk in zip(smol, chunks):
-                e.pending, e.policy_s = chunk, e.policy_s + (time.time() - tp) / len(smol)
+                                    [e.noise for e in smol], full=log_chunks)
+            chunks, fulls = chunks if log_chunks else (chunks, [None] * len(smol))
+            for e, chunk, whole in zip(smol, chunks, fulls):
+                e.set_pending(chunk, whole)
+                e.policy_s += (time.time() - tp) / len(smol)
         for e in deciding:
             if e.policy_name != "smolvla":
                 tp = time.time()
-                e.pending = list(e.policy.predict_chunk(inputs[id(e)], e.text))
+                if log_chunks and hasattr(e.policy, "predict_chunk_scores"):
+                    e.set_pending(*e.policy.predict_chunk_scores(inputs[id(e)], e.text))
+                else:
+                    e.set_pending(e.policy.predict_chunk(inputs[id(e)], e.text))
                 e.policy_s += time.time() - tp
         for e in list(active):
             total_steps += 1
@@ -479,7 +520,8 @@ def rollouts(a):
     policies = load_policies(sorted({k[0] for k in keys}, key=list(POLICIES).index))
     t0 = time.time()
     rows = run_batch(keys, policies, a.batch, a.run_dir / f"episodes_{'_'.join(a.policies)}{a.shard}.jsonl",
-                     a.run_dir / "states", log_state=not a.no_state_log, budget_s=a.budget_s)
+                     a.run_dir / "states", log_state=not a.no_state_log, budget_s=a.budget_s,
+                     log_chunks=not a.no_chunk_log)
     wall, steps = time.time() - t0, sum(r["steps"] for r in rows)
     invalid = sum(bool(r.get("invalid")) for r in rows)
     print(f"ROLLOUTS episodes={len(rows)} invalid={invalid} steps={steps} wall_s={wall:.0f} "
@@ -653,9 +695,16 @@ def report(a):
 
 
 def driver(a):
-    import cluster
+    from results import Run, dataset_ref, local_mode, run_local
 
-    from results import Run, dataset_ref
+    local = local_mode()  # WMM_LOCAL=1: one process per policy, in sequence, on this machine; no Ray
+    if local:
+        run_all = run_local
+        gpu_fraction = lambda peak_mib: None  # noqa: E731  (no Ray claim to compute)
+    else:
+        import cluster
+
+        run_all, gpu_fraction = cluster.run_all, cluster.gpu_fraction
 
     if a.run_dir:
         run_dir = a.run_dir
@@ -673,7 +722,8 @@ def driver(a):
             "smolvla_n_action_steps": 1, "openvla_views": ["agentview"], "rgbd_recording": False,
             "renderer": f"{RENDERER} for every setting; NVIDIA EGL faults (Xid 31) next to CUDA on the H200 node",
             "blank_frame_guard": "an episode whose policy input has a frame with std < 1 is invalid, not a failure",
-            "states": STATE_SCHEMA, "bootstrap": {"resamples": a.n_boot, "seed": 0, "unit": "(task, trial) pair"},
+            "states": STATE_SCHEMA, "chunk_log": not a.no_chunk_log,
+            "bootstrap": {"resamples": a.n_boot, "seed": 0, "unit": "(task, trial) pair"},
             "skipped": "openvla B1.*_wrist: OpenVLA consumes only agentview, so wrist staleness is a no-op",
             "launches": [],
         }
@@ -681,12 +731,13 @@ def driver(a):
     cfg["time_matched_lags"] = {k: f"{v} decisions = {v * DECISION_S:g} s" for k, v in TIME_MATCHED.items()}
     cfg["batching"] = ("SmolVLA one env per process (equal to vla.run_episode, independent of how episodes are "
                        "dealt to processes); OpenVLA up to `batch` envs per process, called per env (bit-identical)")
-    procs = {"smolvla": a.smolvla_procs, "openvla": a.openvla_procs}
+    procs = {"smolvla": 1, "openvla": 1} if local else {"smolvla": a.smolvla_procs, "openvla": a.openvla_procs}
     batch = {"smolvla": a.smolvla_batch, "openvla": a.openvla_batch}
-    gpus = {p: cluster.gpu_fraction(PEAK_MIB[p]) for p in POLICIES}
+    gpus = {p: gpu_fraction(PEAK_MIB[p]) for p in POLICIES}
     stamp = time.strftime("%Y%m%d-%H%M%S", time.gmtime())
     launch = {"started_utc": stamp, "batch": batch, "processes": procs, "peak_mib": PEAK_MIB, "gpus": gpus,
-              "cpus_per_process": {q: CPUS_PER_ENV * batch[q] for q in batch}, "settings": cfg["setting_groups"], "trials": cfg["trials"]}
+              "cpus_per_process": {q: CPUS_PER_ENV * batch[q] for q in batch}, "settings": cfg["setting_groups"],
+              "trials": cfg["trials"], "local": local}
     if record is None:
         cfg["launches"].append(launch)
         out_root = a.out / "outputs" if a.out else None
@@ -705,19 +756,21 @@ def driver(a):
                                  "--shards", str(procs[policy]), "--settings", *cfg["setting_groups"],
                                  "--tasks", *map(str, cfg["tasks"]), "--trials", str(cfg["trials"]),
                                  "--batch", str(batch[policy]), "--budget-s", str(a.budget_s), "--threads", str(THREADS),
-                                 *(["--no-state-log"] if a.no_state_log else [])] for i in range(procs[policy])}
-        return cluster.run_all(jobs, log_dir, gpus=gpus[policy], cpus=CPUS_PER_ENV * batch[policy])
+                                 *(["--no-state-log"] if a.no_state_log else []),
+                                 *(["--no-chunk-log"] if a.no_chunk_log else [])] for i in range(procs[policy])}
+        if local:
+            return run_local(jobs, log_dir)
+        return run_all(jobs, log_dir, gpus=gpus[policy], cpus=CPUS_PER_ENV * batch[policy])
 
-    cluster.run_all({}, log_dir)  # ray.init once, before the threads share it
-    with ThreadPoolExecutor(len(cfg["policies"])) as pool:
+    run_all({}, log_dir)  # ray.init once, before the threads share it (no-op locally)
+    with ThreadPoolExecutor(1 if local else len(cfg["policies"])) as pool:  # local: one policy at a time on one GPU
         done = [r for rs in pool.map(run_policy, cfg["policies"]) for r in rs]
     rc = max((code for _, code in done), default=0)
     print(f"rollout jobs: {done}", flush=True)
     if a.no_report:
         return rc
     results_dir = a.out / "results" if a.out else REPO / "results"
-    [(_, rc_report)] = cluster.run_all({"report": [script, "report", str(run_dir), "--results-dir", str(results_dir)]},
-                                       log_dir)
+    [(_, rc_report)] = run_all({"report": [script, "report", str(run_dir), "--results-dir", str(results_dir)]}, log_dir)
     print((log_dir / "report.log").read_text(), flush=True)
     return rc or rc_report
 
@@ -747,6 +800,8 @@ def main():
     p.add_argument("--budget-s", type=float, default=BUDGET_S, help="stop starting episodes after this")
     p.add_argument("--n-boot", type=int, default=N_BOOT)
     p.add_argument("--no-state-log", action="store_true")
+    p.add_argument("--no-chunk-log", action="store_true",
+                   help="do not log the policies' full action chunks / token uncertainty (policy_monitor.py needs them)")
     p.add_argument("--no-report", action="store_true")
     r = sub.add_parser("rollouts")
     r.add_argument("run_dir", type=Path)
@@ -756,6 +811,7 @@ def main():
     r.add_argument("--shards", type=int, default=1)
     r.add_argument("--budget-s", type=float, default=None)
     r.add_argument("--no-state-log", action="store_true")
+    r.add_argument("--no-chunk-log", action="store_true")
     c = sub.add_parser("check")
     c.add_argument("out_dir", type=Path)
     episode_args(c)

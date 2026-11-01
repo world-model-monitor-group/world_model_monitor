@@ -14,6 +14,12 @@ Preprocessing and post-processing are copied from openvla/openvla experiments/ro
     unnorm_key, do_sample=False) in bfloat16;
   robot_utils.normalize_gripper_action(binarize=True) then invert_gripper_action.
 OpenVLA uses only the third-person (agentview) camera and no proprio state.
+
+A request with header["scores"] = true also returns the policy's own uncertainty: for each of the 7 action
+tokens, the entropy (nats) of its distribution over the 256 action bins, the std of the normalized action under
+that distribution, the top-1 probability and the probability mass the full vocabulary puts on action bins. This
+path reproduces `predict_action` (same input_ids handling, greedy `generate`, same bin decoding) with
+`output_scores=True`; the first such request per process is cross-checked against `predict_action` itself.
 """
 
 from __future__ import annotations
@@ -99,6 +105,43 @@ def main() -> int:
         x = tf.image.convert_image_dtype(tf.clip_by_value(x, 0, 1), tf.uint8, saturate=True)
         return Image.fromarray(x.numpy()).convert("RGB")
 
+    n_bins = int(vla.bin_centers.shape[0])
+    action_ids = slice(vla.vocab_size - n_bins, vla.vocab_size)  # token id = vocab_size - (bin + 1), bin = 0..n_bins-1
+    centers = torch.as_tensor(np.asarray(vla.bin_centers, np.float64)[::-1].copy())  # by token id ascending
+    checked = False
+
+    def decode(token_ids):
+        """predict_action's decoding of the generated action tokens."""
+        discretized = vla.vocab_size - token_ids
+        discretized = np.clip(discretized - 1, a_min=0, a_max=n_bins - 1)
+        normalized = vla.bin_centers[discretized]
+        stats = vla.get_action_stats(unnorm_key)
+        mask = stats.get("mask", np.ones_like(stats["q01"], dtype=bool))
+        high, low = np.array(stats["q99"]), np.array(stats["q01"])
+        return np.where(mask, 0.5 * (normalized + 1) * (high - low) + low, normalized)
+
+    def act_with_scores(inputs):
+        """predict_action with output_scores: (action, info) where info holds per-token uncertainty."""
+        input_ids = inputs["input_ids"]
+        if not torch.all(input_ids[:, -1] == 29871):  # as predict_action: Llama's trailing empty token
+            input_ids = torch.cat((input_ids, torch.unsqueeze(torch.Tensor([29871]).long(), dim=0).to(input_ids.device)), dim=1)
+        n = vla.get_action_dim(unnorm_key)
+        kwargs = {k: v for k, v in inputs.items() if k != "input_ids"}
+        gen = vla.generate(input_ids, max_new_tokens=n, do_sample=False, output_scores=True,
+                           return_dict_in_generate=True, **kwargs)
+        tokens = gen.sequences[0, -n:].cpu().numpy()
+        info = {"entropy": [], "action_std": [], "top1_prob": [], "action_mass": []}
+        for step_scores in gen.scores:
+            logits = step_scores[0].float()
+            full = torch.softmax(logits, dim=-1)
+            p = torch.softmax(logits[action_ids], dim=-1)
+            mean = (p * centers.to(p)).sum()
+            info["entropy"].append(float(-(p * torch.log(p.clamp_min(1e-12))).sum()))
+            info["action_std"].append(float(((p * centers.to(p) ** 2).sum() - mean ** 2).clamp_min(0).sqrt()))
+            info["top1_prob"].append(float(p.max()))
+            info["action_mass"].append(float(full[action_ids].sum()))
+        return np.asarray(decode(tokens), np.float64), info
+
     stdin, stdout = sys.stdin.buffer, sys.stdout.buffer
     write_msg(stdout, {"ok": True, "unnorm_key": unnorm_key, "attn": a.attn})
     while True:
@@ -111,11 +154,21 @@ def main() -> int:
         image = center_crop(np.array(Image.fromarray(img).convert("RGB")))
         prompt = f"In: What action should the robot take to {header['task'].lower()}?\nOut:"
         inputs = processor(prompt, image).to(device, dtype=dtype)
+        info = {}
         with torch.inference_mode():
-            action = np.asarray(vla.predict_action(**inputs, unnorm_key=unnorm_key, do_sample=False), np.float64)
+            if header.get("scores"):
+                action, info = act_with_scores(inputs)
+                if not checked:  # the scores path must reproduce predict_action exactly
+                    ref = np.asarray(vla.predict_action(**inputs, unnorm_key=unnorm_key, do_sample=False), np.float64)
+                    if not np.array_equal(ref, action):
+                        raise RuntimeError(f"scores path differs from predict_action: {action} vs {ref}")
+                    checked = True
+                    _log("scores path cross-checked against predict_action")
+            else:
+                action = np.asarray(vla.predict_action(**inputs, unnorm_key=unnorm_key, do_sample=False), np.float64)
         action[..., -1] = np.sign(2 * action[..., -1] - 1)  # normalize_gripper_action(binarize=True)
         action[..., -1] = -action[..., -1]  # invert_gripper_action
-        write_msg(stdout, {"action": action.tolist()})
+        write_msg(stdout, {"action": action.tolist(), **info})
 
 
 if __name__ == "__main__":

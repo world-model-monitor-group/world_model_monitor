@@ -43,3 +43,4 @@ outputs/
 
 # Agent working notes (not shared)
 CLAUDE.md
+colab_env.sh

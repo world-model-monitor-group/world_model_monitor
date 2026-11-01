@@ -31,7 +31,7 @@ import time
 import zlib
 from pathlib import Path
 
-from results import LABELS, REPO, Run, bootstrap_ci, dataset_ref, wilson_ci, write_tables
+from results import LABELS, REPO, Run, bootstrap_ci, dataset_ref, local_mode, run_local, wilson_ci, write_tables
 
 DATA = REPO / "data" / "events"  # scored event dataset
 CUTOFFS = (5, 10, 20)  # observation cutoffs, steps at CONTROL_HZ
@@ -360,15 +360,23 @@ def start(experiment, data, out, config, protocol):
 
 
 def launch(run, script, units):
-    """Run each unit (a list of extra args) as a Ray CPU job, then `report` as one more."""
-    import cluster
+    """Run each unit (a list of extra args) as a Ray CPU job, then `report` as one more.
 
+    With WMM_LOCAL=1 (results.local_mode) the same jobs run one after another in this environment's Python, for a
+    machine without the Ray cluster (Colab, a workstation); logs land in the same place.
+    """
+    if local_mode():
+        run_all = run_local
+    else:
+        import cluster
+
+        run_all = cluster.run_all
     logs = run.dir / "logs"
     jobs = {"_".join([script.removesuffix(".py"), *u]): [script, "unit", str(run.dir), *u] for u in units}
-    failed = [name for name, rc in cluster.run_all(jobs, logs) if rc]
+    failed = [name for name, rc in run_all(jobs, logs) if rc]
     if failed:
         sys.exit(f"failed units {failed}; logs in {logs}")
-    [(_, rc)] = cluster.run_all({"report": [script, "report", str(run.dir)]}, logs)
+    [(_, rc)] = run_all({"report": [script, "report", str(run.dir)]}, logs)
     print((logs / "report.log").read_text())
     sys.exit(rc)
 

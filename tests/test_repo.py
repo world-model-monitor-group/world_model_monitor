@@ -3,6 +3,7 @@
 import importlib.util
 import re
 import subprocess
+import sys
 import tomllib
 from pathlib import Path
 
@@ -56,3 +57,18 @@ def test_results_columns_match_docs():
     units = {name: [c.strip() for c in cols.split(",")]
              for name, cols in re.findall(r"`(\w+)\.csv` \([^)]*\): `([^`]*)`", doc)}
     assert units == results.UNIT_COLUMNS
+
+
+def test_run_local_runs_jobs_in_order(tmp_path, monkeypatch):
+    """WMM_LOCAL=1 replaces the Ray cluster: results.run_local runs the same {name: argv} jobs here, one at a time."""
+    sys.path.insert(0, str(ROOT))
+    import results
+
+    monkeypatch.delenv(results.LOCAL_ENV, raising=False)
+    assert not results.local_mode()
+    monkeypatch.setenv(results.LOCAL_ENV, "1")
+    assert results.local_mode()
+    done = results.run_local({"a": ["-c", "print('hello')"], "b": ["-c", "import sys; sys.exit(3)"]}, tmp_path / "logs")
+    assert done == [("a", 0), ("b", 3)]
+    assert (tmp_path / "logs" / "a.log").read_text() == "hello\n"
+
