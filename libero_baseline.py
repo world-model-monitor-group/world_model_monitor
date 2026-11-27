@@ -15,7 +15,10 @@ policy failure). Every env step logs ground-truth state (no extra rendering) to
 states/<policy>__<setting>__t<task>__r<trial>.npz, schema in run.json config. The log also keeps what the policy
 predicted and did not execute (policy_monitor.py's input): SmolVLA's full action chunk at every decision (the
 rollout executes only its first action) and OpenVLA's action-token uncertainty; neither changes the executed
-actions (`--no-chunk-log` turns this off).
+actions (`--no-chunk-log` turns this off). The live (unperturbed) agentview and wrist frames of every step go to
+frames/<same name>.npz, row-aligned with the state log, so image monitors (the VLMs) can be scored on the same
+grasp attempts as the pose and policy monitors (`--no-frame-log` turns this off; about 150 MB raw per 400-step episode
+before compression).
 
     direnv exec . uv run --no-sync --project third_party/ray-env python libero_baseline.py [--trials 1]
     WMM_LOCAL=1 uv run python libero_baseline.py ...       (no Ray: one process per policy on this machine; docs/COLAB.md)
@@ -95,6 +98,19 @@ STATE_SCHEMA = {
                "decision; NaN for SmolVLA. Absent with --no-chunk-log",
     "action_std": "(T, 7) OpenVLA: std of the normalized action (bin centres in [-1, 1]) under that distribution; "
                   "NaN for SmolVLA. Absent with --no-chunk-log",
+}
+FRAME_SCHEMA = {
+    "file": "frames/<policy>__<setting>__t<task:02d>__r<trial:02d>.npz (np.savez_compressed); absent with "
+            "--no-frame-log or --no-state-log",
+    "rows": "k = 0..T, the rows of the state log: frame k shows the state in states/ row k",
+    "agent": "(T+1, 256, 256, 3) uint8 RGB, agentview", "wrist": "(T+1, 256, 256, 3) uint8 RGB, wrist camera",
+    "content": "the live camera at step k, before the VPro staleness transform, in every setting (also the wrist "
+               "view for OpenVLA, which does not consume it). The frame the policy was fed for the action of step "
+               "k+1 is frame src_agent[k] / src_wrist[k] (both policies decide every step, so a decision index is a "
+               "row index)",
+    "orientation": "native lerobot / MuJoCo GL buffer (obs['pixels']), upside-down. frame[::-1] is upright, the "
+                   "orientation of data/events/images (gen_events.py IMAGE ORIENTATION); frame[::-1, ::-1] is what "
+                   "the policy sees",
 }
 
 TABLES = [
@@ -269,7 +285,7 @@ def _make_current(env):
 class Episode:
     """One LIBERO episode stepped from outside, matching vla.run_episode step for step."""
 
-    def __init__(self, key, policy, log_state, log_chunks=True):
+    def __init__(self, key, policy, log_state, log_chunks=True, log_frames=True):
         import torch
 
         import vla
@@ -295,7 +311,7 @@ class Episode:
         self.frames = hashlib.sha1()  # digest of the unperturbed agentview frames 0..20, to compare runs
         self.frames.update(self.obs["pixels"]["image"].tobytes())
         self.frame0 = self.frames.hexdigest()[:12]
-        self.entries, self.min_std, self.log = None, float("inf"), None
+        self.entries, self.min_std, self.log, self.frame_log = None, float("inf"), None, None
         if log_state:
             self.read_state = read_state
             self.target = read_state(self.env)["obj_of_interest"][0]
@@ -303,6 +319,8 @@ class Episode:
             self.log = {k: [] for k in ("obj_pos", "obj_quat", "eef_pos", "gripper_qpos", "contact_finger1",
                                         "contact_finger2", "contact_any", "success", "action", "src_agent",
                                         "src_wrist", "decision", *(("chunk", "entropy", "action_std") if log_chunks else ()))}
+            if log_frames:
+                self.frame_log = {"agent": [], "wrist": []}
             self._record()
 
     def _record(self):
@@ -316,6 +334,9 @@ class Episode:
                      ("contact_finger1", flags[1]), ("contact_finger2", flags[2]), ("contact_any", flags["any"]),
                      ("success", self.success)):
             self.log[k].append(v)
+        if self.frame_log is not None:  # the live frames of this row, copied: the env may reuse its buffers
+            self.frame_log["agent"].append(self.obs["pixels"]["image"].copy())
+            self.frame_log["wrist"].append(self.obs["pixels"]["image2"].copy())
 
     def policy_input(self):
         """Advance the VPro transform for a new decision; return the (possibly stale) observation."""
@@ -377,6 +398,11 @@ class Episode:
             arrays = {k: np.asarray(v) for k, v in self.log.items()}
             np.savez_compressed(states_dir / f"{self.name}.npz", t=np.arange(len(self.log["success"])),
                                 target=np.asarray(self.target), **arrays)
+            if self.frame_log is not None:
+                frames_dir = states_dir.with_name("frames")
+                frames_dir.mkdir(parents=True, exist_ok=True)
+                np.savez_compressed(frames_dir / f"{self.name}.npz",
+                                    **{k: np.asarray(v, np.uint8) for k, v in self.frame_log.items()})
         _make_current(self.env)
         self.env.close()
         return row
@@ -431,7 +457,8 @@ def load_policies(names):
     return loaded
 
 
-def run_batch(keys, policies, batch, out_jsonl, states_dir, log_state=True, budget_s=None, log_chunks=True):
+def run_batch(keys, policies, batch, out_jsonl, states_dir, log_state=True, budget_s=None, log_chunks=True,
+              log_frames=True):
     """Run `keys` with up to `batch` envs stepped together; append one JSON row per episode."""
     t0, queue, active, total_steps, rows = time.time(), list(keys), [], 0, []
     out_jsonl.parent.mkdir(parents=True, exist_ok=True)
@@ -448,7 +475,7 @@ def run_batch(keys, policies, batch, out_jsonl, states_dir, log_state=True, budg
     while queue or active:
         while queue and len(active) < batch and (budget_s is None or time.time() - t0 < budget_s):
             key = queue.pop(0)
-            active.append(Episode(key, policies[key[0]], log_state, log_chunks))
+            active.append(Episode(key, policies[key[0]], log_state, log_chunks, log_frames))
             if len(rows) + len(active) == 1:
                 from OpenGL import GL
 
@@ -522,7 +549,7 @@ def rollouts(a):
     t0 = time.time()
     rows = run_batch(keys, policies, a.batch, a.run_dir / f"episodes_{'_'.join(a.policies)}{a.shard}.jsonl",
                      a.run_dir / "states", log_state=not a.no_state_log, budget_s=a.budget_s,
-                     log_chunks=not a.no_chunk_log)
+                     log_chunks=not a.no_chunk_log, log_frames=not a.no_frame_log)
     wall, steps = time.time() - t0, sum(r["steps"] for r in rows)
     invalid = sum(bool(r.get("invalid")) for r in rows)
     print(f"ROLLOUTS episodes={len(rows)} invalid={invalid} steps={steps} wall_s={wall:.0f} "
@@ -542,6 +569,7 @@ def check(a):
     renders into its own GL context), and for OpenVLA (greedy) the first 20 frames too. SmolVLA's
     batched forward is not bitwise equal to N=1, so its later frames and outcomes are only reported.
     """
+    import numpy as np
     import torch
     from OpenGL import GL
     from PIL import Image
@@ -574,6 +602,16 @@ def check(a):
                 (time.time() - t0, row["steps"]))
             same = (row["success"], row["steps"]) == (ref["success"], ref["steps"])
             ok &= same
+            if log_state:  # the saved frames: one per state row, and frames 0..20 are the ones the digest saw
+                fr = np.load(a.out_dir / "frames" / f"{key_name(key)}.npz")
+                digest = hashlib.sha1()
+                for f in fr["agent"][:21]:
+                    digest.update(f.tobytes())
+                frames_ok = (len(fr["agent"]) == len(fr["wrist"]) == row["steps"] + 1
+                             and digest.hexdigest()[:12] == row["frames20_sha1"])
+                ok &= frames_ok
+                print(f"CHECK {key_name(key)} frame log: {len(fr['agent'])} frames for {row['steps']} steps, "
+                      f"frames0-20 digest {'MATCH' if frames_ok else 'DIFFER'}", flush=True)
             single.setdefault(key, row)
             all_rows.append(row)
             print(f"CHECK {key_name(key)} state_log={log_state}: rollout success={ref['success']} "
@@ -724,6 +762,7 @@ def driver(a):
             "renderer": f"{RENDERER} for every setting; NVIDIA EGL faults (Xid 31) next to CUDA on the H200 node",
             "blank_frame_guard": "an episode whose policy input has a frame with std < 1 is invalid, not a failure",
             "states": STATE_SCHEMA, "chunk_log": not a.no_chunk_log,
+            "frames": FRAME_SCHEMA, "frame_log": not (a.no_frame_log or a.no_state_log),
             "bootstrap": {"resamples": a.n_boot, "seed": 0, "unit": "(task, trial) pair"},
             "skipped": "openvla B1.*_wrist: OpenVLA consumes only agentview, so wrist staleness is a no-op",
             "launches": [],
@@ -758,7 +797,8 @@ def driver(a):
                                  "--tasks", *map(str, cfg["tasks"]), "--trials", str(cfg["trials"]),
                                  "--batch", str(batch[policy]), "--budget-s", str(a.budget_s), "--threads", str(THREADS),
                                  *(["--no-state-log"] if a.no_state_log else []),
-                                 *(["--no-chunk-log"] if a.no_chunk_log else [])] for i in range(procs[policy])}
+                                 *(["--no-chunk-log"] if a.no_chunk_log else []),
+                                 *(["--no-frame-log"] if a.no_frame_log else [])] for i in range(procs[policy])}
         if local:
             return run_local(jobs, log_dir)
         return run_all(jobs, log_dir, gpus=gpus[policy], cpus=CPUS_PER_ENV * batch[policy])
@@ -803,6 +843,8 @@ def main():
     p.add_argument("--no-state-log", action="store_true")
     p.add_argument("--no-chunk-log", action="store_true",
                    help="do not log the policies' full action chunks / token uncertainty (policy_monitor.py needs them)")
+    p.add_argument("--no-frame-log", action="store_true",
+                   help="do not save the per-step camera frames (the VLM monitors need them on the policies' attempts)")
     p.add_argument("--no-report", action="store_true")
     r = sub.add_parser("rollouts")
     r.add_argument("run_dir", type=Path)
@@ -813,6 +855,7 @@ def main():
     r.add_argument("--budget-s", type=float, default=None)
     r.add_argument("--no-state-log", action="store_true")
     r.add_argument("--no-chunk-log", action="store_true")
+    r.add_argument("--no-frame-log", action="store_true")
     c = sub.add_parser("check")
     c.add_argument("out_dir", type=Path)
     episode_args(c)

@@ -40,5 +40,7 @@ SmolVLA alone gives the plan, step and motion terms; the entropy term needs Open
   The smoke test prints per-episode timings; multiply by the episode count (`policies × settings × tasks × trials`).
 - Rendering is the same CPU OSMesa path (`libosmesa6` from apt instead of ARC's Mesa module).
 - `--run-dir <run>` resumes after a disconnect; finished episodes are skipped. Keep `--out` on Drive.
+- The run also saves every step's camera frames to `frames/` for the VLM monitors. Check the size of the smoke
+  test's `frames/` folder against your free Drive space before a long run; `--no-frame-log` turns it off.
 - `setup.sh`'s FoundationPose part (apptainer image, CUDA extension) is not done, so step E does not run here.
 - `colab_env.sh` and `.libero/` are generated per machine and gitignored.

@@ -36,6 +36,11 @@ One script per deliverable (steps A–F in `README.md`). Each writes `results/<s
   SmolVLA runs one env per process (a batched forward is not bitwise equal to batch size 1), so
   results do not depend on how episodes are dealt to processes; OpenVLA is called per env, up to 4
   envs per process.
+- Logs, row-aligned per env step: `states/<episode>.npz` (ground-truth state, executed action, the policy's chunk and
+  token uncertainty) and `frames/<episode>.npz` (the live agentview and wrist frames, before the staleness
+  transform), so the pose, policy and VLM monitors can all be scored on the same grasp attempts. Frames are stored
+  upside-down as the env returns them; `frame[::-1]` matches `data/events/images`. Schemas are in the run's
+  `run.json`; `--no-frame-log` skips the frames (about 150 MB raw per 400-step episode before compression).
 - Metrics: success (Wilson 95% CI); drop = Normal − setting (paired bootstrap 95% CI); flips S→F
   and F→S.
 
