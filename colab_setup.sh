@@ -55,5 +55,6 @@ export LP_NUM_THREADS=1
 export LIBERO_CONFIG_PATH="$PWD/.libero"
 export CMAKE_POLICY_VERSION_MINIMUM=3.5
 export WMM_LOCAL=1
+export MPLBACKEND=Agg  # a notebook kernel's inline backend is not installed in the repo env
 ENV
 echo "== done; next: source colab_env.sh"

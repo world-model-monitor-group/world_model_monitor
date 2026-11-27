@@ -18,7 +18,7 @@ rollout executes only its first action) and OpenVLA's action-token uncertainty; 
 actions (`--no-chunk-log` turns this off).
 
     direnv exec . uv run --no-sync --project third_party/ray-env python libero_baseline.py [--trials 1]
-    WMM_LOCAL=1 uv run python libero_baseline.py ...       (no Ray: one process per policy, in sequence; docs/COLAB.md)
+    WMM_LOCAL=1 uv run python libero_baseline.py ...       (no Ray: one process per policy on this machine; docs/COLAB.md)
     python libero_baseline.py rollouts <run_dir> ...   (one Ray job; main venv)
     python libero_baseline.py check <out_dir>          (VPro selftest; batched N=1 vs vla.run_episode, log overhead)
     python libero_baseline.py report <run_dir>         (episodes -> metrics, results/libero_baseline*)
@@ -479,7 +479,8 @@ def run_batch(keys, policies, batch, out_jsonl, states_dir, log_state=True, budg
             if e.policy_name != "smolvla":
                 tp = time.time()
                 if log_chunks and hasattr(e.policy, "predict_chunk_scores"):
-                    e.set_pending(*e.policy.predict_chunk_scores(inputs[id(e)], e.text))
+                    actions, info = e.policy.predict_chunk_scores(inputs[id(e)], e.text)
+                    e.set_pending(actions, info=info)  # chunk defaults to the actions themselves (chunk_size 1)
                 else:
                     e.set_pending(e.policy.predict_chunk(inputs[id(e)], e.text))
                 e.policy_s += time.time() - tp
@@ -697,7 +698,7 @@ def report(a):
 def driver(a):
     from results import Run, dataset_ref, local_mode, run_local
 
-    local = local_mode()  # WMM_LOCAL=1: one process per policy, in sequence, on this machine; no Ray
+    local = local_mode()  # WMM_LOCAL=1: one process per policy, on this machine; no Ray
     if local:
         run_all = run_local
         gpu_fraction = lambda peak_mib: None  # noqa: E731  (no Ray claim to compute)
@@ -763,7 +764,7 @@ def driver(a):
         return run_all(jobs, log_dir, gpus=gpus[policy], cpus=CPUS_PER_ENV * batch[policy])
 
     run_all({}, log_dir)  # ray.init once, before the threads share it (no-op locally)
-    with ThreadPoolExecutor(1 if local else len(cfg["policies"])) as pool:  # local: one policy at a time on one GPU
+    with ThreadPoolExecutor(len(cfg["policies"])) as pool:  # local too: one process per policy, side by side on the GPU
         done = [r for rs in pool.map(run_policy, cfg["policies"]) for r in rs]
     rc = max((code for _, code in done), default=0)
     print(f"rollout jobs: {done}", flush=True)
