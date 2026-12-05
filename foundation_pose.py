@@ -57,7 +57,7 @@ DISP_PER_SIGMA = 2.257  # mean |error of p(k)-p(0)| per cm of iid per-axis noise
 RGB_STD_MIN = 2.0  # render scan: an all-black (failed render) frame has RGB std 0
 DEPTH_STD_MIN_M = 1e-3  # render scan: minimum per-frame depth std
 
-# ---- Ray pool: GPU claim = cluster.gpu_fraction(PEAK_MIB) (0.042), computed in drive() where cluster is importable
+# ---- Ray pool: GPU claim = cluster.gpu_fraction(PEAK_MIB), computed in drive() where cluster is importable
 PEAK_MIB = 4878  # measured peak GPU memory of one event (max of torch reserved and nvidia-smi)
 CPUS = 2  # Ray CPUs per event
 MAX_RUNNING = 8  # events at once: 16 Ray CPUs, leaving the rest of the node to libero_baseline.py
