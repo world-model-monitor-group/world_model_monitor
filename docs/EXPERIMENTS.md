@@ -88,13 +88,14 @@ run (between two runs: AUROC within 0.014, false-alarm rate within 0.035, 23 of 
 ### 3. `oracle_rollouts.py` — does it work on the policies' own failures?
 An attempt starts when the executed gripper command switches from open to close and the close holds
 ≥ 3 steps, ≥ 20 steps after the previous attempt's start (non-overlapping 20-step windows); windows cut
-by the episode end are counted, not scored. Each attempt is labelled with the `data/events` grasp
-rule for the episode's target object, so a grasp on another object is a FAILURE; attempts with the
+by the episode end are counted, not scored. Each attempt is labelled by contact alone: SUCCESS when
+both finger pads touch the episode's target object 1 s after the close, else FAILURE (no pose enters
+the label, so it does not depend on what the monitor measures); a grasp on another object is a FAILURE; attempts with the
 gripper more than 5 cm from the target at the close are broken out as off-target. Primary scoring
 uses conformal thresholds fitted once on `data/events` grasp natural SUCCESS events (a transfer test:
 no rollout data touches them); secondary (not held out): 2-fold cross-fitting within the rollout
 attempts, when there are ≥ 8 SUCCESS attempts. Bootstrap by episode (1000 draws). Per policy ×
-setting: attempts, AMBIGUOUS rate, monitor metrics, the any-alarm false-alarm rate (SUCCESS attempts
+setting: attempts, monitor metrics, the any-alarm false-alarm rate (SUCCESS attempts
 with a per-step alarm at any step up to 0.25 s, and up to 1 s; the per-cutoff conformal bound does not
 cover this rule), and coverage (failed episodes with ≥ 1 scored attempt / failed episodes;
 episode-level recall; false-alarm episode rate).

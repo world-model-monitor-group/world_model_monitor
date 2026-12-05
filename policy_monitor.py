@@ -7,7 +7,7 @@ A policy whose later actions depart from its earlier plan, or whose action distr
 whose observations stopped matching what it expected.
 
 Attempts and labels are oracle_rollouts.py's: the same 20-step windows (state rows j..j+20, j = the step whose
-action closes the gripper) from the same libero_baseline run, labelled by gen_events.grasp_label, so every event id
+action closes the gripper) from the same libero_baseline run, labelled by oracle_rollouts.contact_label, so every event id
 here scores the same physical attempt as oracle_rollouts' `thresholds=cross-fitted` rows. Terms at cutoff k:
 - plan     max_{i=1..k} || a_{j+i} - chunk_j[i] ||       actions executed after the close vs the chunk predicted at
                                                         the close (SmolVLA; chunk_size > 1)
@@ -297,7 +297,7 @@ def episode_alarm_rows(run, condition, episodes, records, ep_of):
     return rows
 
 
-def episode_rows(run, episodes, labels, ambiguous, ep_of, off, obs):
+def episode_rows(run, episodes, labels, ep_of, off, obs):
     """Attempt counts, coverage and the terms each policy supports, per group."""
     rows = []
     scored_eps = {ep_of[i]["episode"] for i in labels}
@@ -308,11 +308,10 @@ def episode_rows(run, episodes, labels, ambiguous, ep_of, off, obs):
     for group, eps in cells.items():
         names = {ep["episode"] for ep in eps}
         ids = [i for i in labels if ep_of[i]["episode"] in names]
-        amb = [i for i in ambiguous if ep_of[i]["episode"] in names]
         failed = [ep for ep in eps if not ep["success"]]
         covered = sum(ep["episode"] in scored_eps for ep in failed)
         counts = {"n_episodes": len(eps), "n_failed_episodes": len(failed), "n_failed_with_attempt": covered,
-                  "n_attempts": sum(ep["n_attempts"] for ep in eps), "n_ambiguous": len(amb), "n_scored": len(ids),
+                  "n_attempts": sum(ep["n_attempts"] for ep in eps), "n_scored": len(ids),
                   "n_success": sum(is_success(labels[i]) for i in ids),
                   "n_failure": sum(labels[i]["label"] == "FAILURE" for i in ids), "n_off_target": sum(off[i] for i in ids)}
         rows += [row(run, "normal", "attempts", group, m, v, v, subject_type="dataset") for m, v in counts.items()]
@@ -329,22 +328,22 @@ def episode_rows(run, episodes, labels, ambiguous, ep_of, off, obs):
 
 
 def load_attempts(run):
-    """(episodes, events, labels, ambiguous, ep_of, off, obs) from the libero_baseline run's state logs."""
+    """(episodes, events, labels, ep_of, off, obs) from the libero_baseline run's state logs."""
     paths = sorted((Path(run.record["config"]["libero_run"]) / "states").glob("*.npz"))
     episodes = [episode(p) for p in paths]
-    events, labels, ambiguous, ep_of, off = label_attempts(episodes)
+    events, labels, ep_of, off = label_attempts(episodes)
     obs = {}
     for p, ep in zip(paths, episodes):
         obs.update({i: w for i, w in windows_of(p, ep).items() if i in labels})
-    return episodes, events, labels, ambiguous, ep_of, off, obs
+    return episodes, events, labels, ep_of, off, obs
 
 
 def unit(run_dir, part):
     run, _ = open_run(run_dir)
-    episodes, events, labels, ambiguous, ep_of, off, obs = load_attempts(run)
+    episodes, events, labels, ep_of, off, obs = load_attempts(run)
     out = {"metrics": [], "event_scores": [], "calibration": {}}
     if part == "episodes":
-        out["metrics"] = episode_rows(run, episodes, labels, ambiguous, ep_of, off, obs)
+        out["metrics"] = episode_rows(run, episodes, labels, ep_of, off, obs)
     else:
         condition = CROSS if part == "cross_fitted" else NORMAL
         latency = policy_latency(run.record["config"]["libero_run"])
@@ -424,7 +423,7 @@ def main():
                             "window": WINDOW, "pos_scale_m": POS_SCALE, "threshold_pct": THRESHOLD_PCT, "folds": FOLDS,
                             "min_success": MIN_SUCCESS,
                             "attempt": "oracle_rollouts.episode: identical windows and event ids to oracle_rollouts",
-                            "label": "gen_events.grasp_label for obj_of_interest[0]; AMBIGUOUS counted, not scored",
+                            "label": "oracle_rollouts.contact_label: both finger pads on obj_of_interest[0] 1 s after the close",
                             "terms": {"plan": "max_{i<=k} ||a_{j+i} - chunk_j[i]|| (SmolVLA)",
                                       "step": "max_{i<=k} ||a_{j+i} - chunk_{j+i-1}[1]|| (SmolVLA)",
                                       "entropy": "mean over steps 0..k and the 7 action tokens of OpenVLA's token entropy",

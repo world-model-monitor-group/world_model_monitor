@@ -5,10 +5,11 @@ unchanged to rollouts of other policies.
 
 Attempt: the executed gripper command switches from open (<= 0) to close (> 0) and stays closed for
 MIN_CLOSE_STEPS steps, starting at least MIN_GAP steps after the previous attempt's start, so the 20-step windows
-(state rows j..j+20, row j = the state when the close is issued) do not overlap. Each attempt is labelled with the
-event-set grasp rule (gen_events.grasp_label) for the episode's target (obj_of_interest[0]); a grasp on another
-object is a FAILURE for the target, and attempts whose gripper is more than OFF_TARGET_M from the target at the
-close are broken out as off-target. AMBIGUOUS attempts and windows cut by the episode end are counted, not scored.
+(state rows j..j+20, row j = the state when the close is issued) do not overlap. Each attempt is labelled by contact
+alone (contact_label): SUCCESS when both finger pads touch the episode's target (obj_of_interest[0]) at row j+20,
+1 s after the close, else FAILURE. The label reads no pose, so it does not depend on what the monitor measures. A
+grasp on another object is a FAILURE for the target, and attempts whose gripper is more than OFF_TARGET_M from the
+target at the close are broken out as off-target. Windows cut by the episode end are counted, not scored.
 
 Scoring, with oracle.py's monitor unchanged:
 - primary (held-out): conformal thresholds fitted once on the GRASP natural SUCCESS events of data/events;
@@ -117,23 +118,21 @@ def episodes_of(run):
     return [episode(p) for p in sorted((Path(run.record["config"]["libero_run"]) / "states").glob("*.npz"))]
 
 
+def contact_label(steps):
+    """SUCCESS when both finger pads touch the target at the window's last row (1 s after the close), else FAILURE."""
+    last = steps[WINDOW]
+    return "SUCCESS" if last["contact_finger1"] and last["contact_finger2"] else "FAILURE"
+
+
 def label_attempts(episodes):
-    """(events, labels, ambiguous ids, {id: episode}, {id: off_target}) for every scored-or-ambiguous window."""
-    import numpy as np
-
-    from gen_events import grasp_label
-
-    events, labels, ambiguous, ep_of, off = [], {}, set(), {}, {}
+    """(events, labels, {id: episode}, {id: off_target}) for every full window."""
+    events, labels, ep_of, off = [], {}, {}, {}
     for ep in episodes:
         for w in ep["windows"]:
-            label = grasp_label(w["steps"], np.asarray(w["steps"][0]["target_pos"]))[0]
             ep_of[w["event_id"]], off[w["event_id"]] = ep, w["off_target"]
-            if label == "AMBIGUOUS":
-                ambiguous.add(w["event_id"])
-                continue
             events.append({"event_id": w["event_id"], "steps": w["steps"]})
-            labels[w["event_id"]] = {"label": label, "source": "natural"}
-    return events, labels, ambiguous, ep_of, off
+            labels[w["event_id"]] = {"label": contact_label(w["steps"]), "source": "natural"}
+    return events, labels, ep_of, off
 
 
 def groups_of(ep, off_target=None):
@@ -233,10 +232,10 @@ def any_alarm_rows(run, condition, step_records, labels, ep_of, off):
 def unit(run_dir, part):
     run, data = open_run(run_dir)
     episodes = episodes_of(run)
-    events, labels, ambiguous, ep_of, off = label_attempts(episodes)
+    events, labels, ep_of, off = label_attempts(episodes)
     out = {"metrics": [], "event_scores": []}
     if part == "episodes":
-        out["metrics"] = episode_rows(run, episodes, labels, ambiguous, ep_of, off)
+        out["metrics"] = episode_rows(run, episodes, labels, ep_of, off)
     else:
         steps = range(1, WINDOW + 1)
         if part == "primary":
@@ -279,7 +278,7 @@ def by_cell(episodes):
     return out
 
 
-def episode_rows(run, episodes, labels, ambiguous, ep_of, off):
+def episode_rows(run, episodes, labels, ep_of, off):
     """Attempt counts, coverage and the frame-repeat check per policy x setting."""
     import numpy as np
 
@@ -288,20 +287,16 @@ def episode_rows(run, episodes, labels, ambiguous, ep_of, off):
     for group, eps in by_cell(episodes).items():
         names = {ep["episode"] for ep in eps}
         ids = [i for i in labels if ep_of[i]["episode"] in names]
-        amb = [i for i in ambiguous if ep_of[i]["episode"] in names]
         failed = [ep for ep in eps if not ep["success"]]
         covered = sum(ep["episode"] in scored_eps for ep in failed)
         counts = {"n_episodes": len(eps), "n_failed_episodes": len(failed), "n_failed_with_attempt": covered,
                   "n_literal_attempts": sum(ep["n_literal"] for ep in eps),
                   "n_attempts": sum(ep["n_attempts"] for ep in eps), "n_truncated": sum(ep["n_truncated"] for ep in eps),
-                  "n_ambiguous": len(amb), "n_scored": len(ids),
+                  "n_scored": len(ids),
                   "n_success": sum(labels[i]["label"] == "SUCCESS" for i in ids),
                   "n_failure": sum(labels[i]["label"] == "FAILURE" for i in ids),
                   "n_off_target": sum(off[i] for i in ids)}
         rows += [row(run, "normal", "attempts", group, m, v, v, subject_type="dataset") for m, v in counts.items()]
-        if ids or amb:
-            rows.append(row(run, "normal", "attempts", group, "ambiguous_rate", len(amb) / (len(ids) + len(amb)),
-                            len(ids) + len(amb), ci=wilson_ci(len(amb), len(ids) + len(amb)), subject_type="dataset"))
         if failed:
             rows.append(row(run, "normal", "episodes", group, "coverage", covered / len(failed), len(failed),
                             ci=wilson_ci(covered, len(failed)), subject_type="dataset"))
@@ -393,7 +388,8 @@ def main():
                             "attempt": (f"gripper command switches from <= 0 to > 0 and stays > 0 for {MIN_CLOSE_STEPS} "
                                         f"steps, >= {MIN_GAP} steps after the previous attempt's start; window = state "
                                         f"rows j..j+{WINDOW}"),
-                            "label": "gen_events.grasp_label for obj_of_interest[0]; AMBIGUOUS counted, not scored",
+                            "label": (f"contact_label: SUCCESS when both finger pads touch obj_of_interest[0] at row "
+                                      f"j+{WINDOW} (1 s after the close), else FAILURE"),
                             "off_target_m": OFF_TARGET_M, "bootstrap": f"{BOOTSTRAP} draws over episodes",
                             "primary": "conformal thresholds (oracle.fit) on data/events GRASP natural SUCCESS events",
                             "secondary": "oracle.score_steps 2-fold cross-fitting within the attempts",
