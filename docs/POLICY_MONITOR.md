@@ -56,3 +56,9 @@ Caveats: with one trial per task the per-policy calibration pools have a few doz
 rank is often the maximum calibration score (recorded as `capped_at_max` in `run.json`); cross-fitted rows pool
 settings and are not held out across them; attempts are not independent within an episode (intervals resample
 episodes).
+
+## On the shared attempt set
+
+`policy/` scores these signals on a shared dataset's attempt ids and cutoffs and writes the prediction files the
+team's scorer reads, with calibration split by episode group. It adds two signals from recent work and a
+finger-opening floor. See `policy/README.md`.
