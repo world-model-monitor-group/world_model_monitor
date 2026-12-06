@@ -59,13 +59,21 @@ uv run --no-sync pytest tests/
 
 Covers repo layout & pin checks (`test_repo.py`), episode-grouped conformal calibration (`test_policy_monitor.py`), VLM prompt/parser/readout logic (`test_vlm.py`), and end-to-end synthetic `unified.py` + table + figure generation (`test_unified.py`).
 
-## Dataset Bundle (HuggingFace Release)
+## Dataset & Monitor Predictions (GitHub Release `v1.0-data`)
 
-The full 5-trial rollout dataset (states, upright live RGB frames, VLM inputs/labels), 251 scripted physical-fault events, and verified CSV/figure results are packaged as a ~690 MB release bundle with three directories:
+The full 5-trial rollout dataset, 251 scripted physical-fault events, and raw per-attempt/per-event monitor predictions are attached to GitHub Release [`v1.0-data`](https://github.com/world-model-monitor-group/world_model_monitor/releases/tag/v1.0-data):
 
-- `rollouts_5trials/` — 200-episode state logs, exported 689-attempt VLM dataset (`inputs.jsonl`, `labels.jsonl`, `images/`), and rollout manifest.
-- `scripted_events_251/` — 251 scripted events (`inputs.jsonl`, `labels.jsonl`, `ambiguous.jsonl`, `images/`).
-- `results/` — verified `unified.csv`, `policy_monitor.csv`, `oracle_rollouts.csv`, `oracle.csv`, `libero_baseline.csv`, `unified_summary.md`, LaTeX tables, and figures.
+- `monitor_predictions.tar.gz` (1.3 MB) — raw predictions from all pose, proprioception, policy, FoundationPose, and VLM monitors needed to rebuild `results/unified.csv`, all tables, and all figures on CPU via `unified.py build`.
+- `rollouts_5trials_states.tar.gz` (37 MB) — per-episode state trajectories, SmolVLA action chunks, OpenVLA token entropies, and rollout manifests needed to reproduce `policy_monitor.py` (Table 2) and `oracle_rollouts.py` locally on CPU.
+- `rollouts_5trials_vlm_dataset.tar` (424 MB) — live RGB frames (`agentview` + `wrist`), inputs, and pure pad-contact labels for the 689 rollout grasp attempts used by all VLM monitors.
+- `scripted_events_251.tar` (230 MB) — RGB frames, poses, inputs, and labels for the 251 scripted physical-fault events (209 scored, including 36 mid-transport drops).
+
+Example — reproduce Table 2 (`policy_monitor.py`) locally on CPU without GPUs or Ray:
+
+```bash
+tar -xzf rollouts_5trials_states.tar.gz
+WMM_LOCAL=1 uv run --no-sync python policy_monitor.py --libero rollouts_5trials --out /tmp/pm_out
+```
 
 ## Repository Layout
 
