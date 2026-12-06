@@ -1,4 +1,4 @@
-% generated from runs: 20261029-060102-oracle_rollouts-libero_object_b1
+% generated from runs: 20261205-085305-oracle_rollouts-unified_3trials
 \begin{table}[t]
 \small
 \caption{Sequential rule on the VLAs' grasp attempts: SUCCESS attempts with a per-step alarm at any step up to 0.25\,s and up to 1\,s; the per-cutoff conformal bound does not cover this rule.}
@@ -8,13 +8,13 @@
  &  & Any-alarm false-alarm rate, $\le$1\,s & Any-alarm false-alarm rate, $\le$0.25\,s \\
 Condition & Method &  &  \\
 \midrule
-\multirow[t]{3}{*}{Rollout-calibrated} & Oracle, combined & 0.358 & 0.358 \\
- & Oracle, object term & 0.170 & 0.094 \\
- & Oracle, robot term & 0.226 & 0.094 \\
+\multirow[t]{3}{*}{Rollout-calibrated} & Oracle, combined & 0.079 & 0.053 \\
+ & Oracle, object term & 0.092 & 0.072 \\
+ & Oracle, robot term & 0.118 & 0.046 \\
 \cmidrule(l){1-4}
-\multirow[t]{3}{*}{Transfer} & Oracle, combined & 0.981 & 0.981 \\
- & Oracle, object term & 0.415 & 0.340 \\
- & Oracle, robot term & 0.925 & 0.906 \\
+\multirow[t]{3}{*}{Transfer} & Oracle, combined & 0.954 & 0.947 \\
+ & Oracle, object term & 0.513 & 0.447 \\
+ & Oracle, robot term & 0.849 & 0.842 \\
 \bottomrule
 \end{tabular}
 \end{table}

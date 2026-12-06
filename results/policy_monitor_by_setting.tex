@@ -1,0 +1,39 @@
+% generated from runs: 20261205-085443-policy_monitor-unified_3trials
+\begin{table}[t]
+\small
+\caption{Policy-based monitor at 0.25\,s by policy and setting. Normal-calibrated rows apply thresholds fitted on the policy's Normal successes to its camera-staleness settings.}
+\label{tab:policy_monitor_by_setting}
+\begin{tabular}{llllll}
+\toprule
+ &  &  & AUROC & Failure recall & False-alarm rate \\
+Condition & Group & Method &  &  &  \\
+\midrule
+\multirow[t]{14}{*}{Cross-fitted} & \multirow[t]{4}{*}{smolvla/Normal} & Policy, combined & 0.834 & 0.086 & 0.000 \\
+ &  & Policy, motion & 0.495 & 0.057 & 0.037 \\
+ &  & Policy, plan & 0.836 & 0.171 & 0.000 \\
+ &  & Policy, step & 0.772 & 0.086 & 0.019 \\
+\cmidrule(l){2-6}
+ & \multirow[t]{4}{*}{smolvla/B1.delay0.5s\_agent} & Policy, combined & 0.735 & 0.018 & 0.036 \\
+ &  & Policy, motion & 0.421 & 0.030 & 0.036 \\
+ &  & Policy, plan & 0.705 & 0.048 & 0.054 \\
+ &  & Policy, step & 0.744 & 0.055 & 0.036 \\
+\cmidrule(l){2-6}
+ & \multirow[t]{3}{*}{openvla/Normal} & Policy, combined & 0.510 & 0.115 & 0.048 \\
+ &  & Policy, entropy & 0.510 & 0.115 & 0.048 \\
+ &  & Policy, motion & 0.412 & 0.092 & 0.024 \\
+\cmidrule(l){2-6}
+ & \multirow[t]{3}{*}{openvla/B1.delay0.5s\_agent} & Policy, combined & -- & 0.148 & -- \\
+ &  & Policy, entropy & -- & 0.148 & -- \\
+ &  & Policy, motion & -- & 0.120 & -- \\
+\cmidrule(l){1-6} \cmidrule(l){2-6}
+\multirow[t]{7}{*}{Normal-calibrated} & \multirow[t]{4}{*}{smolvla/B1.delay0.5s\_agent} & Policy, combined & 0.739 & 0.061 & 0.071 \\
+ &  & Policy, motion & 0.502 & 0.091 & 0.161 \\
+ &  & Policy, plan & 0.705 & 0.248 & 0.071 \\
+ &  & Policy, step & 0.744 & 0.164 & 0.054 \\
+\cmidrule(l){2-6}
+ & \multirow[t]{3}{*}{openvla/B1.delay0.5s\_agent} & Policy, combined & -- & 0.144 & -- \\
+ &  & Policy, entropy & -- & 0.144 & -- \\
+ &  & Policy, motion & -- & 0.188 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}

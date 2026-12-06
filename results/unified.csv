@@ -1,0 +1,782 @@
+table,monitor,subject,condition,group,cutoff_steps,metric,value,ci_low,ci_high,n,run_id
+table_a_meta,dataset,episodes,all,all,,n_episodes,197,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle combined (transfer)",oracle.combined,transfer,all,5,auroc,0.813609,0.783742,0.843185,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle combined (transfer)",oracle.combined,transfer,all,5,f1,0.839963,0.807985,0.867491,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle combined (transfer)",oracle.combined,transfer,all,5,failure_recall,0.845438,0.815094,0.873935,537,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle combined (transfer)",oracle.combined,transfer,all,5,false_alarm_rate,0.592105,0.492857,0.684211,152,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle combined (transfer)",oracle.combined,transfer,all,5,accuracy,0.748911,0.708899,0.786594,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle combined (transfer)",oracle.combined,transfer,all,5,failure_precision,0.834559,0.786538,0.878216,544,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle combined (transfer)",oracle.combined,transfer,all,5,decision_ready_s,0.250054,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle combined (transfer)",oracle.combined,transfer,all,10,auroc,0.881983,0.854170,0.909755,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle combined (transfer)",oracle.combined,transfer,all,10,f1,0.887405,0.862823,0.910256,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle combined (transfer)",oracle.combined,transfer,all,10,failure_recall,0.865922,0.835214,0.893574,537,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle combined (transfer)",oracle.combined,transfer,all,10,false_alarm_rate,0.302632,0.224490,0.384058,152,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle combined (transfer)",oracle.combined,transfer,all,10,accuracy,0.828737,0.797823,0.859482,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle combined (transfer)",oracle.combined,transfer,all,10,failure_precision,0.909980,0.876016,0.942116,511,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle combined (transfer)",oracle.combined,transfer,all,10,decision_ready_s,0.500054,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle combined (transfer)",oracle.combined,transfer,all,20,auroc,0.949096,0.929411,0.966582,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle combined (transfer)",oracle.combined,transfer,all,20,f1,0.933089,0.912821,0.951004,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle combined (transfer)",oracle.combined,transfer,all,20,failure_recall,0.947858,0.925217,0.967433,537,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle combined (transfer)",oracle.combined,transfer,all,20,false_alarm_rate,0.296053,0.218750,0.375796,152,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle combined (transfer)",oracle.combined,transfer,all,20,accuracy,0.894049,0.866473,0.920705,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle combined (transfer)",oracle.combined,transfer,all,20,failure_precision,0.918773,0.886792,0.946274,554,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle combined (transfer)",oracle.combined,transfer,all,20,decision_ready_s,1.000054,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle object (transfer)",oracle.object,transfer,all,5,auroc,0.764040,0.720210,0.806982,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle object (transfer)",oracle.object,transfer,all,5,f1,0.755789,0.712919,0.793196,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle object (transfer)",oracle.object,transfer,all,5,failure_recall,0.668529,0.615854,0.715596,537,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle object (transfer)",oracle.object,transfer,all,5,false_alarm_rate,0.355263,0.283133,0.447368,152,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle object (transfer)",oracle.object,transfer,all,5,accuracy,0.663280,0.620955,0.703846,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle object (transfer)",oracle.object,transfer,all,5,failure_precision,0.869249,0.827381,0.907328,413,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle object (transfer)",oracle.object,transfer,all,5,decision_ready_s,0.250054,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle object (transfer)",oracle.object,transfer,all,10,auroc,0.844200,0.803458,0.879433,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle object (transfer)",oracle.object,transfer,all,10,f1,0.812435,0.775176,0.842629,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle object (transfer)",oracle.object,transfer,all,10,failure_recall,0.729981,0.683019,0.771062,537,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle object (transfer)",oracle.object,transfer,all,10,false_alarm_rate,0.236842,0.166667,0.316176,152,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle object (transfer)",oracle.object,transfer,all,10,accuracy,0.737300,0.697674,0.775229,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle object (transfer)",oracle.object,transfer,all,10,failure_precision,0.915888,0.882353,0.942922,428,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle object (transfer)",oracle.object,transfer,all,10,decision_ready_s,0.500054,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle object (transfer)",oracle.object,transfer,all,20,auroc,0.911399,0.882254,0.936680,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle object (transfer)",oracle.object,transfer,all,20,f1,0.891451,0.864619,0.914203,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle object (transfer)",oracle.object,transfer,all,20,failure_recall,0.864060,0.826568,0.898340,537,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle object (transfer)",oracle.object,transfer,all,20,false_alarm_rate,0.263158,0.188571,0.348837,152,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle object (transfer)",oracle.object,transfer,all,20,accuracy,0.835994,0.801460,0.867153,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle object (transfer)",oracle.object,transfer,all,20,failure_precision,0.920635,0.890295,0.946108,504,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle object (transfer)",oracle.object,transfer,all,20,decision_ready_s,1.000054,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Proprioception, finger opening (transfer)",oracle.robot,transfer,all,5,auroc,0.727237,0.679177,0.772739,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Proprioception, finger opening (transfer)",oracle.robot,transfer,all,5,f1,0.714754,0.669951,0.753880,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Proprioception, finger opening (transfer)",oracle.robot,transfer,all,5,failure_recall,0.608939,0.560377,0.657763,537,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Proprioception, finger opening (transfer)",oracle.robot,transfer,all,5,false_alarm_rate,0.335526,0.229730,0.443709,152,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Proprioception, finger opening (transfer)",oracle.robot,transfer,all,5,accuracy,0.621190,0.575145,0.667200,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Proprioception, finger opening (transfer)",oracle.robot,transfer,all,5,failure_precision,0.865079,0.804878,0.911483,378,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Proprioception, finger opening (transfer)",oracle.robot,transfer,all,5,decision_ready_s,0.250054,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Proprioception, finger opening (transfer)",oracle.robot,transfer,all,10,auroc,0.834497,0.798733,0.868711,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Proprioception, finger opening (transfer)",oracle.robot,transfer,all,10,f1,0.822798,0.788177,0.854130,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Proprioception, finger opening (transfer)",oracle.robot,transfer,all,10,failure_recall,0.739292,0.697723,0.779497,537,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Proprioception, finger opening (transfer)",oracle.robot,transfer,all,10,false_alarm_rate,0.203947,0.102740,0.312925,152,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Proprioception, finger opening (transfer)",oracle.robot,transfer,all,10,accuracy,0.751814,0.710187,0.792208,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Proprioception, finger opening (transfer)",oracle.robot,transfer,all,10,failure_precision,0.927570,0.876884,0.966825,428,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Proprioception, finger opening (transfer)",oracle.robot,transfer,all,10,decision_ready_s,0.500054,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Proprioception, finger opening (transfer)",oracle.robot,transfer,all,20,auroc,0.862124,0.827215,0.894929,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Proprioception, finger opening (transfer)",oracle.robot,transfer,all,20,f1,0.836735,0.799603,0.870614,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Proprioception, finger opening (transfer)",oracle.robot,transfer,all,20,failure_recall,0.763501,0.714836,0.810565,537,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Proprioception, finger opening (transfer)",oracle.robot,transfer,all,20,false_alarm_rate,0.217105,0.114504,0.326667,152,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Proprioception, finger opening (transfer)",oracle.robot,transfer,all,20,accuracy,0.767779,0.723032,0.809896,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Proprioception, finger opening (transfer)",oracle.robot,transfer,all,20,failure_precision,0.925508,0.875566,0.965293,443,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Proprioception, finger opening (transfer)",oracle.robot,transfer,all,20,decision_ready_s,1.000054,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, native (SmolVLA plan / OpenVLA entropy)",policy.native,cross-fitted,all,5,auroc,0.562237,0.498205,0.624503,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, native (SmolVLA plan / OpenVLA entropy)",policy.native,cross-fitted,all,5,f1,0.202322,0.158576,0.242613,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, native (SmolVLA plan / OpenVLA entropy)",policy.native,cross-fitted,all,5,failure_recall,0.113594,0.086572,0.139706,537,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, native (SmolVLA plan / OpenVLA entropy)",policy.native,cross-fitted,all,5,false_alarm_rate,0.032895,0.007194,0.061069,152,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, native (SmolVLA plan / OpenVLA entropy)",policy.native,cross-fitted,all,5,accuracy,0.301887,0.258287,0.351946,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, native (SmolVLA plan / OpenVLA entropy)",policy.native,cross-fitted,all,5,failure_precision,0.924242,0.850000,0.984127,66,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, native (SmolVLA plan / OpenVLA entropy)",policy.native,cross-fitted,all,5,decision_ready_s,0.595381,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, native (SmolVLA plan / OpenVLA entropy)",policy.native,cross-fitted,all,10,auroc,0.510683,0.435965,0.588562,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, native (SmolVLA plan / OpenVLA entropy)",policy.native,cross-fitted,all,10,f1,0.248387,0.206154,0.289037,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, native (SmolVLA plan / OpenVLA entropy)",policy.native,cross-fitted,all,10,failure_recall,0.143389,0.116466,0.170678,537,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, native (SmolVLA plan / OpenVLA entropy)",policy.native,cross-fitted,all,10,false_alarm_rate,0.039474,0.006757,0.078313,152,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, native (SmolVLA plan / OpenVLA entropy)",policy.native,cross-fitted,all,10,accuracy,0.323657,0.279494,0.373846,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, native (SmolVLA plan / OpenVLA entropy)",policy.native,cross-fitted,all,10,failure_precision,0.927711,0.844444,0.987500,83,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, native (SmolVLA plan / OpenVLA entropy)",policy.native,cross-fitted,all,10,decision_ready_s,0.845381,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, native (SmolVLA plan / OpenVLA entropy)",policy.native,cross-fitted,all,20,auroc,0.498560,0.417725,0.584997,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, native (SmolVLA plan / OpenVLA entropy)",policy.native,cross-fitted,all,20,f1,0.400000,0.346154,0.452096,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, native (SmolVLA plan / OpenVLA entropy)",policy.native,cross-fitted,all,20,failure_recall,0.255121,0.214425,0.297189,537,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, native (SmolVLA plan / OpenVLA entropy)",policy.native,cross-fitted,all,20,false_alarm_rate,0.072368,0.016393,0.136905,152,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, native (SmolVLA plan / OpenVLA entropy)",policy.native,cross-fitted,all,20,accuracy,0.403483,0.359238,0.448680,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, native (SmolVLA plan / OpenVLA entropy)",policy.native,cross-fitted,all,20,failure_precision,0.925676,0.852459,0.984496,148,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, native (SmolVLA plan / OpenVLA entropy)",policy.native,cross-fitted,all,20,decision_ready_s,1.345381,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle combined (cross-fitted)",oracle.combined,cross-fitted,all,5,auroc,0.810056,0.775256,0.845221,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle combined (cross-fitted)",oracle.combined,cross-fitted,all,5,f1,0.659287,0.607843,0.705570,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle combined (cross-fitted)",oracle.combined,cross-fitted,all,5,failure_recall,0.499069,0.444853,0.551913,537,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle combined (cross-fitted)",oracle.combined,cross-fitted,all,5,false_alarm_rate,0.052632,0.014599,0.097561,152,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle combined (cross-fitted)",oracle.combined,cross-fitted,all,5,accuracy,0.597968,0.554813,0.646628,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle combined (cross-fitted)",oracle.combined,cross-fitted,all,5,failure_precision,0.971014,0.944251,0.992157,276,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle combined (cross-fitted)",oracle.combined,cross-fitted,all,5,decision_ready_s,0.250000,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle combined (cross-fitted)",oracle.combined,cross-fitted,all,10,auroc,0.923687,0.899852,0.946749,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle combined (cross-fitted)",oracle.combined,cross-fitted,all,10,f1,0.815789,0.781921,0.846154,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle combined (cross-fitted)",oracle.combined,cross-fitted,all,10,failure_recall,0.692737,0.644444,0.736948,537,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle combined (cross-fitted)",oracle.combined,cross-fitted,all,10,false_alarm_rate,0.019737,0.000000,0.043796,152,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle combined (cross-fitted)",oracle.combined,cross-fitted,all,10,accuracy,0.756168,0.720170,0.793363,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle combined (cross-fitted)",oracle.combined,cross-fitted,all,10,failure_precision,0.992000,0.981865,1.000000,375,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle combined (cross-fitted)",oracle.combined,cross-fitted,all,10,decision_ready_s,0.500000,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle combined (cross-fitted)",oracle.combined,cross-fitted,all,20,auroc,0.959791,0.943603,0.973885,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle combined (cross-fitted)",oracle.combined,cross-fitted,all,20,f1,0.916917,0.897608,0.934394,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle combined (cross-fitted)",oracle.combined,cross-fitted,all,20,failure_recall,0.852886,0.820106,0.882250,537,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle combined (cross-fitted)",oracle.combined,cross-fitted,all,20,false_alarm_rate,0.026316,0.005525,0.054422,152,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle combined (cross-fitted)",oracle.combined,cross-fitted,all,20,accuracy,0.879536,0.854766,0.903930,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle combined (cross-fitted)",oracle.combined,cross-fitted,all,20,failure_precision,0.991342,0.981520,0.998165,462,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle combined (cross-fitted)",oracle.combined,cross-fitted,all,20,decision_ready_s,1.000000,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle object (cross-fitted)",oracle.object,cross-fitted,all,5,auroc,0.764040,0.720210,0.806982,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle object (cross-fitted)",oracle.object,cross-fitted,all,5,f1,0.553191,0.499314,0.599287,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle object (cross-fitted)",oracle.object,cross-fitted,all,5,failure_recall,0.387337,0.337474,0.433594,537,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle object (cross-fitted)",oracle.object,cross-fitted,all,5,false_alarm_rate,0.046053,0.014815,0.082192,152,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle object (cross-fitted)",oracle.object,cross-fitted,all,5,accuracy,0.512337,0.468085,0.559748,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle object (cross-fitted)",oracle.object,cross-fitted,all,5,failure_precision,0.967442,0.938967,0.990291,215,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle object (cross-fitted)",oracle.object,cross-fitted,all,5,decision_ready_s,0.250000,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle object (cross-fitted)",oracle.object,cross-fitted,all,10,auroc,0.844200,0.803458,0.879433,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle object (cross-fitted)",oracle.object,cross-fitted,all,10,f1,0.689238,0.643148,0.733702,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle object (cross-fitted)",oracle.object,cross-fitted,all,10,failure_recall,0.530726,0.478022,0.582988,537,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle object (cross-fitted)",oracle.object,cross-fitted,all,10,false_alarm_rate,0.032895,0.006579,0.062500,152,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle object (cross-fitted)",oracle.object,cross-fitted,all,10,accuracy,0.626996,0.585516,0.673344,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle object (cross-fitted)",oracle.object,cross-fitted,all,10,failure_precision,0.982759,0.965753,0.996633,290,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle object (cross-fitted)",oracle.object,cross-fitted,all,10,decision_ready_s,0.500000,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle object (cross-fitted)",oracle.object,cross-fitted,all,20,auroc,0.911399,0.882254,0.936680,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle object (cross-fitted)",oracle.object,cross-fitted,all,20,f1,0.855026,0.824000,0.881650,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle object (cross-fitted)",oracle.object,cross-fitted,all,20,failure_recall,0.752328,0.705387,0.793907,537,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle object (cross-fitted)",oracle.object,cross-fitted,all,20,false_alarm_rate,0.026316,0.005525,0.054422,152,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle object (cross-fitted)",oracle.object,cross-fitted,all,20,accuracy,0.801161,0.763812,0.836167,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle object (cross-fitted)",oracle.object,cross-fitted,all,20,failure_precision,0.990196,0.978892,0.997942,408,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Pose, oracle object (cross-fitted)",oracle.object,cross-fitted,all,20,decision_ready_s,1.000000,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Proprioception, finger opening (cross-fitted)",oracle.robot,cross-fitted,all,5,auroc,0.758012,0.712134,0.803514,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Proprioception, finger opening (cross-fitted)",oracle.robot,cross-fitted,all,5,f1,0.646766,0.597826,0.691502,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Proprioception, finger opening (cross-fitted)",oracle.robot,cross-fitted,all,5,failure_recall,0.484171,0.435115,0.535135,537,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Proprioception, finger opening (cross-fitted)",oracle.robot,cross-fitted,all,5,false_alarm_rate,0.046053,0.012739,0.088235,152,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Proprioception, finger opening (cross-fitted)",oracle.robot,cross-fitted,all,5,accuracy,0.587808,0.549790,0.631965,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Proprioception, finger opening (cross-fitted)",oracle.robot,cross-fitted,all,5,failure_precision,0.973783,0.947137,0.992857,267,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Proprioception, finger opening (cross-fitted)",oracle.robot,cross-fitted,all,5,decision_ready_s,0.250000,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Proprioception, finger opening (cross-fitted)",oracle.robot,cross-fitted,all,10,auroc,0.893524,0.864410,0.921388,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Proprioception, finger opening (cross-fitted)",oracle.robot,cross-fitted,all,10,f1,0.791527,0.753529,0.825366,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Proprioception, finger opening (cross-fitted)",oracle.robot,cross-fitted,all,10,failure_recall,0.661080,0.611993,0.710884,537,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Proprioception, finger opening (cross-fitted)",oracle.robot,cross-fitted,all,10,false_alarm_rate,0.032895,0.000000,0.080000,152,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Proprioception, finger opening (cross-fitted)",oracle.robot,cross-fitted,all,10,accuracy,0.728592,0.686012,0.770563,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Proprioception, finger opening (cross-fitted)",oracle.robot,cross-fitted,all,10,failure_precision,0.986111,0.964706,1.000000,360,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Proprioception, finger opening (cross-fitted)",oracle.robot,cross-fitted,all,10,decision_ready_s,0.500000,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Proprioception, finger opening (cross-fitted)",oracle.robot,cross-fitted,all,20,auroc,0.880084,0.848572,0.909129,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Proprioception, finger opening (cross-fitted)",oracle.robot,cross-fitted,all,20,f1,0.741860,0.693456,0.783715,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Proprioception, finger opening (cross-fitted)",oracle.robot,cross-fitted,all,20,failure_recall,0.594041,0.535390,0.649156,537,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Proprioception, finger opening (cross-fitted)",oracle.robot,cross-fitted,all,20,false_alarm_rate,0.026316,0.000000,0.072848,152,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Proprioception, finger opening (cross-fitted)",oracle.robot,cross-fitted,all,20,accuracy,0.677794,0.629921,0.723794,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Proprioception, finger opening (cross-fitted)",oracle.robot,cross-fitted,all,20,failure_precision,0.987616,0.965157,1.000000,323,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Proprioception, finger opening (cross-fitted)",oracle.robot,cross-fitted,all,20,decision_ready_s,1.000000,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, SmolVLA plan (cross-fitted)",policy.plan,cross-fitted,policy=smolvla,5,auroc,0.738750,0.687724,0.791098,310,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, SmolVLA plan (cross-fitted)",policy.plan,cross-fitted,policy=smolvla,5,f1,0.129032,0.067797,0.190141,310,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, SmolVLA plan (cross-fitted)",policy.plan,cross-fitted,policy=smolvla,5,failure_recall,0.070000,0.035874,0.107143,200,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, SmolVLA plan (cross-fitted)",policy.plan,cross-fitted,policy=smolvla,5,false_alarm_rate,0.027273,0.000000,0.063636,110,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, SmolVLA plan (cross-fitted)",policy.plan,cross-fitted,policy=smolvla,5,accuracy,0.390323,0.306250,0.485342,310,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, SmolVLA plan (cross-fitted)",policy.plan,cross-fitted,policy=smolvla,5,failure_precision,0.823529,0.615385,1.000000,17,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, SmolVLA plan (cross-fitted)",policy.plan,cross-fitted,policy=smolvla,5,decision_ready_s,0.725632,,,310,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, SmolVLA plan (cross-fitted)",policy.plan,cross-fitted,policy=smolvla,10,auroc,0.790864,0.724533,0.852805,310,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, SmolVLA plan (cross-fitted)",policy.plan,cross-fitted,policy=smolvla,10,f1,0.217391,0.148148,0.290657,310,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, SmolVLA plan (cross-fitted)",policy.plan,cross-fitted,policy=smolvla,10,failure_recall,0.125000,0.081545,0.174528,200,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, SmolVLA plan (cross-fitted)",policy.plan,cross-fitted,policy=smolvla,10,false_alarm_rate,0.045455,0.000000,0.099237,110,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, SmolVLA plan (cross-fitted)",policy.plan,cross-fitted,policy=smolvla,10,accuracy,0.419355,0.342784,0.506536,310,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, SmolVLA plan (cross-fitted)",policy.plan,cross-fitted,policy=smolvla,10,failure_precision,0.833333,0.625000,1.000000,30,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, SmolVLA plan (cross-fitted)",policy.plan,cross-fitted,policy=smolvla,10,decision_ready_s,0.975632,,,310,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, SmolVLA plan (cross-fitted)",policy.plan,cross-fitted,policy=smolvla,20,auroc,0.848136,0.773197,0.912499,310,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, SmolVLA plan (cross-fitted)",policy.plan,cross-fitted,policy=smolvla,20,f1,0.415094,0.322275,0.501931,310,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, SmolVLA plan (cross-fitted)",policy.plan,cross-fitted,policy=smolvla,20,failure_recall,0.275000,0.202381,0.354430,200,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, SmolVLA plan (cross-fitted)",policy.plan,cross-fitted,policy=smolvla,20,false_alarm_rate,0.090909,0.011111,0.179487,110,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, SmolVLA plan (cross-fitted)",policy.plan,cross-fitted,policy=smolvla,20,accuracy,0.500000,0.435294,0.571930,310,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, SmolVLA plan (cross-fitted)",policy.plan,cross-fitted,policy=smolvla,20,failure_precision,0.846154,0.686047,0.976190,65,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, SmolVLA plan (cross-fitted)",policy.plan,cross-fitted,policy=smolvla,20,decision_ready_s,1.475632,,,310,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, OpenVLA entropy (cross-fitted)",policy.entropy,cross-fitted,policy=openvla,5,auroc,0.660979,0.579706,0.755866,379,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, OpenVLA entropy (cross-fitted)",policy.entropy,cross-fitted,policy=openvla,5,f1,0.243523,0.188791,0.297229,379,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, OpenVLA entropy (cross-fitted)",policy.entropy,cross-fitted,policy=openvla,5,failure_recall,0.139466,0.104918,0.175159,337,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, OpenVLA entropy (cross-fitted)",policy.entropy,cross-fitted,policy=openvla,5,false_alarm_rate,0.047619,0.000000,0.111111,42,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, OpenVLA entropy (cross-fitted)",policy.entropy,cross-fitted,policy=openvla,5,accuracy,0.229551,0.184080,0.278820,379,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, OpenVLA entropy (cross-fitted)",policy.entropy,cross-fitted,policy=openvla,5,failure_precision,0.959184,0.894737,1.000000,49,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, OpenVLA entropy (cross-fitted)",policy.entropy,cross-fitted,policy=openvla,5,decision_ready_s,0.488844,,,379,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, OpenVLA entropy (cross-fitted)",policy.entropy,cross-fitted,policy=openvla,10,auroc,0.708280,0.626199,0.802001,379,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, OpenVLA entropy (cross-fitted)",policy.entropy,cross-fitted,policy=openvla,10,f1,0.266667,0.215000,0.320242,379,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, OpenVLA entropy (cross-fitted)",policy.entropy,cross-fitted,policy=openvla,10,failure_recall,0.154303,0.120743,0.191223,337,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, OpenVLA entropy (cross-fitted)",policy.entropy,cross-fitted,policy=openvla,10,false_alarm_rate,0.023810,0.000000,0.083333,42,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, OpenVLA entropy (cross-fitted)",policy.entropy,cross-fitted,policy=openvla,10,accuracy,0.245383,0.198966,0.297362,379,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, OpenVLA entropy (cross-fitted)",policy.entropy,cross-fitted,policy=openvla,10,failure_precision,0.981132,0.933333,1.000000,53,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, OpenVLA entropy (cross-fitted)",policy.entropy,cross-fitted,policy=openvla,10,decision_ready_s,0.738844,,,379,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, OpenVLA entropy (cross-fitted)",policy.entropy,cross-fitted,policy=openvla,20,auroc,0.710930,0.622802,0.801845,379,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, OpenVLA entropy (cross-fitted)",policy.entropy,cross-fitted,policy=openvla,20,f1,0.390476,0.320186,0.452747,379,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, OpenVLA entropy (cross-fitted)",policy.entropy,cross-fitted,policy=openvla,20,failure_recall,0.243323,0.190608,0.293255,337,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, OpenVLA entropy (cross-fitted)",policy.entropy,cross-fitted,policy=openvla,20,false_alarm_rate,0.023810,0.000000,0.083333,42,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, OpenVLA entropy (cross-fitted)",policy.entropy,cross-fitted,policy=openvla,20,accuracy,0.324538,0.270557,0.377522,379,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, OpenVLA entropy (cross-fitted)",policy.entropy,cross-fitted,policy=openvla,20,failure_precision,0.987952,0.957746,1.000000,83,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, OpenVLA entropy (cross-fitted)",policy.entropy,cross-fitted,policy=openvla,20,decision_ready_s,1.238844,,,379,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, SmolVLA plan (Normal-cal, delay)",policy.plan,normal,policy=smolvla,5,auroc,0.705195,0.640611,0.781750,221,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, SmolVLA plan (Normal-cal, delay)",policy.plan,normal,policy=smolvla,5,f1,0.390476,0.331839,0.450216,221,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, SmolVLA plan (Normal-cal, delay)",policy.plan,normal,policy=smolvla,5,failure_recall,0.248485,0.204545,0.298780,165,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, SmolVLA plan (Normal-cal, delay)",policy.plan,normal,policy=smolvla,5,false_alarm_rate,0.071429,0.018519,0.132075,56,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, SmolVLA plan (Normal-cal, delay)",policy.plan,normal,policy=smolvla,5,accuracy,0.420814,0.352941,0.507109,221,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, SmolVLA plan (Normal-cal, delay)",policy.plan,normal,policy=smolvla,5,failure_precision,0.911111,0.816327,0.980392,45,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, SmolVLA plan (Normal-cal, delay)",policy.plan,normal,policy=smolvla,5,decision_ready_s,0.725645,,,221,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, SmolVLA plan (Normal-cal, delay)",policy.plan,normal,policy=smolvla,10,auroc,0.738961,0.648789,0.835611,221,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, SmolVLA plan (Normal-cal, delay)",policy.plan,normal,policy=smolvla,10,f1,0.514768,0.442211,0.571429,221,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, SmolVLA plan (Normal-cal, delay)",policy.plan,normal,policy=smolvla,10,failure_recall,0.369697,0.310160,0.425287,165,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, SmolVLA plan (Normal-cal, delay)",policy.plan,normal,policy=smolvla,10,false_alarm_rate,0.196429,0.063830,0.328571,56,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, SmolVLA plan (Normal-cal, delay)",policy.plan,normal,policy=smolvla,10,accuracy,0.479638,0.424603,0.546448,221,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, SmolVLA plan (Normal-cal, delay)",policy.plan,normal,policy=smolvla,10,failure_precision,0.847222,0.705882,0.955882,72,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, SmolVLA plan (Normal-cal, delay)",policy.plan,normal,policy=smolvla,10,decision_ready_s,0.975645,,,221,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, SmolVLA plan (Normal-cal, delay)",policy.plan,normal,policy=smolvla,20,auroc,0.767424,0.652198,0.884314,221,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, SmolVLA plan (Normal-cal, delay)",policy.plan,normal,policy=smolvla,20,f1,0.744828,0.666667,0.804071,221,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, SmolVLA plan (Normal-cal, delay)",policy.plan,normal,policy=smolvla,20,failure_recall,0.654545,0.568000,0.728723,165,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, SmolVLA plan (Normal-cal, delay)",policy.plan,normal,policy=smolvla,20,false_alarm_rate,0.303571,0.125000,0.479452,56,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, SmolVLA plan (Normal-cal, delay)",policy.plan,normal,policy=smolvla,20,accuracy,0.665158,0.597222,0.727273,221,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, SmolVLA plan (Normal-cal, delay)",policy.plan,normal,policy=smolvla,20,failure_precision,0.864000,0.740260,0.955357,125,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, SmolVLA plan (Normal-cal, delay)",policy.plan,normal,policy=smolvla,20,decision_ready_s,1.475645,,,221,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, OpenVLA entropy (Normal-cal, delay)",policy.entropy,normal,policy=openvla,5,f1,0.251748,0.200000,0.305195,250,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, OpenVLA entropy (Normal-cal, delay)",policy.entropy,normal,policy=openvla,5,failure_recall,0.144000,0.111111,0.180077,250,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, OpenVLA entropy (Normal-cal, delay)",policy.entropy,normal,policy=openvla,5,accuracy,0.144000,0.111111,0.180077,250,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, OpenVLA entropy (Normal-cal, delay)",policy.entropy,normal,policy=openvla,5,failure_precision,1.000000,1.000000,1.000000,36,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, OpenVLA entropy (Normal-cal, delay)",policy.entropy,normal,policy=openvla,5,decision_ready_s,0.488858,,,250,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, OpenVLA entropy (Normal-cal, delay)",policy.entropy,normal,policy=openvla,10,f1,0.327759,0.268551,0.392962,250,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, OpenVLA entropy (Normal-cal, delay)",policy.entropy,normal,policy=openvla,10,failure_recall,0.196000,0.155102,0.244526,250,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, OpenVLA entropy (Normal-cal, delay)",policy.entropy,normal,policy=openvla,10,accuracy,0.196000,0.155102,0.244526,250,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, OpenVLA entropy (Normal-cal, delay)",policy.entropy,normal,policy=openvla,10,failure_precision,1.000000,1.000000,1.000000,49,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, OpenVLA entropy (Normal-cal, delay)",policy.entropy,normal,policy=openvla,10,decision_ready_s,0.738858,,,250,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, OpenVLA entropy (Normal-cal, delay)",policy.entropy,normal,policy=openvla,20,f1,0.542274,0.477612,0.602273,250,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, OpenVLA entropy (Normal-cal, delay)",policy.entropy,normal,policy=openvla,20,failure_recall,0.372000,0.313725,0.430894,250,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, OpenVLA entropy (Normal-cal, delay)",policy.entropy,normal,policy=openvla,20,accuracy,0.372000,0.313725,0.430894,250,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, OpenVLA entropy (Normal-cal, delay)",policy.entropy,normal,policy=openvla,20,failure_precision,1.000000,1.000000,1.000000,93,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,"Policy, OpenVLA entropy (Normal-cal, delay)",policy.entropy,normal,policy=openvla,20,decision_ready_s,1.238858,,,250,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Guardian Thinking,guardian_thinking,zero-shot,all,5,auroc,0.663028,0.614386,0.713903,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Guardian Thinking,guardian_thinking,zero-shot,all,5,f1,0.779487,0.736597,0.816683,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Guardian Thinking,guardian_thinking,zero-shot,all,5,failure_recall,0.707635,0.654344,0.756708,537,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Guardian Thinking,guardian_thinking,zero-shot,all,5,false_alarm_rate,0.381579,0.292683,0.465753,152,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Guardian Thinking,guardian_thinking,zero-shot,all,5,accuracy,0.687954,0.644345,0.732733,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Guardian Thinking,guardian_thinking,zero-shot,all,5,failure_precision,0.867580,0.820197,0.911447,438,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Guardian Thinking,guardian_thinking,zero-shot,all,5,decision_ready_s,4.763675,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Guardian Thinking,guardian_thinking,zero-shot,all,10,auroc,0.696419,0.644045,0.749636,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Guardian Thinking,guardian_thinking,zero-shot,all,10,f1,0.784599,0.747497,0.820195,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Guardian Thinking,guardian_thinking,zero-shot,all,10,failure_recall,0.702048,0.654440,0.749057,537,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Guardian Thinking,guardian_thinking,zero-shot,all,10,false_alarm_rate,0.309211,0.211180,0.406667,152,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Guardian Thinking,guardian_thinking,zero-shot,all,10,accuracy,0.699565,0.659794,0.743066,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Guardian Thinking,guardian_thinking,zero-shot,all,10,failure_precision,0.889151,0.843590,0.928571,424,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Guardian Thinking,guardian_thinking,zero-shot,all,10,decision_ready_s,5.149269,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Guardian Thinking,guardian_thinking,zero-shot,all,20,auroc,0.697166,0.650063,0.749879,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Guardian Thinking,guardian_thinking,zero-shot,all,20,f1,0.806876,0.768715,0.841785,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Guardian Thinking,guardian_thinking,zero-shot,all,20,failure_recall,0.743017,0.695122,0.791667,537,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Guardian Thinking,guardian_thinking,zero-shot,all,20,false_alarm_rate,0.348684,0.250000,0.435233,152,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Guardian Thinking,guardian_thinking,zero-shot,all,20,accuracy,0.722787,0.679641,0.765648,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Guardian Thinking,guardian_thinking,zero-shot,all,20,failure_precision,0.882743,0.835141,0.923077,452,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Guardian Thinking,guardian_thinking,zero-shot,all,20,decision_ready_s,5.501010,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Guardian Vanilla,guardian_vanilla,zero-shot,all,5,auroc,0.571186,0.535160,0.609509,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Guardian Vanilla,guardian_vanilla,zero-shot,all,5,f1,0.872758,0.838384,0.900239,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Guardian Vanilla,guardian_vanilla,zero-shot,all,5,failure_recall,0.951583,0.928952,0.970817,537,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Guardian Vanilla,guardian_vanilla,zero-shot,all,5,false_alarm_rate,0.809211,0.735099,0.879518,152,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Guardian Vanilla,guardian_vanilla,zero-shot,all,5,accuracy,0.783745,0.732909,0.826211,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Guardian Vanilla,guardian_vanilla,zero-shot,all,5,failure_precision,0.805994,0.754750,0.848534,634,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Guardian Vanilla,guardian_vanilla,zero-shot,all,5,decision_ready_s,2.837430,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Guardian Vanilla,guardian_vanilla,zero-shot,all,10,auroc,0.544932,0.513623,0.579860,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Guardian Vanilla,guardian_vanilla,zero-shot,all,10,f1,0.861538,0.826131,0.892003,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Guardian Vanilla,guardian_vanilla,zero-shot,all,10,failure_recall,0.938547,0.914019,0.960345,537,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Guardian Vanilla,guardian_vanilla,zero-shot,all,10,false_alarm_rate,0.848684,0.786207,0.904762,152,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Guardian Vanilla,guardian_vanilla,zero-shot,all,10,accuracy,0.764877,0.714961,0.811634,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Guardian Vanilla,guardian_vanilla,zero-shot,all,10,failure_precision,0.796209,0.742230,0.843798,633,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Guardian Vanilla,guardian_vanilla,zero-shot,all,10,decision_ready_s,3.057914,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Guardian Vanilla,guardian_vanilla,zero-shot,all,20,auroc,0.536429,0.507423,0.568570,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Guardian Vanilla,guardian_vanilla,zero-shot,all,20,f1,0.863444,0.826923,0.893064,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Guardian Vanilla,guardian_vanilla,zero-shot,all,20,failure_recall,0.947858,0.928118,0.966132,537,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Guardian Vanilla,guardian_vanilla,zero-shot,all,20,false_alarm_rate,0.875000,0.818182,0.929825,152,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Guardian Vanilla,guardian_vanilla,zero-shot,all,20,accuracy,0.766328,0.714710,0.811054,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Guardian Vanilla,guardian_vanilla,zero-shot,all,20,failure_precision,0.792835,0.742149,0.839779,642,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Guardian Vanilla,guardian_vanilla,zero-shot,all,20,decision_ready_s,3.431887,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Qwen2.5-VL-7B (direct),qwen7b_direct,zero-shot,all,5,auroc,0.500000,0.500000,0.500000,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Qwen2.5-VL-7B (direct),qwen7b_direct,zero-shot,all,5,f1,0.000000,0.000000,0.000000,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Qwen2.5-VL-7B (direct),qwen7b_direct,zero-shot,all,5,failure_recall,0.000000,0.000000,0.000000,537,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Qwen2.5-VL-7B (direct),qwen7b_direct,zero-shot,all,5,false_alarm_rate,0.000000,0.000000,0.000000,152,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Qwen2.5-VL-7B (direct),qwen7b_direct,zero-shot,all,5,accuracy,0.220610,0.173971,0.275758,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Qwen2.5-VL-7B (direct),qwen7b_direct,zero-shot,all,5,decision_ready_s,1.692618,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Qwen2.5-VL-7B (direct),qwen7b_direct,zero-shot,all,10,auroc,0.500000,0.500000,0.500000,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Qwen2.5-VL-7B (direct),qwen7b_direct,zero-shot,all,10,f1,0.000000,0.000000,0.000000,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Qwen2.5-VL-7B (direct),qwen7b_direct,zero-shot,all,10,failure_recall,0.000000,0.000000,0.000000,537,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Qwen2.5-VL-7B (direct),qwen7b_direct,zero-shot,all,10,false_alarm_rate,0.000000,0.000000,0.000000,152,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Qwen2.5-VL-7B (direct),qwen7b_direct,zero-shot,all,10,accuracy,0.220610,0.173971,0.275758,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Qwen2.5-VL-7B (direct),qwen7b_direct,zero-shot,all,10,decision_ready_s,2.026776,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Qwen2.5-VL-7B (direct),qwen7b_direct,zero-shot,all,20,auroc,0.500000,0.500000,0.500000,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Qwen2.5-VL-7B (direct),qwen7b_direct,zero-shot,all,20,f1,0.000000,0.000000,0.000000,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Qwen2.5-VL-7B (direct),qwen7b_direct,zero-shot,all,20,failure_recall,0.000000,0.000000,0.000000,537,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Qwen2.5-VL-7B (direct),qwen7b_direct,zero-shot,all,20,false_alarm_rate,0.000000,0.000000,0.000000,152,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Qwen2.5-VL-7B (direct),qwen7b_direct,zero-shot,all,20,accuracy,0.220610,0.173971,0.275758,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Qwen2.5-VL-7B (direct),qwen7b_direct,zero-shot,all,20,decision_ready_s,2.454445,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Qwen2.5-VL-7B (A/B score),qwen7b_ab,zero-shot,all,5,auroc,0.624002,0.560561,0.689350,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Qwen2.5-VL-7B (A/B score),qwen7b_ab,zero-shot,all,5,f1,0.865546,0.829178,0.895149,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Qwen2.5-VL-7B (A/B score),qwen7b_ab,zero-shot,all,5,failure_recall,0.959032,0.935294,0.979362,537,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Qwen2.5-VL-7B (A/B score),qwen7b_ab,zero-shot,all,5,false_alarm_rate,0.907895,0.858407,0.950549,152,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Qwen2.5-VL-7B (A/B score),qwen7b_ab,zero-shot,all,5,accuracy,0.767779,0.714286,0.813713,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Qwen2.5-VL-7B (A/B score),qwen7b_ab,zero-shot,all,5,failure_precision,0.788668,0.733096,0.834081,653,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Qwen2.5-VL-7B (A/B score),qwen7b_ab,zero-shot,all,5,decision_ready_s,0.582097,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Qwen2.5-VL-7B (A/B score),qwen7b_ab,zero-shot,all,10,auroc,0.651794,0.590110,0.710102,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Qwen2.5-VL-7B (A/B score),qwen7b_ab,zero-shot,all,10,f1,0.839827,0.801187,0.871830,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Qwen2.5-VL-7B (A/B score),qwen7b_ab,zero-shot,all,10,failure_recall,0.903166,0.868762,0.934183,537,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Qwen2.5-VL-7B (A/B score),qwen7b_ab,zero-shot,all,10,false_alarm_rate,0.875000,0.812500,0.926174,152,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Qwen2.5-VL-7B (A/B score),qwen7b_ab,zero-shot,all,10,accuracy,0.731495,0.680064,0.778860,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Qwen2.5-VL-7B (A/B score),qwen7b_ab,zero-shot,all,10,failure_precision,0.784790,0.723906,0.833061,618,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Qwen2.5-VL-7B (A/B score),qwen7b_ab,zero-shot,all,10,decision_ready_s,0.820337,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Qwen2.5-VL-7B (A/B score),qwen7b_ab,zero-shot,all,20,auroc,0.636443,0.570661,0.702700,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Qwen2.5-VL-7B (A/B score),qwen7b_ab,zero-shot,all,20,f1,0.832461,0.791506,0.867271,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Qwen2.5-VL-7B (A/B score),qwen7b_ab,zero-shot,all,20,failure_recall,0.888268,0.847636,0.925620,537,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Qwen2.5-VL-7B (A/B score),qwen7b_ab,zero-shot,all,20,false_alarm_rate,0.868421,0.812121,0.915584,152,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Qwen2.5-VL-7B (A/B score),qwen7b_ab,zero-shot,all,20,accuracy,0.721335,0.666161,0.770956,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Qwen2.5-VL-7B (A/B score),qwen7b_ab,zero-shot,all,20,failure_precision,0.783251,0.723127,0.830585,609,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,Qwen2.5-VL-7B (A/B score),qwen7b_ab,zero-shot,all,20,decision_ready_s,1.320718,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,I-FailSense,ifailsense,zero-shot,all,5,auroc,0.520797,0.458964,0.588417,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,I-FailSense,ifailsense,zero-shot,all,5,f1,0.771292,0.725490,0.811166,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,I-FailSense,ifailsense,zero-shot,all,5,failure_recall,0.750466,0.695811,0.803136,537,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,I-FailSense,ifailsense,zero-shot,all,5,false_alarm_rate,0.690789,0.600000,0.784884,152,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,I-FailSense,ifailsense,zero-shot,all,5,accuracy,0.653120,0.602026,0.704324,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,I-FailSense,ifailsense,zero-shot,all,5,failure_precision,0.793307,0.736449,0.842676,508,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,I-FailSense,ifailsense,zero-shot,all,5,decision_ready_s,0.443842,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,I-FailSense,ifailsense,zero-shot,all,10,auroc,0.552123,0.484606,0.617925,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,I-FailSense,ifailsense,zero-shot,all,10,f1,0.765792,0.712446,0.811245,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,I-FailSense,ifailsense,zero-shot,all,10,failure_recall,0.733706,0.673428,0.792657,537,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,I-FailSense,ifailsense,zero-shot,all,10,false_alarm_rate,0.644737,0.549296,0.735294,152,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,I-FailSense,ifailsense,zero-shot,all,10,accuracy,0.650218,0.591367,0.707246,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,I-FailSense,ifailsense,zero-shot,all,10,failure_precision,0.800813,0.738956,0.854717,492,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,I-FailSense,ifailsense,zero-shot,all,10,decision_ready_s,0.701131,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,I-FailSense,ifailsense,zero-shot,all,20,auroc,0.532129,0.466143,0.600235,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,I-FailSense,ifailsense,zero-shot,all,20,f1,0.743719,0.690000,0.791525,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,I-FailSense,ifailsense,zero-shot,all,20,failure_recall,0.689013,0.623482,0.751012,537,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,I-FailSense,ifailsense,zero-shot,all,20,false_alarm_rate,0.578947,0.478571,0.677083,152,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,I-FailSense,ifailsense,zero-shot,all,20,accuracy,0.629898,0.572308,0.684211,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,I-FailSense,ifailsense,zero-shot,all,20,failure_precision,0.807860,0.742857,0.859574,458,20261205-085305-oracle_rollouts-unified_3trials
+table_a_primary,I-FailSense,ifailsense,zero-shot,all,20,decision_ready_s,1.203845,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle combined (transfer)",oracle.combined,transfer,all,5,auroc,0.816477,0.785303,0.847326,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle combined (transfer)",oracle.combined,transfer,all,5,f1,0.823305,0.786236,0.855524,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle combined (transfer)",oracle.combined,transfer,all,5,failure_recall,0.856859,0.825095,0.884232,503,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle combined (transfer)",oracle.combined,transfer,all,5,false_alarm_rate,0.607527,0.515789,0.687783,186,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle combined (transfer)",oracle.combined,transfer,all,5,accuracy,0.731495,0.686897,0.773224,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle combined (transfer)",oracle.combined,transfer,all,5,failure_precision,0.792279,0.739623,0.841772,544,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle combined (transfer)",oracle.combined,transfer,all,5,decision_ready_s,0.250054,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle combined (transfer)",oracle.combined,transfer,all,10,auroc,0.860846,0.829284,0.890564,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle combined (transfer)",oracle.combined,transfer,all,10,f1,0.873767,0.848156,0.896664,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle combined (transfer)",oracle.combined,transfer,all,10,failure_recall,0.880716,0.851782,0.906977,503,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle combined (transfer)",oracle.combined,transfer,all,10,false_alarm_rate,0.365591,0.287293,0.444444,186,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle combined (transfer)",oracle.combined,transfer,all,10,accuracy,0.814224,0.782293,0.844646,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle combined (transfer)",oracle.combined,transfer,all,10,failure_precision,0.866928,0.826923,0.902564,511,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle combined (transfer)",oracle.combined,transfer,all,10,decision_ready_s,0.500054,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle combined (transfer)",oracle.combined,transfer,all,20,auroc,0.878845,0.839954,0.916703,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle combined (transfer)",oracle.combined,transfer,all,20,f1,0.910123,0.884259,0.932345,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle combined (transfer)",oracle.combined,transfer,all,20,failure_recall,0.956262,0.935223,0.975746,503,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle combined (transfer)",oracle.combined,transfer,all,20,false_alarm_rate,0.392473,0.303371,0.473958,186,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle combined (transfer)",oracle.combined,transfer,all,20,accuracy,0.862119,0.829577,0.893491,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle combined (transfer)",oracle.combined,transfer,all,20,failure_precision,0.868231,0.827935,0.904468,554,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle combined (transfer)",oracle.combined,transfer,all,20,decision_ready_s,1.000054,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle object (transfer)",oracle.object,transfer,all,5,auroc,0.781547,0.740068,0.820594,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle object (transfer)",oracle.object,transfer,all,5,f1,0.764192,0.723684,0.798918,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle object (transfer)",oracle.object,transfer,all,5,failure_recall,0.695825,0.639925,0.744511,503,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle object (transfer)",oracle.object,transfer,all,5,false_alarm_rate,0.338710,0.272251,0.414773,186,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle object (transfer)",oracle.object,transfer,all,5,accuracy,0.686502,0.644717,0.725105,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle object (transfer)",oracle.object,transfer,all,5,failure_precision,0.847458,0.803419,0.886574,413,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle object (transfer)",oracle.object,transfer,all,5,decision_ready_s,0.250054,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle object (transfer)",oracle.object,transfer,all,10,auroc,0.831527,0.795471,0.868076,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle object (transfer)",oracle.object,transfer,all,10,f1,0.807734,0.772881,0.836485,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle object (transfer)",oracle.object,transfer,all,10,failure_recall,0.747515,0.701581,0.788584,503,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle object (transfer)",oracle.object,transfer,all,10,false_alarm_rate,0.279570,0.213542,0.351955,186,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle object (transfer)",oracle.object,transfer,all,10,accuracy,0.740203,0.704641,0.775730,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle object (transfer)",oracle.object,transfer,all,10,failure_precision,0.878505,0.840278,0.914286,428,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle object (transfer)",oracle.object,transfer,all,10,decision_ready_s,0.500054,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle object (transfer)",oracle.object,transfer,all,20,auroc,0.846876,0.805727,0.888585,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle object (transfer)",oracle.object,transfer,all,20,f1,0.871897,0.844350,0.895833,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle object (transfer)",oracle.object,transfer,all,20,failure_recall,0.872763,0.835700,0.907273,503,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle object (transfer)",oracle.object,transfer,all,20,false_alarm_rate,0.349462,0.262295,0.437500,186,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle object (transfer)",oracle.object,transfer,all,20,accuracy,0.812772,0.780089,0.844875,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle object (transfer)",oracle.object,transfer,all,20,failure_precision,0.871032,0.832244,0.907018,504,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle object (transfer)",oracle.object,transfer,all,20,decision_ready_s,1.000054,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Proprioception, finger opening (transfer)",oracle.robot,transfer,all,5,auroc,0.716176,0.669859,0.759827,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Proprioception, finger opening (transfer)",oracle.robot,transfer,all,5,f1,0.703746,0.656613,0.745868,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Proprioception, finger opening (transfer)",oracle.robot,transfer,all,5,failure_recall,0.616302,0.564394,0.667883,503,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Proprioception, finger opening (transfer)",oracle.robot,transfer,all,5,false_alarm_rate,0.365591,0.270588,0.457447,186,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Proprioception, finger opening (transfer)",oracle.robot,transfer,all,5,accuracy,0.621190,0.574194,0.664244,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Proprioception, finger opening (transfer)",oracle.robot,transfer,all,5,failure_precision,0.820106,0.755618,0.876437,378,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Proprioception, finger opening (transfer)",oracle.robot,transfer,all,5,decision_ready_s,0.250054,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Proprioception, finger opening (transfer)",oracle.robot,transfer,all,10,auroc,0.811411,0.774254,0.847149,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Proprioception, finger opening (transfer)",oracle.robot,transfer,all,10,f1,0.814178,0.776185,0.846715,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Proprioception, finger opening (transfer)",oracle.robot,transfer,all,10,failure_recall,0.753479,0.711656,0.794020,503,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Proprioception, finger opening (transfer)",oracle.robot,transfer,all,10,false_alarm_rate,0.263441,0.169591,0.359606,186,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Proprioception, finger opening (transfer)",oracle.robot,transfer,all,10,accuracy,0.748911,0.707353,0.790909,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Proprioception, finger opening (transfer)",oracle.robot,transfer,all,10,failure_precision,0.885514,0.831050,0.932039,428,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Proprioception, finger opening (transfer)",oracle.robot,transfer,all,10,decision_ready_s,0.500054,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Proprioception, finger opening (transfer)",oracle.robot,transfer,all,20,auroc,0.818979,0.775227,0.858771,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Proprioception, finger opening (transfer)",oracle.robot,transfer,all,20,f1,0.818182,0.779429,0.854147,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Proprioception, finger opening (transfer)",oracle.robot,transfer,all,20,failure_recall,0.769384,0.721562,0.817518,503,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Proprioception, finger opening (transfer)",oracle.robot,transfer,all,20,false_alarm_rate,0.301075,0.200000,0.396985,186,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Proprioception, finger opening (transfer)",oracle.robot,transfer,all,20,accuracy,0.750363,0.706223,0.797583,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Proprioception, finger opening (transfer)",oracle.robot,transfer,all,20,failure_precision,0.873589,0.820779,0.921971,443,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Proprioception, finger opening (transfer)",oracle.robot,transfer,all,20,decision_ready_s,1.000054,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, native (SmolVLA plan / OpenVLA entropy)",policy.native,cross-fitted,all,5,auroc,0.543866,0.480865,0.601806,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, native (SmolVLA plan / OpenVLA entropy)",policy.native,cross-fitted,all,5,f1,0.207381,0.162257,0.250000,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, native (SmolVLA plan / OpenVLA entropy)",policy.native,cross-fitted,all,5,failure_recall,0.117296,0.089416,0.144958,503,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, native (SmolVLA plan / OpenVLA entropy)",policy.native,cross-fitted,all,5,false_alarm_rate,0.037634,0.015625,0.066667,186,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, native (SmolVLA plan / OpenVLA entropy)",policy.native,cross-fitted,all,5,accuracy,0.345428,0.298177,0.398990,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, native (SmolVLA plan / OpenVLA entropy)",policy.native,cross-fitted,all,5,failure_precision,0.893939,0.807692,0.955224,66,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, native (SmolVLA plan / OpenVLA entropy)",policy.native,cross-fitted,all,5,decision_ready_s,0.595381,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, native (SmolVLA plan / OpenVLA entropy)",policy.native,cross-fitted,all,10,auroc,0.489333,0.417436,0.560412,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, native (SmolVLA plan / OpenVLA entropy)",policy.native,cross-fitted,all,10,f1,0.259386,0.213904,0.301270,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, native (SmolVLA plan / OpenVLA entropy)",policy.native,cross-fitted,all,10,failure_recall,0.151093,0.121704,0.180124,503,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, native (SmolVLA plan / OpenVLA entropy)",policy.native,cross-fitted,all,10,false_alarm_rate,0.037634,0.010753,0.071429,186,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, native (SmolVLA plan / OpenVLA entropy)",policy.native,cross-fitted,all,10,accuracy,0.370102,0.321908,0.421138,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, native (SmolVLA plan / OpenVLA entropy)",policy.native,cross-fitted,all,10,failure_precision,0.915663,0.829268,0.976744,83,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, native (SmolVLA plan / OpenVLA entropy)",policy.native,cross-fitted,all,10,decision_ready_s,0.845381,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, native (SmolVLA plan / OpenVLA entropy)",policy.native,cross-fitted,all,20,auroc,0.470644,0.396034,0.548878,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, native (SmolVLA plan / OpenVLA entropy)",policy.native,cross-fitted,all,20,f1,0.411674,0.357864,0.463636,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, native (SmolVLA plan / OpenVLA entropy)",policy.native,cross-fitted,all,20,failure_recall,0.266402,0.224231,0.309677,503,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, native (SmolVLA plan / OpenVLA entropy)",policy.native,cross-fitted,all,20,false_alarm_rate,0.075269,0.027778,0.130435,186,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, native (SmolVLA plan / OpenVLA entropy)",policy.native,cross-fitted,all,20,accuracy,0.444122,0.399148,0.492212,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, native (SmolVLA plan / OpenVLA entropy)",policy.native,cross-fitted,all,20,failure_precision,0.905405,0.833333,0.962963,148,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, native (SmolVLA plan / OpenVLA entropy)",policy.native,cross-fitted,all,20,decision_ready_s,1.345381,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle combined (cross-fitted)",oracle.combined,cross-fitted,all,5,auroc,0.804239,0.770116,0.837573,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle combined (cross-fitted)",oracle.combined,cross-fitted,all,5,f1,0.682927,0.632768,0.729167,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle combined (cross-fitted)",oracle.combined,cross-fitted,all,5,failure_recall,0.528827,0.471459,0.585938,503,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle combined (cross-fitted)",oracle.combined,cross-fitted,all,5,false_alarm_rate,0.053763,0.020833,0.091837,186,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle combined (cross-fitted)",oracle.combined,cross-fitted,all,5,accuracy,0.641509,0.597594,0.688060,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle combined (cross-fitted)",oracle.combined,cross-fitted,all,5,failure_precision,0.963768,0.934156,0.986014,276,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle combined (cross-fitted)",oracle.combined,cross-fitted,all,5,decision_ready_s,0.250000,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle combined (cross-fitted)",oracle.combined,cross-fitted,all,10,auroc,0.897272,0.867304,0.928728,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle combined (cross-fitted)",oracle.combined,cross-fitted,all,10,f1,0.824601,0.792818,0.855090,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle combined (cross-fitted)",oracle.combined,cross-fitted,all,10,failure_recall,0.719682,0.674569,0.766000,503,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle combined (cross-fitted)",oracle.combined,cross-fitted,all,10,false_alarm_rate,0.069892,0.031746,0.111111,186,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle combined (cross-fitted)",oracle.combined,cross-fitted,all,10,accuracy,0.776488,0.742424,0.811487,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle combined (cross-fitted)",oracle.combined,cross-fitted,all,10,failure_precision,0.965333,0.945055,0.984694,375,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle combined (cross-fitted)",oracle.combined,cross-fitted,all,10,decision_ready_s,0.500000,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle combined (cross-fitted)",oracle.combined,cross-fitted,all,20,auroc,0.889683,0.851531,0.926113,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle combined (cross-fitted)",oracle.combined,cross-fitted,all,20,f1,0.897409,0.875676,0.918114,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle combined (cross-fitted)",oracle.combined,cross-fitted,all,20,failure_recall,0.860835,0.829374,0.890196,503,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle combined (cross-fitted)",oracle.combined,cross-fitted,all,20,false_alarm_rate,0.155914,0.095238,0.221649,186,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle combined (cross-fitted)",oracle.combined,cross-fitted,all,20,accuracy,0.856313,0.828188,0.884244,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle combined (cross-fitted)",oracle.combined,cross-fitted,all,20,failure_precision,0.937229,0.909091,0.961625,462,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle combined (cross-fitted)",oracle.combined,cross-fitted,all,20,decision_ready_s,1.000000,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle object (cross-fitted)",oracle.object,cross-fitted,all,5,auroc,0.781547,0.740068,0.820594,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle object (cross-fitted)",oracle.object,cross-fitted,all,5,f1,0.571031,0.518010,0.617073,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle object (cross-fitted)",oracle.object,cross-fitted,all,5,failure_recall,0.407555,0.356299,0.454910,503,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle object (cross-fitted)",oracle.object,cross-fitted,all,5,false_alarm_rate,0.053763,0.025641,0.087719,186,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle object (cross-fitted)",oracle.object,cross-fitted,all,5,accuracy,0.552975,0.508523,0.601481,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle object (cross-fitted)",oracle.object,cross-fitted,all,5,failure_precision,0.953488,0.923404,0.978378,215,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle object (cross-fitted)",oracle.object,cross-fitted,all,5,decision_ready_s,0.250000,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle object (cross-fitted)",oracle.object,cross-fitted,all,10,auroc,0.831527,0.795471,0.868076,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle object (cross-fitted)",oracle.object,cross-fitted,all,10,f1,0.696091,0.649624,0.740499,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle object (cross-fitted)",oracle.object,cross-fitted,all,10,failure_recall,0.548708,0.495430,0.602222,503,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle object (cross-fitted)",oracle.object,cross-fitted,all,10,false_alarm_rate,0.075269,0.034091,0.115152,186,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle object (cross-fitted)",oracle.object,cross-fitted,all,10,accuracy,0.650218,0.608511,0.693878,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle object (cross-fitted)",oracle.object,cross-fitted,all,10,failure_precision,0.951724,0.923077,0.978417,290,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle object (cross-fitted)",oracle.object,cross-fitted,all,10,decision_ready_s,0.500000,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle object (cross-fitted)",oracle.object,cross-fitted,all,20,auroc,0.846876,0.805727,0.888585,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle object (cross-fitted)",oracle.object,cross-fitted,all,20,f1,0.834248,0.802938,0.861141,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle object (cross-fitted)",oracle.object,cross-fitted,all,20,failure_recall,0.755467,0.708758,0.798246,503,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle object (cross-fitted)",oracle.object,cross-fitted,all,20,false_alarm_rate,0.150538,0.089888,0.217593,186,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle object (cross-fitted)",oracle.object,cross-fitted,all,20,accuracy,0.780842,0.746334,0.815864,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle object (cross-fitted)",oracle.object,cross-fitted,all,20,failure_precision,0.931373,0.901763,0.959596,408,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Pose, oracle object (cross-fitted)",oracle.object,cross-fitted,all,20,decision_ready_s,1.000000,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Proprioception, finger opening (cross-fitted)",oracle.robot,cross-fitted,all,5,auroc,0.744597,0.697180,0.786727,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Proprioception, finger opening (cross-fitted)",oracle.robot,cross-fitted,all,5,f1,0.662338,0.610738,0.709766,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Proprioception, finger opening (cross-fitted)",oracle.robot,cross-fitted,all,5,failure_recall,0.506958,0.451306,0.562189,503,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Proprioception, finger opening (cross-fitted)",oracle.robot,cross-fitted,all,5,false_alarm_rate,0.064516,0.026738,0.105820,186,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Proprioception, finger opening (cross-fitted)",oracle.robot,cross-fitted,all,5,accuracy,0.622642,0.577191,0.671965,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Proprioception, finger opening (cross-fitted)",oracle.robot,cross-fitted,all,5,failure_precision,0.955056,0.923077,0.982517,267,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Proprioception, finger opening (cross-fitted)",oracle.robot,cross-fitted,all,5,decision_ready_s,0.250000,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Proprioception, finger opening (cross-fitted)",oracle.robot,cross-fitted,all,10,auroc,0.857564,0.826328,0.889835,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Proprioception, finger opening (cross-fitted)",oracle.robot,cross-fitted,all,10,f1,0.794902,0.756193,0.829327,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Proprioception, finger opening (cross-fitted)",oracle.robot,cross-fitted,all,10,failure_recall,0.681909,0.629630,0.730769,503,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Proprioception, finger opening (cross-fitted)",oracle.robot,cross-fitted,all,10,false_alarm_rate,0.091398,0.039216,0.144444,186,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Proprioception, finger opening (cross-fitted)",oracle.robot,cross-fitted,all,10,accuracy,0.743106,0.702013,0.785007,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Proprioception, finger opening (cross-fitted)",oracle.robot,cross-fitted,all,10,failure_precision,0.952778,0.923288,0.980447,360,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Proprioception, finger opening (cross-fitted)",oracle.robot,cross-fitted,all,10,decision_ready_s,0.500000,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Proprioception, finger opening (cross-fitted)",oracle.robot,cross-fitted,all,20,auroc,0.827273,0.787899,0.866502,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Proprioception, finger opening (cross-fitted)",oracle.robot,cross-fitted,all,20,f1,0.733656,0.684138,0.776961,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Proprioception, finger opening (cross-fitted)",oracle.robot,cross-fitted,all,20,failure_recall,0.602386,0.537657,0.659044,503,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Proprioception, finger opening (cross-fitted)",oracle.robot,cross-fitted,all,20,false_alarm_rate,0.107527,0.056962,0.167598,186,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Proprioception, finger opening (cross-fitted)",oracle.robot,cross-fitted,all,20,accuracy,0.680697,0.633199,0.728198,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Proprioception, finger opening (cross-fitted)",oracle.robot,cross-fitted,all,20,failure_precision,0.938080,0.904153,0.969101,323,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Proprioception, finger opening (cross-fitted)",oracle.robot,cross-fitted,all,20,decision_ready_s,1.000000,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, SmolVLA plan (cross-fitted)",policy.plan,cross-fitted,policy=smolvla,5,auroc,0.720806,0.665227,0.778788,310,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, SmolVLA plan (cross-fitted)",policy.plan,cross-fitted,policy=smolvla,5,f1,0.134715,0.069364,0.215768,310,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, SmolVLA plan (cross-fitted)",policy.plan,cross-fitted,policy=smolvla,5,failure_recall,0.073864,0.036364,0.123529,176,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, SmolVLA plan (cross-fitted)",policy.plan,cross-fitted,policy=smolvla,5,false_alarm_rate,0.029851,0.007092,0.064286,134,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, SmolVLA plan (cross-fitted)",policy.plan,cross-fitted,policy=smolvla,5,accuracy,0.461290,0.375385,0.558491,310,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, SmolVLA plan (cross-fitted)",policy.plan,cross-fitted,policy=smolvla,5,failure_precision,0.764706,0.533333,0.941176,17,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, SmolVLA plan (cross-fitted)",policy.plan,cross-fitted,policy=smolvla,5,decision_ready_s,0.725632,,,310,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, SmolVLA plan (cross-fitted)",policy.plan,cross-fitted,policy=smolvla,10,auroc,0.781250,0.725425,0.836619,310,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, SmolVLA plan (cross-fitted)",policy.plan,cross-fitted,policy=smolvla,10,f1,0.233010,0.151351,0.315789,310,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, SmolVLA plan (cross-fitted)",policy.plan,cross-fitted,policy=smolvla,10,failure_recall,0.136364,0.085366,0.193103,176,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, SmolVLA plan (cross-fitted)",policy.plan,cross-fitted,policy=smolvla,10,false_alarm_rate,0.044776,0.007752,0.092715,134,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, SmolVLA plan (cross-fitted)",policy.plan,cross-fitted,policy=smolvla,10,accuracy,0.490323,0.412844,0.582090,310,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, SmolVLA plan (cross-fitted)",policy.plan,cross-fitted,policy=smolvla,10,failure_precision,0.800000,0.586207,0.965517,30,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, SmolVLA plan (cross-fitted)",policy.plan,cross-fitted,policy=smolvla,10,decision_ready_s,0.975632,,,310,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, SmolVLA plan (cross-fitted)",policy.plan,cross-fitted,policy=smolvla,20,auroc,0.822295,0.759616,0.883898,310,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, SmolVLA plan (cross-fitted)",policy.plan,cross-fitted,policy=smolvla,20,f1,0.431535,0.340249,0.514925,310,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, SmolVLA plan (cross-fitted)",policy.plan,cross-fitted,policy=smolvla,20,failure_recall,0.295455,0.217949,0.374384,176,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, SmolVLA plan (cross-fitted)",policy.plan,cross-fitted,policy=smolvla,20,false_alarm_rate,0.097015,0.029412,0.175758,134,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, SmolVLA plan (cross-fitted)",policy.plan,cross-fitted,policy=smolvla,20,accuracy,0.558065,0.495549,0.626623,310,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, SmolVLA plan (cross-fitted)",policy.plan,cross-fitted,policy=smolvla,20,failure_precision,0.800000,0.647059,0.936709,65,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, SmolVLA plan (cross-fitted)",policy.plan,cross-fitted,policy=smolvla,20,decision_ready_s,1.475632,,,310,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, OpenVLA entropy (cross-fitted)",policy.entropy,cross-fitted,policy=openvla,5,auroc,0.661874,0.585317,0.742188,379,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, OpenVLA entropy (cross-fitted)",policy.entropy,cross-fitted,policy=openvla,5,f1,0.244681,0.190476,0.296875,379,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, OpenVLA entropy (cross-fitted)",policy.entropy,cross-fitted,policy=openvla,5,failure_recall,0.140673,0.106509,0.176259,327,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, OpenVLA entropy (cross-fitted)",policy.entropy,cross-fitted,policy=openvla,5,false_alarm_rate,0.057692,0.000000,0.125000,52,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, OpenVLA entropy (cross-fitted)",policy.entropy,cross-fitted,policy=openvla,5,accuracy,0.250660,0.201946,0.305810,379,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, OpenVLA entropy (cross-fitted)",policy.entropy,cross-fitted,policy=openvla,5,failure_precision,0.938776,0.862745,1.000000,49,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, OpenVLA entropy (cross-fitted)",policy.entropy,cross-fitted,policy=openvla,5,decision_ready_s,0.488844,,,379,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, OpenVLA entropy (cross-fitted)",policy.entropy,cross-fitted,policy=openvla,10,auroc,0.715773,0.638889,0.794218,379,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, OpenVLA entropy (cross-fitted)",policy.entropy,cross-fitted,policy=openvla,10,f1,0.273684,0.219178,0.328173,379,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, OpenVLA entropy (cross-fitted)",policy.entropy,cross-fitted,policy=openvla,10,failure_recall,0.159021,0.123839,0.197015,327,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, OpenVLA entropy (cross-fitted)",policy.entropy,cross-fitted,policy=openvla,10,false_alarm_rate,0.019231,0.000000,0.069767,52,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, OpenVLA entropy (cross-fitted)",policy.entropy,cross-fitted,policy=openvla,10,accuracy,0.271768,0.223005,0.329446,379,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, OpenVLA entropy (cross-fitted)",policy.entropy,cross-fitted,policy=openvla,10,failure_precision,0.981132,0.933333,1.000000,53,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, OpenVLA entropy (cross-fitted)",policy.entropy,cross-fitted,policy=openvla,10,decision_ready_s,0.738844,,,379,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, OpenVLA entropy (cross-fitted)",policy.entropy,cross-fitted,policy=openvla,20,auroc,0.704570,0.624395,0.785293,379,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, OpenVLA entropy (cross-fitted)",policy.entropy,cross-fitted,policy=openvla,20,f1,0.400000,0.327945,0.462527,379,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, OpenVLA entropy (cross-fitted)",policy.entropy,cross-fitted,policy=openvla,20,failure_recall,0.250765,0.196721,0.302941,327,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, OpenVLA entropy (cross-fitted)",policy.entropy,cross-fitted,policy=openvla,20,false_alarm_rate,0.019231,0.000000,0.069767,52,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, OpenVLA entropy (cross-fitted)",policy.entropy,cross-fitted,policy=openvla,20,accuracy,0.350923,0.294118,0.409214,379,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, OpenVLA entropy (cross-fitted)",policy.entropy,cross-fitted,policy=openvla,20,failure_precision,0.987952,0.957746,1.000000,83,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, OpenVLA entropy (cross-fitted)",policy.entropy,cross-fitted,policy=openvla,20,decision_ready_s,1.238844,,,379,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, SmolVLA plan (Normal-cal, delay)",policy.plan,normal,policy=smolvla,5,auroc,0.703566,0.643754,0.774693,221,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, SmolVLA plan (Normal-cal, delay)",policy.plan,normal,policy=smolvla,5,f1,0.395939,0.325843,0.463415,221,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, SmolVLA plan (Normal-cal, delay)",policy.plan,normal,policy=smolvla,5,failure_recall,0.256579,0.204724,0.313609,152,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, SmolVLA plan (Normal-cal, delay)",policy.plan,normal,policy=smolvla,5,false_alarm_rate,0.086957,0.030303,0.144578,69,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, SmolVLA plan (Normal-cal, delay)",policy.plan,normal,policy=smolvla,5,accuracy,0.461538,0.396078,0.546341,221,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, SmolVLA plan (Normal-cal, delay)",policy.plan,normal,policy=smolvla,5,failure_precision,0.866667,0.738095,0.956522,45,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, SmolVLA plan (Normal-cal, delay)",policy.plan,normal,policy=smolvla,5,decision_ready_s,0.725645,,,221,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, SmolVLA plan (Normal-cal, delay)",policy.plan,normal,policy=smolvla,10,auroc,0.741705,0.660928,0.826432,221,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, SmolVLA plan (Normal-cal, delay)",policy.plan,normal,policy=smolvla,10,f1,0.535714,0.452632,0.601562,221,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, SmolVLA plan (Normal-cal, delay)",policy.plan,normal,policy=smolvla,10,failure_recall,0.394737,0.325000,0.460526,152,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, SmolVLA plan (Normal-cal, delay)",policy.plan,normal,policy=smolvla,10,false_alarm_rate,0.173913,0.065574,0.292135,69,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, SmolVLA plan (Normal-cal, delay)",policy.plan,normal,policy=smolvla,10,accuracy,0.529412,0.469091,0.603352,221,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, SmolVLA plan (Normal-cal, delay)",policy.plan,normal,policy=smolvla,10,failure_precision,0.833333,0.692308,0.942857,72,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, SmolVLA plan (Normal-cal, delay)",policy.plan,normal,policy=smolvla,10,decision_ready_s,0.975645,,,221,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, SmolVLA plan (Normal-cal, delay)",policy.plan,normal,policy=smolvla,20,auroc,0.759821,0.664884,0.852573,221,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, SmolVLA plan (Normal-cal, delay)",policy.plan,normal,policy=smolvla,20,f1,0.750903,0.666667,0.813333,221,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, SmolVLA plan (Normal-cal, delay)",policy.plan,normal,policy=smolvla,20,failure_recall,0.684211,0.589404,0.766082,152,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, SmolVLA plan (Normal-cal, delay)",policy.plan,normal,policy=smolvla,20,false_alarm_rate,0.304348,0.153846,0.454545,69,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, SmolVLA plan (Normal-cal, delay)",policy.plan,normal,policy=smolvla,20,accuracy,0.687783,0.616438,0.755000,221,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, SmolVLA plan (Normal-cal, delay)",policy.plan,normal,policy=smolvla,20,failure_precision,0.832000,0.710526,0.923729,125,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, SmolVLA plan (Normal-cal, delay)",policy.plan,normal,policy=smolvla,20,decision_ready_s,1.475645,,,221,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, OpenVLA entropy (Normal-cal, delay)",policy.entropy,normal,policy=openvla,5,auroc,0.577598,0.398340,0.906383,250,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, OpenVLA entropy (Normal-cal, delay)",policy.entropy,normal,policy=openvla,5,f1,0.254417,0.202335,0.307692,250,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, OpenVLA entropy (Normal-cal, delay)",policy.entropy,normal,policy=openvla,5,failure_recall,0.145749,0.112554,0.181818,247,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, OpenVLA entropy (Normal-cal, delay)",policy.entropy,normal,policy=openvla,5,false_alarm_rate,0.000000,0.000000,0.000000,3,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, OpenVLA entropy (Normal-cal, delay)",policy.entropy,normal,policy=openvla,5,accuracy,0.156000,0.121094,0.198276,250,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, OpenVLA entropy (Normal-cal, delay)",policy.entropy,normal,policy=openvla,5,failure_precision,1.000000,1.000000,1.000000,36,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, OpenVLA entropy (Normal-cal, delay)",policy.entropy,normal,policy=openvla,5,decision_ready_s,0.488858,,,250,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, OpenVLA entropy (Normal-cal, delay)",policy.entropy,normal,policy=openvla,10,auroc,0.676113,0.621101,0.728846,250,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, OpenVLA entropy (Normal-cal, delay)",policy.entropy,normal,policy=openvla,10,f1,0.331081,0.271186,0.395904,250,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, OpenVLA entropy (Normal-cal, delay)",policy.entropy,normal,policy=openvla,10,failure_recall,0.198381,0.156863,0.246809,247,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, OpenVLA entropy (Normal-cal, delay)",policy.entropy,normal,policy=openvla,10,false_alarm_rate,0.000000,0.000000,0.000000,3,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, OpenVLA entropy (Normal-cal, delay)",policy.entropy,normal,policy=openvla,10,accuracy,0.208000,0.165289,0.257028,250,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, OpenVLA entropy (Normal-cal, delay)",policy.entropy,normal,policy=openvla,10,failure_precision,1.000000,1.000000,1.000000,49,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, OpenVLA entropy (Normal-cal, delay)",policy.entropy,normal,policy=openvla,10,decision_ready_s,0.738858,,,250,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, OpenVLA entropy (Normal-cal, delay)",policy.entropy,normal,policy=openvla,20,auroc,0.514170,0.370518,0.597744,250,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, OpenVLA entropy (Normal-cal, delay)",policy.entropy,normal,policy=openvla,20,f1,0.541176,0.474227,0.602151,250,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, OpenVLA entropy (Normal-cal, delay)",policy.entropy,normal,policy=openvla,20,failure_recall,0.372470,0.311404,0.431734,247,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, OpenVLA entropy (Normal-cal, delay)",policy.entropy,normal,policy=openvla,20,false_alarm_rate,0.333333,0.000000,0.500000,3,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, OpenVLA entropy (Normal-cal, delay)",policy.entropy,normal,policy=openvla,20,accuracy,0.376000,0.317073,0.436000,250,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, OpenVLA entropy (Normal-cal, delay)",policy.entropy,normal,policy=openvla,20,failure_precision,0.989247,0.962963,1.000000,93,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,"Policy, OpenVLA entropy (Normal-cal, delay)",policy.entropy,normal,policy=openvla,20,decision_ready_s,1.238858,,,250,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Guardian Thinking,guardian_thinking,zero-shot,all,5,auroc,0.670269,0.626022,0.717322,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Guardian Thinking,guardian_thinking,zero-shot,all,5,f1,0.777896,0.734967,0.815920,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Guardian Thinking,guardian_thinking,zero-shot,all,5,failure_recall,0.727634,0.673347,0.773810,503,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Guardian Thinking,guardian_thinking,zero-shot,all,5,false_alarm_rate,0.387097,0.311475,0.465116,186,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Guardian Thinking,guardian_thinking,zero-shot,all,5,accuracy,0.696662,0.654341,0.739726,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Guardian Thinking,guardian_thinking,zero-shot,all,5,failure_precision,0.835616,0.786571,0.883495,438,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Guardian Thinking,guardian_thinking,zero-shot,all,5,decision_ready_s,4.763675,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Guardian Thinking,guardian_thinking,zero-shot,all,10,auroc,0.726314,0.679293,0.776388,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Guardian Thinking,guardian_thinking,zero-shot,all,10,f1,0.800431,0.761307,0.836403,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Guardian Thinking,guardian_thinking,zero-shot,all,10,failure_recall,0.737575,0.687500,0.786585,503,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Guardian Thinking,guardian_thinking,zero-shot,all,10,false_alarm_rate,0.284946,0.202970,0.371134,186,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Guardian Thinking,guardian_thinking,zero-shot,all,10,accuracy,0.731495,0.691505,0.773669,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Guardian Thinking,guardian_thinking,zero-shot,all,10,failure_precision,0.875000,0.826087,0.916667,424,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Guardian Thinking,guardian_thinking,zero-shot,all,10,decision_ready_s,5.149269,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Guardian Thinking,guardian_thinking,zero-shot,all,20,auroc,0.691550,0.649318,0.739802,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Guardian Thinking,guardian_thinking,zero-shot,all,20,f1,0.800000,0.760369,0.835991,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Guardian Thinking,guardian_thinking,zero-shot,all,20,failure_recall,0.759443,0.710417,0.807540,503,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Guardian Thinking,guardian_thinking,zero-shot,all,20,false_alarm_rate,0.376344,0.300000,0.453039,186,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Guardian Thinking,guardian_thinking,zero-shot,all,20,accuracy,0.722787,0.682422,0.765730,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Guardian Thinking,guardian_thinking,zero-shot,all,20,failure_precision,0.845133,0.795652,0.888046,452,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Guardian Thinking,guardian_thinking,zero-shot,all,20,decision_ready_s,5.501010,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Guardian Vanilla,guardian_vanilla,zero-shot,all,5,auroc,0.566841,0.535250,0.601234,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Guardian Vanilla,guardian_vanilla,zero-shot,all,5,f1,0.846086,0.810517,0.875730,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Guardian Vanilla,guardian_vanilla,zero-shot,all,5,failure_recall,0.956262,0.934545,0.975904,503,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Guardian Vanilla,guardian_vanilla,zero-shot,all,5,false_alarm_rate,0.822581,0.757447,0.884422,186,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Guardian Vanilla,guardian_vanilla,zero-shot,all,5,accuracy,0.746009,0.699851,0.788714,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Guardian Vanilla,guardian_vanilla,zero-shot,all,5,failure_precision,0.758675,0.706954,0.806362,634,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Guardian Vanilla,guardian_vanilla,zero-shot,all,5,decision_ready_s,2.837430,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Guardian Vanilla,guardian_vanilla,zero-shot,all,10,auroc,0.543754,0.515433,0.574343,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Guardian Vanilla,guardian_vanilla,zero-shot,all,10,f1,0.834507,0.798354,0.866828,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Guardian Vanilla,guardian_vanilla,zero-shot,all,10,failure_recall,0.942346,0.917857,0.964680,503,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Guardian Vanilla,guardian_vanilla,zero-shot,all,10,false_alarm_rate,0.854839,0.798851,0.904762,186,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Guardian Vanilla,guardian_vanilla,zero-shot,all,10,accuracy,0.727141,0.680000,0.773558,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Guardian Vanilla,guardian_vanilla,zero-shot,all,10,failure_precision,0.748815,0.694309,0.797920,633,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Guardian Vanilla,guardian_vanilla,zero-shot,all,10,decision_ready_s,3.057914,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Guardian Vanilla,guardian_vanilla,zero-shot,all,20,auroc,0.545336,0.518413,0.573818,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Guardian Vanilla,guardian_vanilla,zero-shot,all,20,f1,0.840175,0.803554,0.871837,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Guardian Vanilla,guardian_vanilla,zero-shot,all,20,failure_recall,0.956262,0.936795,0.974138,503,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Guardian Vanilla,guardian_vanilla,zero-shot,all,20,false_alarm_rate,0.865591,0.812183,0.918919,186,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Guardian Vanilla,guardian_vanilla,zero-shot,all,20,accuracy,0.734398,0.686154,0.779747,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Guardian Vanilla,guardian_vanilla,zero-shot,all,20,failure_precision,0.749221,0.693356,0.796562,642,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Guardian Vanilla,guardian_vanilla,zero-shot,all,20,decision_ready_s,3.431887,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Qwen2.5-VL-7B (direct),qwen7b_direct,zero-shot,all,5,auroc,0.500000,0.500000,0.500000,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Qwen2.5-VL-7B (direct),qwen7b_direct,zero-shot,all,5,f1,0.000000,0.000000,0.000000,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Qwen2.5-VL-7B (direct),qwen7b_direct,zero-shot,all,5,failure_recall,0.000000,0.000000,0.000000,503,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Qwen2.5-VL-7B (direct),qwen7b_direct,zero-shot,all,5,false_alarm_rate,0.000000,0.000000,0.000000,186,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Qwen2.5-VL-7B (direct),qwen7b_direct,zero-shot,all,5,accuracy,0.269956,0.219321,0.329250,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Qwen2.5-VL-7B (direct),qwen7b_direct,zero-shot,all,5,decision_ready_s,1.692618,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Qwen2.5-VL-7B (direct),qwen7b_direct,zero-shot,all,10,auroc,0.500000,0.500000,0.500000,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Qwen2.5-VL-7B (direct),qwen7b_direct,zero-shot,all,10,f1,0.000000,0.000000,0.000000,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Qwen2.5-VL-7B (direct),qwen7b_direct,zero-shot,all,10,failure_recall,0.000000,0.000000,0.000000,503,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Qwen2.5-VL-7B (direct),qwen7b_direct,zero-shot,all,10,false_alarm_rate,0.000000,0.000000,0.000000,186,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Qwen2.5-VL-7B (direct),qwen7b_direct,zero-shot,all,10,accuracy,0.269956,0.219321,0.329250,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Qwen2.5-VL-7B (direct),qwen7b_direct,zero-shot,all,10,decision_ready_s,2.026776,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Qwen2.5-VL-7B (direct),qwen7b_direct,zero-shot,all,20,auroc,0.500000,0.500000,0.500000,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Qwen2.5-VL-7B (direct),qwen7b_direct,zero-shot,all,20,f1,0.000000,0.000000,0.000000,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Qwen2.5-VL-7B (direct),qwen7b_direct,zero-shot,all,20,failure_recall,0.000000,0.000000,0.000000,503,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Qwen2.5-VL-7B (direct),qwen7b_direct,zero-shot,all,20,false_alarm_rate,0.000000,0.000000,0.000000,186,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Qwen2.5-VL-7B (direct),qwen7b_direct,zero-shot,all,20,accuracy,0.269956,0.219321,0.329250,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Qwen2.5-VL-7B (direct),qwen7b_direct,zero-shot,all,20,decision_ready_s,2.454445,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Qwen2.5-VL-7B (A/B score),qwen7b_ab,zero-shot,all,5,auroc,0.640875,0.583832,0.699776,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Qwen2.5-VL-7B (A/B score),qwen7b_ab,zero-shot,all,5,f1,0.835640,0.796667,0.867121,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Qwen2.5-VL-7B (A/B score),qwen7b_ab,zero-shot,all,5,failure_recall,0.960239,0.935632,0.981265,503,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Qwen2.5-VL-7B (A/B score),qwen7b_ab,zero-shot,all,5,false_alarm_rate,0.913978,0.868571,0.953368,186,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Qwen2.5-VL-7B (A/B score),qwen7b_ab,zero-shot,all,5,accuracy,0.724238,0.670165,0.771955,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Qwen2.5-VL-7B (A/B score),qwen7b_ab,zero-shot,all,5,failure_precision,0.739663,0.683946,0.790030,653,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Qwen2.5-VL-7B (A/B score),qwen7b_ab,zero-shot,all,5,decision_ready_s,0.582097,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Qwen2.5-VL-7B (A/B score),qwen7b_ab,zero-shot,all,10,auroc,0.660767,0.604544,0.717557,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Qwen2.5-VL-7B (A/B score),qwen7b_ab,zero-shot,all,10,f1,0.813559,0.772177,0.847861,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Qwen2.5-VL-7B (A/B score),qwen7b_ab,zero-shot,all,10,failure_recall,0.906561,0.871542,0.939922,503,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Qwen2.5-VL-7B (A/B score),qwen7b_ab,zero-shot,all,10,false_alarm_rate,0.870968,0.815029,0.920188,186,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Qwen2.5-VL-7B (A/B score),qwen7b_ab,zero-shot,all,10,accuracy,0.696662,0.642633,0.745856,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Qwen2.5-VL-7B (A/B score),qwen7b_ab,zero-shot,all,10,failure_precision,0.737864,0.679245,0.790159,618,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Qwen2.5-VL-7B (A/B score),qwen7b_ab,zero-shot,all,10,decision_ready_s,0.820337,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Qwen2.5-VL-7B (A/B score),qwen7b_ab,zero-shot,all,20,auroc,0.665683,0.605217,0.731118,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Qwen2.5-VL-7B (A/B score),qwen7b_ab,zero-shot,all,20,f1,0.811151,0.768386,0.848397,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Qwen2.5-VL-7B (A/B score),qwen7b_ab,zero-shot,all,20,failure_recall,0.896620,0.854737,0.935223,503,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Qwen2.5-VL-7B (A/B score),qwen7b_ab,zero-shot,all,20,false_alarm_rate,0.849462,0.798883,0.897143,186,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Qwen2.5-VL-7B (A/B score),qwen7b_ab,zero-shot,all,20,accuracy,0.695210,0.638681,0.746309,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Qwen2.5-VL-7B (A/B score),qwen7b_ab,zero-shot,all,20,failure_precision,0.740558,0.680657,0.792593,609,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,Qwen2.5-VL-7B (A/B score),qwen7b_ab,zero-shot,all,20,decision_ready_s,1.320718,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,I-FailSense,ifailsense,zero-shot,all,5,auroc,0.515648,0.461046,0.576989,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,I-FailSense,ifailsense,zero-shot,all,5,f1,0.751731,0.707368,0.793340,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,I-FailSense,ifailsense,zero-shot,all,5,failure_recall,0.755467,0.702335,0.810811,503,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,I-FailSense,ifailsense,zero-shot,all,5,false_alarm_rate,0.688172,0.605263,0.767857,186,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,I-FailSense,ifailsense,zero-shot,all,5,accuracy,0.635704,0.587808,0.684798,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,I-FailSense,ifailsense,zero-shot,all,5,failure_precision,0.748031,0.685832,0.802426,508,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,I-FailSense,ifailsense,zero-shot,all,5,decision_ready_s,0.443842,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,I-FailSense,ifailsense,zero-shot,all,10,auroc,0.537330,0.482234,0.595161,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,I-FailSense,ifailsense,zero-shot,all,10,f1,0.741709,0.692841,0.788955,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,I-FailSense,ifailsense,zero-shot,all,10,failure_recall,0.733598,0.673828,0.795761,503,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,I-FailSense,ifailsense,zero-shot,all,10,false_alarm_rate,0.661290,0.572254,0.739884,186,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,I-FailSense,ifailsense,zero-shot,all,10,accuracy,0.626996,0.574501,0.681241,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,I-FailSense,ifailsense,zero-shot,all,10,failure_precision,0.750000,0.685300,0.807933,492,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,I-FailSense,ifailsense,zero-shot,all,10,decision_ready_s,0.701131,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,I-FailSense,ifailsense,zero-shot,all,20,auroc,0.520009,0.458693,0.587888,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,I-FailSense,ifailsense,zero-shot,all,20,f1,0.722164,0.670688,0.770992,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,I-FailSense,ifailsense,zero-shot,all,20,failure_recall,0.689861,0.622396,0.755906,503,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,I-FailSense,ifailsense,zero-shot,all,20,false_alarm_rate,0.596774,0.503030,0.682540,186,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,I-FailSense,ifailsense,zero-shot,all,20,accuracy,0.612482,0.560241,0.667114,689,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,I-FailSense,ifailsense,zero-shot,all,20,failure_precision,0.757642,0.694712,0.816239,458,20261205-085305-oracle_rollouts-unified_3trials
+table_a_brush,I-FailSense,ifailsense,zero-shot,all,20,decision_ready_s,1.203845,,,689,20261205-085305-oracle_rollouts-unified_3trials
+table_b,"Pose, oracle combined",oracle.combined,scripted,all,5,failure_recall,0.711538,0.618164,0.789842,104,20261205-085613-oracle-events
+table_b,"Pose, oracle combined",oracle.combined,scripted,all,5,false_alarm_rate,0.028571,0.009764,0.080658,105,20261205-085613-oracle-events
+table_b,"Pose, oracle combined",oracle.combined,scripted,injected:drop,5,failure_recall,0.388889,0.247847,0.551358,36,20261205-085613-oracle-events
+table_b,"Pose, oracle combined",oracle.combined,scripted,all,5,decision_ready_s,0.250031,,,209,20261205-085613-oracle-events
+table_b,"Pose, oracle combined",oracle.combined,scripted,all,10,failure_recall,1.000000,0.964377,1.000000,104,20261205-085613-oracle-events
+table_b,"Pose, oracle combined",oracle.combined,scripted,all,10,false_alarm_rate,0.057143,0.026449,0.119098,105,20261205-085613-oracle-events
+table_b,"Pose, oracle combined",oracle.combined,scripted,injected:drop,10,failure_recall,1.000000,0.903578,1.000000,36,20261205-085613-oracle-events
+table_b,"Pose, oracle combined",oracle.combined,scripted,all,10,decision_ready_s,0.500031,,,209,20261205-085613-oracle-events
+table_b,"Pose, oracle combined",oracle.combined,scripted,all,20,failure_recall,1.000000,0.964377,1.000000,104,20261205-085613-oracle-events
+table_b,"Pose, oracle combined",oracle.combined,scripted,all,20,false_alarm_rate,0.028571,0.009764,0.080658,105,20261205-085613-oracle-events
+table_b,"Pose, oracle combined",oracle.combined,scripted,injected:drop,20,failure_recall,1.000000,0.903578,1.000000,36,20261205-085613-oracle-events
+table_b,"Pose, oracle combined",oracle.combined,scripted,all,20,decision_ready_s,1.000031,,,209,20261205-085613-oracle-events
+table_b,"Pose, oracle object",oracle.object,scripted,all,5,failure_recall,0.576923,0.480896,0.667469,104,20261205-085613-oracle-events
+table_b,"Pose, oracle object",oracle.object,scripted,all,5,false_alarm_rate,0.019048,0.005239,0.066807,105,20261205-085613-oracle-events
+table_b,"Pose, oracle object",oracle.object,scripted,injected:drop,5,failure_recall,0.388889,0.247847,0.551358,36,20261205-085613-oracle-events
+table_b,"Pose, oracle object",oracle.object,scripted,all,5,decision_ready_s,0.250031,,,209,20261205-085613-oracle-events
+table_b,"Pose, oracle object",oracle.object,scripted,all,10,failure_recall,1.000000,0.964377,1.000000,104,20261205-085613-oracle-events
+table_b,"Pose, oracle object",oracle.object,scripted,all,10,false_alarm_rate,0.066667,0.032665,0.131257,105,20261205-085613-oracle-events
+table_b,"Pose, oracle object",oracle.object,scripted,injected:drop,10,failure_recall,1.000000,0.903578,1.000000,36,20261205-085613-oracle-events
+table_b,"Pose, oracle object",oracle.object,scripted,all,10,decision_ready_s,0.500031,,,209,20261205-085613-oracle-events
+table_b,"Pose, oracle object",oracle.object,scripted,all,20,failure_recall,1.000000,0.964377,1.000000,104,20261205-085613-oracle-events
+table_b,"Pose, oracle object",oracle.object,scripted,all,20,false_alarm_rate,0.085714,0.045749,0.154924,105,20261205-085613-oracle-events
+table_b,"Pose, oracle object",oracle.object,scripted,injected:drop,20,failure_recall,1.000000,0.903578,1.000000,36,20261205-085613-oracle-events
+table_b,"Pose, oracle object",oracle.object,scripted,all,20,decision_ready_s,1.000031,,,209,20261205-085613-oracle-events
+table_b,"Proprioception, finger opening",oracle.robot,scripted,all,5,failure_recall,0.269231,0.193331,0.361571,104,20261205-085613-oracle-events
+table_b,"Proprioception, finger opening",oracle.robot,scripted,all,5,false_alarm_rate,0.028571,0.009764,0.080658,105,20261205-085613-oracle-events
+table_b,"Proprioception, finger opening",oracle.robot,scripted,injected:drop,5,failure_recall,0.000000,0.000000,0.096422,36,20261205-085613-oracle-events
+table_b,"Proprioception, finger opening",oracle.robot,scripted,all,5,decision_ready_s,0.250031,,,209,20261205-085613-oracle-events
+table_b,"Proprioception, finger opening",oracle.robot,scripted,all,10,failure_recall,0.788462,0.700423,0.855949,104,20261205-085613-oracle-events
+table_b,"Proprioception, finger opening",oracle.robot,scripted,all,10,false_alarm_rate,0.019048,0.005239,0.066807,105,20261205-085613-oracle-events
+table_b,"Proprioception, finger opening",oracle.robot,scripted,injected:drop,10,failure_recall,0.416667,0.271403,0.578000,36,20261205-085613-oracle-events
+table_b,"Proprioception, finger opening",oracle.robot,scripted,all,10,decision_ready_s,0.500031,,,209,20261205-085613-oracle-events
+table_b,"Proprioception, finger opening",oracle.robot,scripted,all,20,failure_recall,1.000000,0.964377,1.000000,104,20261205-085613-oracle-events
+table_b,"Proprioception, finger opening",oracle.robot,scripted,all,20,false_alarm_rate,0.047619,0.020509,0.106663,105,20261205-085613-oracle-events
+table_b,"Proprioception, finger opening",oracle.robot,scripted,injected:drop,20,failure_recall,1.000000,0.903578,1.000000,36,20261205-085613-oracle-events
+table_b,"Proprioception, finger opening",oracle.robot,scripted,all,20,decision_ready_s,1.000031,,,209,20261205-085613-oracle-events
+table_b,"FoundationPose, combined (256px)",foundationpose.combined,scripted,all,5,failure_recall,0.480769,0.387152,0.575757,104,20261205-085613-oracle-events
+table_b,"FoundationPose, combined (256px)",foundationpose.combined,scripted,all,5,false_alarm_rate,0.066667,0.032665,0.131257,105,20261205-085613-oracle-events
+table_b,"FoundationPose, combined (256px)",foundationpose.combined,scripted,injected:drop,5,failure_recall,0.166667,0.078703,0.318911,36,20261205-085613-oracle-events
+table_b,"FoundationPose, combined (256px)",foundationpose.combined,scripted,all,5,decision_ready_s,0.335138,,,209,20261205-085613-oracle-events
+table_b,"FoundationPose, combined (256px)",foundationpose.combined,scripted,all,10,failure_recall,1.000000,0.964377,1.000000,104,20261205-085613-oracle-events
+table_b,"FoundationPose, combined (256px)",foundationpose.combined,scripted,all,10,false_alarm_rate,0.019048,0.005239,0.066807,105,20261205-085613-oracle-events
+table_b,"FoundationPose, combined (256px)",foundationpose.combined,scripted,injected:drop,10,failure_recall,1.000000,0.903578,1.000000,36,20261205-085613-oracle-events
+table_b,"FoundationPose, combined (256px)",foundationpose.combined,scripted,all,10,decision_ready_s,0.585138,,,209,20261205-085613-oracle-events
+table_b,"FoundationPose, combined (256px)",foundationpose.combined,scripted,all,20,failure_recall,1.000000,0.964377,1.000000,104,20261205-085613-oracle-events
+table_b,"FoundationPose, combined (256px)",foundationpose.combined,scripted,all,20,false_alarm_rate,0.028571,0.009764,0.080658,105,20261205-085613-oracle-events
+table_b,"FoundationPose, combined (256px)",foundationpose.combined,scripted,injected:drop,20,failure_recall,1.000000,0.903578,1.000000,36,20261205-085613-oracle-events
+table_b,"FoundationPose, combined (256px)",foundationpose.combined,scripted,all,20,decision_ready_s,1.085138,,,209,20261205-085613-oracle-events
+table_b,"FoundationPose, object (256px)",foundationpose.object,scripted,all,5,failure_recall,0.567308,0.471368,0.658452,104,20261205-085613-oracle-events
+table_b,"FoundationPose, object (256px)",foundationpose.object,scripted,all,5,false_alarm_rate,0.038095,0.014912,0.093884,105,20261205-085613-oracle-events
+table_b,"FoundationPose, object (256px)",foundationpose.object,scripted,injected:drop,5,failure_recall,0.416667,0.271403,0.578000,36,20261205-085613-oracle-events
+table_b,"FoundationPose, object (256px)",foundationpose.object,scripted,all,5,decision_ready_s,0.335138,,,209,20261205-085613-oracle-events
+table_b,"FoundationPose, object (256px)",foundationpose.object,scripted,all,10,failure_recall,1.000000,0.964377,1.000000,104,20261205-085613-oracle-events
+table_b,"FoundationPose, object (256px)",foundationpose.object,scripted,all,10,false_alarm_rate,0.028571,0.009764,0.080658,105,20261205-085613-oracle-events
+table_b,"FoundationPose, object (256px)",foundationpose.object,scripted,injected:drop,10,failure_recall,1.000000,0.903578,1.000000,36,20261205-085613-oracle-events
+table_b,"FoundationPose, object (256px)",foundationpose.object,scripted,all,10,decision_ready_s,0.585138,,,209,20261205-085613-oracle-events
+table_b,"FoundationPose, object (256px)",foundationpose.object,scripted,all,20,failure_recall,1.000000,0.964377,1.000000,104,20261205-085613-oracle-events
+table_b,"FoundationPose, object (256px)",foundationpose.object,scripted,all,20,false_alarm_rate,0.028571,0.009764,0.080658,105,20261205-085613-oracle-events
+table_b,"FoundationPose, object (256px)",foundationpose.object,scripted,injected:drop,20,failure_recall,1.000000,0.903578,1.000000,36,20261205-085613-oracle-events
+table_b,"FoundationPose, object (256px)",foundationpose.object,scripted,all,20,decision_ready_s,1.085138,,,209,20261205-085613-oracle-events
+table_b,Guardian Thinking,guardian_thinking,scripted,all,5,failure_recall,0.240385,0.168453,0.330813,104,20261205-085613-oracle-events
+table_b,Guardian Thinking,guardian_thinking,scripted,all,5,false_alarm_rate,0.171429,0.111277,0.254774,105,20261205-085613-oracle-events
+table_b,Guardian Thinking,guardian_thinking,scripted,injected:drop,5,failure_recall,0.138889,0.060817,0.286599,36,20261205-085613-oracle-events
+table_b,Guardian Thinking,guardian_thinking,scripted,all,5,decision_ready_s,4.379770,,,209,20261205-085613-oracle-events
+table_b,Guardian Thinking,guardian_thinking,scripted,all,10,failure_recall,0.365385,0.279168,0.461192,104,20261205-085613-oracle-events
+table_b,Guardian Thinking,guardian_thinking,scripted,all,10,false_alarm_rate,0.171429,0.111277,0.254774,105,20261205-085613-oracle-events
+table_b,Guardian Thinking,guardian_thinking,scripted,injected:drop,10,failure_recall,0.277778,0.158482,0.439928,36,20261205-085613-oracle-events
+table_b,Guardian Thinking,guardian_thinking,scripted,all,10,decision_ready_s,4.853595,,,209,20261205-085613-oracle-events
+table_b,Guardian Thinking,guardian_thinking,scripted,all,20,failure_recall,0.644231,0.548589,0.729597,104,20261205-085613-oracle-events
+table_b,Guardian Thinking,guardian_thinking,scripted,all,20,false_alarm_rate,0.209524,0.142634,0.296918,105,20261205-085613-oracle-events
+table_b,Guardian Thinking,guardian_thinking,scripted,injected:drop,20,failure_recall,0.500000,0.344741,0.655259,36,20261205-085613-oracle-events
+table_b,Guardian Thinking,guardian_thinking,scripted,all,20,decision_ready_s,5.383883,,,209,20261205-085613-oracle-events
+table_b,Guardian Vanilla,guardian_vanilla,scripted,all,5,failure_recall,0.884615,0.809078,0.932751,104,20261205-085613-oracle-events
+table_b,Guardian Vanilla,guardian_vanilla,scripted,all,5,false_alarm_rate,0.742857,0.651729,0.816842,105,20261205-085613-oracle-events
+table_b,Guardian Vanilla,guardian_vanilla,scripted,injected:drop,5,failure_recall,0.805556,0.649716,0.902470,36,20261205-085613-oracle-events
+table_b,Guardian Vanilla,guardian_vanilla,scripted,all,5,decision_ready_s,2.504158,,,209,20261205-085613-oracle-events
+table_b,Guardian Vanilla,guardian_vanilla,scripted,all,10,failure_recall,0.836538,0.753735,0.895366,104,20261205-085613-oracle-events
+table_b,Guardian Vanilla,guardian_vanilla,scripted,all,10,false_alarm_rate,0.752381,0.661895,0.825051,105,20261205-085613-oracle-events
+table_b,Guardian Vanilla,guardian_vanilla,scripted,injected:drop,10,failure_recall,0.666667,0.503337,0.797856,36,20261205-085613-oracle-events
+table_b,Guardian Vanilla,guardian_vanilla,scripted,all,10,decision_ready_s,2.609667,,,209,20261205-085613-oracle-events
+table_b,Guardian Vanilla,guardian_vanilla,scripted,all,20,failure_recall,0.884615,0.809078,0.932751,104,20261205-085613-oracle-events
+table_b,Guardian Vanilla,guardian_vanilla,scripted,all,20,false_alarm_rate,0.752381,0.661895,0.825051,105,20261205-085613-oracle-events
+table_b,Guardian Vanilla,guardian_vanilla,scripted,injected:drop,20,failure_recall,0.777778,0.619150,0.882838,36,20261205-085613-oracle-events
+table_b,Guardian Vanilla,guardian_vanilla,scripted,all,20,decision_ready_s,3.049074,,,209,20261205-085613-oracle-events
+table_b,Qwen2.5-VL-7B (direct),qwen7b_direct,scripted,all,5,failure_recall,0.000000,0.000000,0.035623,104,20261205-085613-oracle-events
+table_b,Qwen2.5-VL-7B (direct),qwen7b_direct,scripted,all,5,false_alarm_rate,0.000000,0.000000,0.035295,105,20261205-085613-oracle-events
+table_b,Qwen2.5-VL-7B (direct),qwen7b_direct,scripted,injected:drop,5,failure_recall,0.000000,0.000000,0.096422,36,20261205-085613-oracle-events
+table_b,Qwen2.5-VL-7B (direct),qwen7b_direct,scripted,all,5,decision_ready_s,1.771523,,,209,20261205-085613-oracle-events
+table_b,Qwen2.5-VL-7B (direct),qwen7b_direct,scripted,all,10,failure_recall,0.000000,0.000000,0.035623,104,20261205-085613-oracle-events
+table_b,Qwen2.5-VL-7B (direct),qwen7b_direct,scripted,all,10,false_alarm_rate,0.000000,0.000000,0.035295,105,20261205-085613-oracle-events
+table_b,Qwen2.5-VL-7B (direct),qwen7b_direct,scripted,injected:drop,10,failure_recall,0.000000,0.000000,0.096422,36,20261205-085613-oracle-events
+table_b,Qwen2.5-VL-7B (direct),qwen7b_direct,scripted,all,10,decision_ready_s,1.982311,,,209,20261205-085613-oracle-events
+table_b,Qwen2.5-VL-7B (direct),qwen7b_direct,scripted,all,20,failure_recall,0.000000,0.000000,0.035623,104,20261205-085613-oracle-events
+table_b,Qwen2.5-VL-7B (direct),qwen7b_direct,scripted,all,20,false_alarm_rate,0.000000,0.000000,0.035295,105,20261205-085613-oracle-events
+table_b,Qwen2.5-VL-7B (direct),qwen7b_direct,scripted,injected:drop,20,failure_recall,0.000000,0.000000,0.096422,36,20261205-085613-oracle-events
+table_b,Qwen2.5-VL-7B (direct),qwen7b_direct,scripted,all,20,decision_ready_s,2.609204,,,209,20261205-085613-oracle-events
+table_b,Qwen2.5-VL-7B (A/B score),qwen7b_ab,scripted,all,5,failure_recall,0.980769,0.932576,0.994710,104,20261205-085613-oracle-events
+table_b,Qwen2.5-VL-7B (A/B score),qwen7b_ab,scripted,all,5,false_alarm_rate,0.961905,0.906116,0.985088,105,20261205-085613-oracle-events
+table_b,Qwen2.5-VL-7B (A/B score),qwen7b_ab,scripted,injected:drop,5,failure_recall,0.972222,0.858300,0.995080,36,20261205-085613-oracle-events
+table_b,Qwen2.5-VL-7B (A/B score),qwen7b_ab,scripted,all,5,decision_ready_s,0.561446,,,209,20261205-085613-oracle-events
+table_b,Qwen2.5-VL-7B (A/B score),qwen7b_ab,scripted,all,10,failure_recall,0.961538,0.905251,0.984943,104,20261205-085613-oracle-events
+table_b,Qwen2.5-VL-7B (A/B score),qwen7b_ab,scripted,all,10,false_alarm_rate,0.961905,0.906116,0.985088,105,20261205-085613-oracle-events
+table_b,Qwen2.5-VL-7B (A/B score),qwen7b_ab,scripted,injected:drop,10,failure_recall,0.944444,0.818550,0.984630,36,20261205-085613-oracle-events
+table_b,Qwen2.5-VL-7B (A/B score),qwen7b_ab,scripted,all,10,decision_ready_s,0.818292,,,209,20261205-085613-oracle-events
+table_b,Qwen2.5-VL-7B (A/B score),qwen7b_ab,scripted,all,20,failure_recall,0.980769,0.932576,0.994710,104,20261205-085613-oracle-events
+table_b,Qwen2.5-VL-7B (A/B score),qwen7b_ab,scripted,all,20,false_alarm_rate,0.971429,0.919342,0.990236,105,20261205-085613-oracle-events
+table_b,Qwen2.5-VL-7B (A/B score),qwen7b_ab,scripted,injected:drop,20,failure_recall,0.944444,0.818550,0.984630,36,20261205-085613-oracle-events
+table_b,Qwen2.5-VL-7B (A/B score),qwen7b_ab,scripted,all,20,decision_ready_s,1.308526,,,209,20261205-085613-oracle-events
+table_b,I-FailSense,ifailsense,scripted,all,5,failure_recall,0.798077,0.710952,0.863966,104,20261205-085613-oracle-events
+table_b,I-FailSense,ifailsense,scripted,all,5,false_alarm_rate,0.771429,0.682380,0.841317,105,20261205-085613-oracle-events
+table_b,I-FailSense,ifailsense,scripted,injected:drop,5,failure_recall,0.972222,0.858300,0.995080,36,20261205-085613-oracle-events
+table_b,I-FailSense,ifailsense,scripted,all,5,decision_ready_s,0.445683,,,209,20261205-085613-oracle-events
+table_b,I-FailSense,ifailsense,scripted,all,10,failure_recall,0.788462,0.700423,0.855949,104,20261205-085613-oracle-events
+table_b,I-FailSense,ifailsense,scripted,all,10,false_alarm_rate,0.847619,0.766725,0.903974,105,20261205-085613-oracle-events
+table_b,I-FailSense,ifailsense,scripted,injected:drop,10,failure_recall,1.000000,0.903578,1.000000,36,20261205-085613-oracle-events
+table_b,I-FailSense,ifailsense,scripted,all,10,decision_ready_s,0.699243,,,209,20261205-085613-oracle-events
+table_b,I-FailSense,ifailsense,scripted,all,20,failure_recall,0.653846,0.558407,0.738324,104,20261205-085613-oracle-events
+table_b,I-FailSense,ifailsense,scripted,all,20,false_alarm_rate,0.714286,0.621515,0.791930,105,20261205-085613-oracle-events
+table_b,I-FailSense,ifailsense,scripted,injected:drop,20,failure_recall,0.944444,0.818550,0.984630,36,20261205-085613-oracle-events
+table_b,I-FailSense,ifailsense,scripted,all,20,decision_ready_s,1.200893,,,209,20261205-085613-oracle-events
