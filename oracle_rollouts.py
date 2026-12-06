@@ -124,6 +124,11 @@ def contact_label(steps):
     return "SUCCESS" if last["contact_finger1"] and last["contact_finger2"] else "FAILURE"
 
 
+def brush_label(steps):
+    """Secondary contact label (Hita): SUCCESS if either finger pad touches the target at any step in 0..WINDOW."""
+    return "SUCCESS" if any(s["contact_finger1"] or s["contact_finger2"] for s in steps) else "FAILURE"
+
+
 def label_attempts(episodes):
     """(events, labels, {id: episode}, {id: off_target}) for every full window."""
     events, labels, ep_of, off = [], {}, {}, {}
@@ -245,9 +250,10 @@ def unit(run_dir, part):
         else:
             condition, inference_s = SECONDARY, None
             obs = {e["event_id"]: observed(e) for e in events}
-            enough = sum(lab["label"] == "SUCCESS" for lab in labels.values()) >= MIN_SUCCESS_SECONDARY
-            records = score_steps(events, labels, obs, CUTOFFS)[0] if enough else []
-            step_records = score_steps(events, labels, obs, steps)[0] if enough else []
+            ep_groups = {i: ep_of[i]["episode"] for i in labels}
+            enough = sum(lab["label"] == "SUCCESS" for lab in labels.values()) >= 2 * MIN_SUCCESS_SECONDARY
+            records = score_steps(events, labels, obs, CUTOFFS, groups=ep_groups)[0] if enough else []
+            step_records = score_steps(events, labels, obs, steps, groups=ep_groups)[0] if enough else []
         out["metrics"] += any_alarm_rows(run, condition, step_records, labels, ep_of, off)
         by_group = {}
         for r in records:
@@ -366,11 +372,98 @@ def newest_complete(root):
     return runs[-1]
 
 
+def export_vlm(libero_dir, out_dir):
+    """Export a libero_baseline run's grasp attempts as a VLM monitor dataset (inputs.jsonl, labels.jsonl, images/).
+
+    Uses oracle_rollouts.episode and contact_label directly so event_ids and labels match oracle_rollouts and
+    policy_monitor attempt by attempt. Frames are flipped vertically (frame[::-1]) to match gen_events' upright RGB.
+    """
+    import numpy as np
+    from PIL import Image
+    from libero_baseline import key_name, read_episodes
+    from vlm_dataset import load_monitor_dataset
+
+    libero_dir, out_dir = Path(libero_dir).resolve(), Path(out_dir).resolve()
+    out_dir.mkdir(parents=True, exist_ok=True)
+    ep_rows = {key_name(k): r for k, r in read_episodes(libero_dir).items()}
+    state_paths = sorted((libero_dir / "states").glob("*.npz"))
+    if not state_paths:
+        sys.exit(f"no state logs in {libero_dir / 'states'}")
+
+    frame_tags = (("before", 0), ("post05", 5), ("post10", 10), ("after", WINDOW))
+    inputs, labels = [], []
+    for sp in state_paths:
+        ep = episode(sp)
+        if not ep["windows"]:
+            continue
+        name = ep["episode"]
+        fp = libero_dir / "frames" / f"{name}.npz"
+        if not fp.is_file():
+            sys.exit(f"missing frame log {fp}: rerun libero_baseline.py without --no-frame-log")
+        with np.load(sp) as st:
+            target = str(st["target"].item())
+        stem, _, suffix = target.rpartition("_")
+        phrase = (stem if suffix.isdigit() and stem else target).replace("_", " ")
+        row_meta = ep_rows.get(name, {})
+        task_inst = row_meta.get("task_description", f"pick up the {phrase}")
+        with np.load(fp) as fr:
+            views = {"agentview": fr["agent"], "wrist": fr["wrist"]}
+        img_dir = out_dir / "images" / name
+        img_dir.mkdir(parents=True, exist_ok=True)
+        saved = set()
+        for w in ep["windows"]:
+            j = int(w["event_id"].rsplit("__j", 1)[1])
+            imgs = {}
+            for tag, off_k in frame_tags:
+                step = j + off_k
+                for cam, seq in views.items():
+                    rel = f"images/{name}/{step:04d}_{cam}.png"
+                    if (step, cam) not in saved:
+                        Image.fromarray(seq[step][::-1]).save(out_dir / rel)
+                        saved.add((step, cam))
+                    imgs[f"{tag}_{cam}"] = rel
+            policy, setting, task_s, trial_s = name.split("__")
+            inputs.append({
+                "event_id": w["event_id"],
+                "event_type": "grasp",
+                "start_timestep": j,
+                "end_timestep": j + WINDOW,
+                "task_instruction": task_inst,
+                "attempted_action": f"close the gripper to grasp the {phrase}",
+                "expected_effect": (f"The {phrase} should now be held between the gripper fingers and lifted off "
+                                    "the surface, moving together with the gripper."),
+                "images": imgs,
+                "episode": name,
+                "policy": policy,
+                "setting": setting,
+                "task_id": int(task_s[1:]),
+                "trial": int(trial_s[1:]),
+                "target": target,
+                "off_target": bool(w["off_target"]),
+            })
+            labels.append({
+                "event_id": w["event_id"],
+                "label": contact_label(w["steps"]),
+                "brush_label": brush_label(w["steps"]),
+                "source": "natural",
+                "episode_success": bool(ep["success"]),
+            })
+    (out_dir / "inputs.jsonl").write_text("\n".join(json.dumps(r) for r in inputs) + "\n")
+    (out_dir / "labels.jsonl").write_text("\n".join(json.dumps(r) for r in labels) + "\n")
+    _, loaded, loaded_labels, digest = load_monitor_dataset(out_dir)
+    n_succ = sum(v["label"] == "SUCCESS" for v in loaded_labels.values())
+    n_brush = sum(v["brush_label"] == "SUCCESS" for v in loaded_labels.values())
+    print(f"exported {len(loaded)} attempts ({n_succ} SUCCESS, {len(loaded) - n_succ} FAILURE; "
+          f"brush SUCCESS={n_brush}) -> {out_dir} sha256={digest[:12]}")
+
+
 def main():
     if sys.argv[1:2] == ["unit"]:
         return unit(Path(sys.argv[2]), sys.argv[3])
     if sys.argv[1:2] == ["report"]:
         return report(Path(sys.argv[2]))
+    if sys.argv[1:2] == ["export"]:
+        return export_vlm(Path(sys.argv[2]), Path(sys.argv[3]))
     ap = argparse.ArgumentParser(description="oracle_rollouts.py: see the module docstring")
     ap.add_argument("--libero", type=Path, default=None, help="libero_baseline run dir (default: newest complete)")
     ap.add_argument("--data", type=Path, default=DATA, help="calibration events (grasp natural SUCCESS)")
