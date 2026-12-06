@@ -1,0 +1,14 @@
+nexus/contact_files.txt
+nexus/launch_contact_from_mac.sh
+nexus/download_contact.sh
+nexus/submit_contact.sh
+nexus/contact_baseline_env.sh
+nexus/contact_collect.sh
+nexus/contact_evaluate.sh
+nexus/contact_results.py
+nexus/CONTACT.md
+export_shared_grasps.py
+setup_contact_models.py
+run_contact_vlms.py
+evaluate_lift_contact.py
+LIFT_CONTACT_HANDOFF.md
