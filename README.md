@@ -75,6 +75,10 @@ tar -xzf rollouts_5trials_states.tar.gz
 WMM_LOCAL=1 uv run --no-sync python policy_monitor.py --libero rollouts_5trials --out /tmp/pm_out
 ```
 
+## SmolVLA grasp-monitor comparison
+
+The [SmolVLA results](results/smolvla_vlm/) compare four VLMs with the native policy, finger-opening, and combined oracle-pose monitors on the same 310 grasp attempts. Results are broken out by regular and delayed camera conditions at 0.25, 0.50, and 1.00 seconds after gripper close. The VLM rows include both zero-shot verdicts and thresholds calibrated on held-out episode splits. See the [calibration protocol](experiments/rollout_calibration/) for the fold and scoring rules.
+
 ## Repository Layout
 
 | Path | Description |
