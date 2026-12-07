@@ -89,9 +89,10 @@ def prepare(downloads, target):
         with zipfile.ZipFile(downloads / "world_model_monitor-1.0-data.zip") as z:
             for name in ("vlm_core.py", "vlm_inputs.py", "vlm_specialists.py"):
                 add(bundle, name, z.read("world_model_monitor-1.0-data/" + name))
+            add(bundle, "setup_contact_models.py", z.read(
+                "world_model_monitor-1.0-data/third_party/LIBERO-contact-team-review/analysis/setup_contact_models.py"))
         for name in ("calibrate_vlm.py", "guardian_margin.py", "guardian_half_second.sbatch"):
             add(bundle, name, (HERE / name).read_bytes())
-        add(bundle, "setup_contact_models.py", (HERE.parents[2] / "setup_contact_models.py").read_bytes())
     tmp.replace(target)
     print(f"Verified {len(manifest)} attempts, {len(paths)} PNGs and both sets of Guardian answers. Saved {target}.")
 
