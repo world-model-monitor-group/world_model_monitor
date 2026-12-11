@@ -169,6 +169,31 @@ def auroc(pairs):
 # ---- thresholds
 
 
+def balanced_split(ids, groups=None, n_folds=2, positive=None):
+    """Deterministic balanced assignment of `ids` to `0..n_folds-1` keeping each group intact.
+
+    Groups (e.g. episodes; default one group per id) are ordered by positive count descending then crc32
+    and assigned greedily to the fold with the fewest positives, preventing both group leakage and lopsided splits.
+    """
+    by_group = {}
+    for i in ids:
+        g = groups[i] if groups is not None else i
+        by_group.setdefault(g, []).append(i)
+    pos_fn = positive or (lambda _: True)
+    ordered = sorted(
+        by_group.items(),
+        key=lambda kv: (-sum(bool(pos_fn(i)) for i in kv[1]), -len(kv[1]), zlib.crc32(str(kv[0]).encode())),
+    )
+    fold_pos, fold_tot, out = [0] * n_folds, [0] * n_folds, {}
+    for _, members in ordered:
+        f = min(range(n_folds), key=lambda idx: (fold_pos[idx], fold_tot[idx], idx))
+        for i in members:
+            out[i] = f
+        fold_pos[f] += sum(bool(pos_fn(i)) for i in members)
+        fold_tot[f] += len(members)
+    return out
+
+
 def conformal(values):
     """(tau, rank, n): the ceil(THRESHOLD_PCT/100 * (n+1))-th smallest value; rank capped at n (the max)."""
     n = len(values)
@@ -181,27 +206,45 @@ def term_inputs(obs, ids, k):
     return {i: object_term(obs[i][0], obs[i][1], k) for i in ids}, {i: obs[i][2][k] for i in ids}
 
 
-def fit(O, width, calib, half=None):
-    """(w_ref, tau, info) from the calibration events calib: tau_O, tau_R and the median opening on half 0,
-    tau_C on half 1 (half = {event id: 0/1}, default: a bit of crc32 of the id); info records n and the rank
-    used per threshold."""
+def fit(O, width, calib, half=None, groups=None):
+    """(w_ref, tau, info) from calibration events `calib`.
+
+    Single-term thresholds (object, robot) and `w_ref` use all of `calib`. For `combined`, `calib` is split
+    into a balanced 50/50 pair (keeping `groups` intact unless `half` is supplied): half 0 sets the scaling
+    thresholds and half 1 fits `tau["combined"]` so the combined threshold is not fitted on the events that
+    set its scale.
+    """
     import numpy as np
 
-    half = half or {i: (zlib.crc32(i.encode()) >> 1) % 2 for i in calib}
-    terms, comb = [i for i in calib if half[i] == 0], [i for i in calib if half[i] == 1]
-    w_ref = float(np.median([width[i] for i in terms]))
+    w_ref = float(np.median([width[i] for i in calib]))
     tau, info = {}, {}
-    for name, vals in (("object", [O[i] for i in terms]), ("robot", [abs(width[i] - w_ref) for i in terms])):
+    for name, vals in (("object", [O[i] for i in calib]), ("robot", [abs(width[i] - w_ref) for i in calib])):
         tau[name], rank, n = conformal(vals)
         info[name] = {"n": n, "rank": rank, "capped_at_max": rank > n}
+    half = half if half is not None else balanced_split(calib, groups=groups, n_folds=2)
+    terms = [i for i in calib if half[i] == 0]
+    comb = [i for i in calib if half[i] == 1]
+    if not terms or not comb:
+        terms, comb = list(calib), list(calib)
+    w_c = float(np.median([width[i] for i in terms]))
+    scale = {
+        "w_ref": w_c,
+        "object": conformal([O[i] for i in terms])[0],
+        "robot": conformal([abs(width[i] - w_c) for i in terms])[0],
+    }
+    tau["_scale"] = scale
     tau["combined"], rank, n = conformal([scores(O[i], width[i], w_ref, tau)["combined"] for i in comb])
-    info["combined"] = {"n": n, "rank": rank, "capped_at_max": rank > n}
+    info["combined"] = {"n": n, "rank": rank, "capped_at_max": rank > n, "n_scale": len(terms)}
     return w_ref, tau, info
 
 
 def scores(o, width, w_ref, tau):
     s = {"object": o, "robot": abs(width - w_ref)}
-    s["combined"] = max(s["object"] / tau["object"], s["robot"] / tau["robot"])
+    sc = tau.get("_scale")
+    if sc is not None:
+        s["combined"] = max(o / max(sc["object"], 1e-9), abs(width - sc["w_ref"]) / max(sc["robot"], 1e-9))
+    else:
+        s["combined"] = max(s["object"] / max(tau["object"], 1e-9), s["robot"] / max(tau["robot"], 1e-9))
     return s
 
 
@@ -210,17 +253,18 @@ def scored(i, k, s, tau, label):
              "alarm": s[term] > tau[term], "label": label["label"], "source": label["source"]} for term in TERMS]
 
 
-def score_steps(events, labels, obs, steps, fold=None, half=None):
+def score_steps(events, labels, obs, steps, fold=None, half=None, groups=None):
     """(records, calibration info) at each step in `steps`, FOLDS-fold cross-fitted on natural successes;
-    fold = {event id: fold} (default: crc32 of the id), half as in fit."""
+    fold = {event id: fold} (default: balanced split, keeping `groups` intact), half as in fit."""
     ids = [e["event_id"] for e in events]
-    fold = fold or {i: zlib.crc32(i.encode()) % FOLDS for i in ids}
+    fold = fold if fold is not None else balanced_split(
+        ids, groups=groups, n_folds=FOLDS, positive=lambda i: natural_success(labels[i]))
     records, info = [], {}
     for k in steps:
         O, width = term_inputs(obs, ids, k)
         for f in range(FOLDS):
             calib = [i for i in ids if fold[i] != f and natural_success(labels[i])]
-            w_ref, tau, info[f"k={k},fold={f}"] = fit(O, width, calib, half)
+            w_ref, tau, info[f"k={k},fold={f}"] = fit(O, width, calib, half, groups=groups)
             for i in ids:
                 if fold[i] == f:
                     records += scored(i, k, scores(O[i], width[i], w_ref, tau), tau, labels[i])

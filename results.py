@@ -74,8 +74,12 @@ def run_local(jobs, log_dir):
     for name, argv in jobs.items():
         log = log_dir / f"{name}.log"
         t0 = datetime.now()
+        if argv and Path(argv[0]).name.startswith("python") and Path(argv[0]).is_absolute():
+            cmd = [argv[0], "-u", *argv[1:]]
+        else:
+            cmd = [sys.executable, "-u", *argv]
         with open(log, "w") as fh:
-            rc = subprocess.run([sys.executable, "-u", *argv], cwd=REPO, stdout=fh, stderr=subprocess.STDOUT).returncode
+            rc = subprocess.run(cmd, cwd=REPO, stdout=fh, stderr=subprocess.STDOUT).returncode
         print(f"[local] {name}: rc={rc} in {(datetime.now() - t0).total_seconds():.0f} s, log {log}", flush=True)
         done.append((name, rc))
     return done

@@ -1,0 +1,22 @@
+% generated from runs: 20261209-044550-policy_monitor-unified_3trials
+\begin{table}[t]
+\small
+\caption{Sequential rule: SUCCESS attempts with a per-step alarm at any step up to 0.25\,s and up to 1\,s; the per-cutoff conformal bound does not cover this rule.}
+\label{tab:policy_monitor_any_alarm}
+\begin{tabular}{lllll}
+\toprule
+ &  &  & Any-alarm false-alarm rate, $\le$1\,s & Any-alarm false-alarm rate, $\le$0.25\,s \\
+Group & Condition & Method &  &  \\
+\midrule
+\multirow[t]{8}{*}{SmolVLA} & \multirow[t]{4}{*}{Cross-fitted} & Policy, combined & 0.082 & 0.064 \\
+ &  & Policy, motion & 0.164 & 0.127 \\
+ &  & Policy, plan & 0.155 & 0.082 \\
+ &  & Policy, step & 0.100 & 0.082 \\
+\cmidrule(l){2-5}
+ & \multirow[t]{4}{*}{Normal-calibrated} & Policy, combined & 0.286 & 0.143 \\
+ &  & Policy, motion & 0.268 & 0.161 \\
+ &  & Policy, plan & 0.357 & 0.125 \\
+ &  & Policy, step & 0.161 & 0.107 \\
+\bottomrule
+\end{tabular}
+\end{table}

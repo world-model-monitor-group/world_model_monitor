@@ -1,13 +1,12 @@
 """policy_monitor.py on synthetic libero_baseline state logs: terms, calibration, metrics and tables.
 
-Needs numpy and pandas (results.write_tables); the simulator stack is not needed (gen_events is stubbed to its
-label rule, copied verbatim).
+Needs numpy and pandas (results.write_tables); the simulator stack is not needed (the attempt label reads only
+the logged contact flags).
 """
 
 import importlib.util
 import json
 import sys
-import types
 from pathlib import Path
 
 import pytest
@@ -16,30 +15,10 @@ np = pytest.importorskip("numpy")
 pytest.importorskip("pandas")
 
 ROOT = Path(__file__).resolve().parents[1]
-WINDOW, FINAL_FRAMES, LIFT_MIN, DISP_TOL = 20, range(16, 21), 0.02, 0.015
-
-
-def _grasp_label(frames, ref_pos):  # gen_events.grasp_label, verbatim
-    fin = [frames[k] for k in FINAL_FRAMES]
-    two_finger = all(f["contact_finger1"] and f["contact_finger2"] for f in fin)
-    any_contact_final = any(f["contact_any"] for f in fin)
-    tpos_end = np.asarray(frames[WINDOW]["target_pos"])
-    eef0 = np.asarray(frames[0]["eef_pos"])
-    eef_end = np.asarray(frames[WINDOW]["eef_pos"])
-    lift = float(tpos_end[2] - ref_pos[2])
-    disp_err = float(np.linalg.norm((tpos_end - ref_pos) - (eef_end - eef0)))
-    if two_finger and lift >= LIFT_MIN and disp_err <= DISP_TOL:
-        label = "SUCCESS"
-    elif not any_contact_final:
-        label = "FAILURE"
-    else:
-        label = "AMBIGUOUS"
-    return label, two_finger, any_contact_final, lift, disp_err
 
 
 @pytest.fixture(scope="module")
 def pm():
-    sys.modules["gen_events"] = types.SimpleNamespace(grasp_label=_grasp_label, POS_SCALE=0.05)
     sys.path.insert(0, str(ROOT))
     spec = importlib.util.spec_from_file_location("policy_monitor", ROOT / "policy_monitor.py")
     module = importlib.util.module_from_spec(spec)
@@ -109,8 +88,13 @@ def test_terms_separate_outcomes(pm, libero_run):
 
     paths = sorted((libero_run / "states").glob("smolvla__Normal*.npz"))
     eps = [oracle_rollouts.episode(p) for p in paths]
-    events, labels, ambiguous, _, _ = oracle_rollouts.label_attempts(eps)
-    assert not ambiguous and {lab["label"] for lab in labels.values()} == {"SUCCESS", "FAILURE"}
+    events, labels, _, _ = oracle_rollouts.label_attempts(eps)
+    assert len(events) == len(labels) == len(eps)
+    assert {lab["label"] for lab in labels.values()} == {"SUCCESS", "FAILURE"}
+    # the label is contact alone: both pads at the last row of the window, whatever the object pose says
+    steps = [{"contact_finger1": True, "contact_finger2": True}] * 20
+    assert oracle_rollouts.contact_label(steps + [{"contact_finger1": True, "contact_finger2": False}]) == "FAILURE"
+    assert oracle_rollouts.contact_label(steps + [{"contact_finger1": True, "contact_finger2": True}]) == "SUCCESS"
     obs = {}
     for p, ep in zip(paths, eps):
         obs.update(pm.windows_of(p, ep))

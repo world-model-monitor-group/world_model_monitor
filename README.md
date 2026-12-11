@@ -1,94 +1,58 @@
-# world_model_monitor
+# Early Detection of Robot Action Mismatch
 
-Frozen vision-language-action policies (SmolVLA, OpenVLA) on LIBERO-Object, with and without
-LIBERO-VPro camera staleness, and external action–effect monitors that flag when a grasp did not have
-its expected effect.  The monitors include simulator-pose and FoundationPose baselines plus VLM
-observers (Qwen2.5-VL, Guardian-FailCot and I-FailSense).
+Code, data release, and reproduction scripts for comparing four passive action-effect monitors on LIBERO-Object:
 
-## Setup
+- **VLM monitors:** Qwen2.5-VL-7B Direct, Qwen2.5-VL-7B A/B, Guardian Vanilla, Guardian Thinking, and I-FailSense (zero-shot and 2-fold calibrated).
+- **Pose monitors:** simulator oracle pose and simulated RGB-D FoundationPose (256 px).
+- **Finger-opening proprioception:** gripper-width residual from robot joint state.
+- **Policy-based monitors:** SmolVLA action-chunk drift (`plan`, `step`, `combined`) and an end-effector tracking ablation (`motion`).
 
-On an ARC cluster node:
+All four families are evaluated on the same **310 SmolVLA grasp attempts** across 100 LIBERO-Object episodes (50 normal camera, 50 with 0.5 s camera delay), labeled by two-pad contact at 1.00 s. Pose, finger opening, and VLMs are also evaluated on **209 scored scripted physical-fault events**, including 36 mid-transport drops, with 42 non-failing perturbations kept separate from FAR.
+
+## Reproduce on CPU (No GPU)
+
+Download the [`v1.0-data`](https://github.com/world-model-monitor-group/world_model_monitor/releases/tag/v1.0-data) release (~460 MB), verify checksums, re-run CPU scoring and 2-fold VLM calibration, regenerate the quantitative LaTeX tables and Figures 2–4, and check parity against `results/unified.csv` (~1 minute):
 
 ```bash
-git clone --recurse-submodules git@github.com:adamtrnguyen/world_model_monitor.git
+bash reproduce_cpu.sh
+```
+
+Pass a local directory to skip re-downloading (`bash reproduce_cpu.sh /path/to/v1.0-data`). To regenerate only the LaTeX tables and Figures 2–4 from the committed `results/unified.csv` (~2 seconds):
+
+```bash
+for s in table_a table_b table_policy; do python3 "$s.py" --csv results/unified.csv --out results; done
+for s in fig_table_a fig_table_b_drops fig_policy_vlm_cal; do uv run --no-project --with matplotlib --with numpy python3 "$s.py" --csv results/unified.csv --out results; done
+```
+
+## Data Release (`v1.0-data`)
+
+- `monitor_predictions.tar.gz` (0.8 MB): per-attempt and per-event predictions for all monitors, including A100 Guardian margins and timings.
+- `smolvla_rollouts_states.tar.gz` (33 MB): state logs, SmolVLA action chunks, and timings for the 100 episodes.
+- `smolvla_rollouts_vlm_dataset.tar` (194 MB): live agentview/wrist RGB frames and pad-contact labels for the 310 grasp attempts.
+- `scripted_events_251.tar` (230 MB): RGB frames, poses, and labels for the 251 scripted events (209 scored, 42 non-failing perturbations).
+- `SHA256SUMS.txt`: SHA-256 checksums for all four archives.
+
+## Full GPU Reproduction
+
+```bash
+git clone --recurse-submodules https://github.com/world-model-monitor-group/world_model_monitor.git
 cd world_model_monitor
-direnv allow
-bash setup.sh
+direnv allow && bash setup.sh && bash reproduce.sh
 ```
 
-## Reproduce
+`.envrc` and `setup.sh` are configured for our Slurm/Ray A100 cluster (`third_party/ray-env`). On a single Linux GPU without Ray, run `WMM_LOCAL=1 bash reproduce.sh` after setting `LIBERO_CONFIG_PATH`, pointing `WMM_VLM_ASSETS` to local VLM weights, and pointing `WMM_GUARDIAN_PYTHON` to a venv with `transformers==4.51.3` and `peft==0.14.0` (required by Guardian's InternVL3 code). See [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md) for the step-by-step pipeline.
 
-Run from the repo root. `bash reproduce.sh` runs steps A–G in order and keeps an existing `data/events/`;
-or run one step, with no arguments:
+## Tests
 
 ```bash
-uv run --no-sync --project third_party/ray-env python <script>.py
+uv run --no-project --with pytest --with numpy --with pandas --with jinja2 --with matplotlib pytest tests/
 ```
-
-Without the Ray cluster (a Colab GPU, a workstation) set `WMM_LOCAL=1` and the same commands run their jobs
-here, one at a time: `docs/COLAB.md`.  Results are bit-reproducible on the same CPU and GPU type (the reported runs: Intel Xeon Platinum 8562Y+,
-NVIDIA H200), timing columns aside, except `foundation_pose`: its GPU estimator varies run to run (AUROC
-within 0.014, false-alarm rate within 0.035).
-
-| Step | Script | Produces | Needs |
-|---|---|---|---|
-| A | `gen_events.py` | `data/events/` — scripted grasp and transport events, with renders | — |
-| B | `libero_baseline.py` | `results/libero_baseline.*` — policy success, Normal vs stale cameras | — |
-| C | `oracle.py` | `results/oracle.*` — monitor with ground-truth pose | A |
-| D | `oracle_degraded.py` | `results/oracle_degraded.*` — monitor under pose noise, dropout, lag | A |
-| E | `foundation_pose.py` | `results/foundation_pose.*` — FoundationPose error; monitor with its poses | A |
-| F | `oracle_rollouts.py` | `results/oracle_rollouts.*` — monitor on the policies' own grasps | B |
-| G | `policy_monitor.py` | `results/policy_monitor.*` — the policy's own predictions as the monitor, same grasps as F | B |
-
-The VLM deliverable uses the separately frozen `events_v1` benchmark rather than `data/events`, so it
-is not part of `reproduce.sh` (which must run without external data).  Put the 69-event archive at
-`data/events_v1/` and verify its published archive SHA-256
-`d3f73129aff041d1322c08ed18cad2c22da795ac7f3c24fc9dd681b67c10ebb9`.  Then run Qwen or a specialist
-at the three observation cutoffs and import their logs into the common results schema:
-
-```bash
-python vlm_run.py --dataset_dir data/events_v1 --variant B --cameras agentview,wrist \
-  --cutoff_steps 5 --out_dir outputs/vlm --run_name qwen7b_direct_agent_wrist_t05
-python vlm_run_specialist.py --dataset_dir data/events_v1 --specialist guardian-thinking \
-  --cameras agentview,wrist --cutoff_steps 5 --out_dir outputs/vlm
-python vlm_results.py data/events_v1 outputs/vlm/*
-```
-
-Repeat with cutoffs 10 and 20 (0.5 and 1.0 s).  `vlm_run_specialist.py --help` documents the pinned
-I-FailSense checkout/checkpoint arguments.  The tracked `results/vlm_monitor.*` files contain the
-confirmed Nexus runs; see `docs/VLM_MONITOR.md` for protocol, limitations and interpretation.
-
-For a paired monitor comparison, use `data/events` instead of `data/events_v1`.  `gen_events.py`
-already writes the same exact grasp/transport events in both the pose-monitor and VLM formats.  The
-VLM loaders read `inputs.jsonl` only during inference and join `labels.jsonl` afterward:
-
-```bash
-COMMON_OUT=outputs/vlm_common
-for K in 5 10 20; do
-  python vlm_run.py --dataset_dir data/events --variant B --cameras agentview,wrist \
-    --cutoff_steps "$K" --out_dir "$COMMON_OUT" --run_name "qwen_common_t$(printf '%02d' "$K")"
-  python vlm_run_specialist.py --dataset_dir data/events --specialist guardian-thinking \
-    --cameras agentview,wrist --cutoff_steps "$K" --out_dir "$COMMON_OUT"
-done
-python vlm_results.py data/events "$COMMON_OUT"/* --tag paired_events
-```
-
-These runs are directly paired with `oracle.py` and `foundation_pose.py`: identical event IDs,
-images, labels and cutoffs.  The importer refuses to score the run if the input, label, pose and
-prediction ID sets differ.
-
-Each deliverable writes `results/<script>.csv` (every number in its tables), `results/<script>_*.tex`
-and `results/<script>_numbers.tex` (`\res{...}` macros). Raw runs go to `outputs/<script>/<run_id>/`.
 
 ## Layout
 
-| Path | |
-|---|---|
-| `*.py` | the seven scripts above, VLM inference/evaluation scripts, plus shared policy/state/results helpers |
-| `docs/EXPERIMENTS.md` | what each deliverable measures and how |
-| `docs/RESULTS_FORMAT.md` | file formats of `outputs/` and `results/` |
-| `docs/VLM_MONITOR.md` | VLM benchmark, models, prompts and confirmed results |
-| `docs/POLICY_MONITOR.md` | policy-based monitor: signals, what the state logs must contain, how to read it against F |
-| `docs/COLAB.md`, `docs/colab.ipynb` | running without the cluster (`WMM_LOCAL=1`, Google Colab) |
-| `third_party/LIBERO-VPro` | LIBERO-VPro, unmodified |
-| `third_party/openvla-env`, `third_party/ray-env` | the OpenVLA and Ray environments |
+- `*.py` — data generation, monitors, calibration (`vlm_calibrate.py`, `vlm_guardian_margin.py`), `unified.py`, and table/figure scripts.
+- `reproduce_cpu.sh`, `reproduce.sh` — CPU and full GPU reproduction entry points.
+- `results/` — committed `unified.csv`, `unified_summary.md`, LaTeX tables, and PDF/PNG figures.
+- `tests/` — unit and end-to-end checks for repo layout, signals, conformal splits, VLM calibration, and table/figure generation.
+- `docs/` — experiment protocol ([EXPERIMENTS.md](docs/EXPERIMENTS.md)) and CSV schemas ([RESULTS_FORMAT.md](docs/RESULTS_FORMAT.md)).
+- `policy/`, `third_party/` — shared signal/calibration helpers and `LIBERO-VPro` / `ray-env` environments (`openvla_server.py` and `third_party/openvla-env/` are kept as legacy scripts unused by the main tables).

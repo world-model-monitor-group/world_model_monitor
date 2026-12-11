@@ -1,17 +1,17 @@
-% generated from runs: 20261029-052742-foundation_pose-events
+% generated from runs: 20261211-045602-foundation_pose-events
 \begin{table}[t]
 \small
-\caption{FoundationPose error against simulator ground truth, frames 1--20 pooled. Lost: ADD-S $>$ 5\,cm. Displacement error: error of $p(k)-p(0)$, the object term's input; $\sigma$-equivalent = displacement error / 2.26. ms/frame: 8 events at once on a shared H200. Ground-truth frame-0 mask and noise-free depth (privileged): an upper bound.}
+\caption{FoundationPose error against simulator ground truth, frames 1--20 pooled. Lost: ADD-S $>$ 5\,cm. Displacement error: error of $p(k)-p(0)$, the object term's input; $\sigma$-equivalent = displacement error / 2.26. ms/frame: dedicated NVIDIA A100-SXM4-80GB. Ground-truth frame-0 mask and noise-free depth (privileged): an upper bound.}
 \label{tab:foundation_pose_accuracy}
 \begin{tabular}{lllllllllll}
 \toprule
  & Pos.\ med.\ (cm) & Pos.\ p90 (cm) & Pos.\ mean (cm) & Displ.\ mean (cm) & $\sigma$-equiv.\ (cm) & Rot.\ med.\ (deg) & ADD-S med.\ (cm) & Lost & Pos.\ $>$ 5\,cm & ms/frame \\
 Group &  &  &  &  &  &  &  &  &  &  \\
 \midrule
-agentview 256\,px & 0.166 & 0.307 & 0.910 & 0.852 & 0.378 & 1.492 & 0.157 & 0.048 & 0.063 & 85.129 \\
-agentview 512\,px & 0.122 & 0.198 & 0.855 & 0.801 & 0.355 & 0.927 & 0.122 & 0.044 & 0.060 & 88.488 \\
-wrist 256\,px & 0.076 & 0.342 & 0.540 & 0.542 & 0.240 & 1.197 & 0.102 & 0.024 & 0.036 & 98.157 \\
-wrist 512\,px & 0.071 & 0.267 & 0.539 & 0.548 & 0.243 & 1.071 & 0.090 & 0.026 & 0.039 & 105.851 \\
+agentview 256\,px & 0.166 & 0.307 & 0.925 & 0.866 & 0.384 & 1.480 & 0.156 & 0.049 & 0.063 & 30.837 \\
+agentview 512\,px & 0.122 & 0.199 & 0.847 & 0.793 & 0.351 & 0.925 & 0.122 & 0.044 & 0.060 & 31.512 \\
+wrist 256\,px & 0.077 & 0.413 & 0.541 & 0.544 & 0.241 & 1.213 & 0.102 & 0.025 & 0.036 & 31.177 \\
+wrist 512\,px & 0.070 & 0.249 & 0.551 & 0.560 & 0.248 & 1.072 & 0.090 & 0.027 & 0.038 & 33.374 \\
 \bottomrule
 \end{tabular}
 \end{table}

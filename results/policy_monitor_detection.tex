@@ -1,0 +1,44 @@
+% generated from runs: 20261209-044550-policy_monitor-unified_3trials
+\begin{table}[t]
+\small
+\caption{Policy-based monitor on the VLAs' grasp attempts (FAILURE positive; false alarms on SUCCESS attempts; thresholds per policy; 95\% episode-bootstrap intervals in the CSV). Decision-ready time for plan, step and entropy includes the policy's own per-step inference time.}
+\label{tab:policy_monitor_detection}
+\begin{tabular}{lllllllllll}
+\toprule
+ &  &  &  & AUROC & Failure recall & False-alarm rate & Accuracy & Decision-ready (s) & F1 & Failure precision \\
+Group & Condition & Method & Cutoff (steps) &  &  &  &  &  &  &  \\
+\midrule
+\multirow[t]{24}{*}{SmolVLA} & \multirow[t]{12}{*}{Cross-fitted} & \multirow[t]{3}{*}{Policy, combined} & 5 & 0.762 & 0.030 & 0.018 & 0.368 & 0.726 & 0.058 & 0.750 \\
+ &  &  & 10 & 0.789 & 0.105 & 0.027 & 0.413 & 0.976 & 0.188 & 0.875 \\
+ &  &  & 20 & 0.828 & 0.190 & 0.036 & 0.465 & 1.476 & 0.314 & 0.905 \\
+\cmidrule(l){3-11}
+ &  & \multirow[t]{3}{*}{Policy, motion} & 5 & 0.451 & 0.035 & 0.036 & 0.365 & 0.250 & 0.066 & 0.636 \\
+ &  &  & 10 & 0.401 & 0.020 & 0.027 & 0.358 & 0.500 & 0.039 & 0.571 \\
+ &  &  & 20 & 0.323 & 0.015 & 0.027 & 0.355 & 1.000 & 0.029 & 0.500 \\
+\cmidrule(l){3-11}
+ &  & \multirow[t]{3}{*}{Policy, plan} & 5 & 0.739 & 0.070 & 0.027 & 0.390 & 0.726 & 0.129 & 0.824 \\
+ &  &  & 10 & 0.791 & 0.125 & 0.045 & 0.419 & 0.976 & 0.217 & 0.833 \\
+ &  &  & 20 & 0.848 & 0.275 & 0.091 & 0.500 & 1.476 & 0.415 & 0.846 \\
+\cmidrule(l){3-11}
+ &  & \multirow[t]{3}{*}{Policy, step} & 5 & 0.754 & 0.060 & 0.027 & 0.384 & 0.726 & 0.112 & 0.800 \\
+ &  &  & 10 & 0.800 & 0.100 & 0.045 & 0.403 & 0.976 & 0.178 & 0.800 \\
+ &  &  & 20 & 0.829 & 0.145 & 0.045 & 0.432 & 1.476 & 0.248 & 0.853 \\
+\cmidrule(l){2-11} \cmidrule(l){3-11}
+ & \multirow[t]{12}{*}{Normal-calibrated} & \multirow[t]{3}{*}{Policy, combined} & 5 & 0.739 & 0.061 & 0.071 & 0.281 & 0.726 & 0.112 & 0.714 \\
+ &  &  & 10 & 0.752 & 0.218 & 0.107 & 0.389 & 0.976 & 0.348 & 0.857 \\
+ &  &  & 20 & 0.766 & 0.430 & 0.196 & 0.525 & 1.476 & 0.575 & 0.866 \\
+\cmidrule(l){3-11}
+ &  & \multirow[t]{3}{*}{Policy, motion} & 5 & 0.502 & 0.091 & 0.161 & 0.281 & 0.250 & 0.159 & 0.625 \\
+ &  &  & 10 & 0.382 & 0.012 & 0.036 & 0.253 & 0.500 & 0.024 & 0.500 \\
+ &  &  & 20 & 0.316 & 0.018 & 0.036 & 0.258 & 1.000 & 0.035 & 0.600 \\
+\cmidrule(l){3-11}
+ &  & \multirow[t]{3}{*}{Policy, plan} & 5 & 0.705 & 0.248 & 0.071 & 0.421 & 0.726 & 0.390 & 0.911 \\
+ &  &  & 10 & 0.739 & 0.370 & 0.196 & 0.480 & 0.976 & 0.515 & 0.847 \\
+ &  &  & 20 & 0.767 & 0.655 & 0.304 & 0.665 & 1.476 & 0.745 & 0.864 \\
+\cmidrule(l){3-11}
+ &  & \multirow[t]{3}{*}{Policy, step} & 5 & 0.744 & 0.164 & 0.054 & 0.362 & 0.726 & 0.277 & 0.900 \\
+ &  &  & 10 & 0.761 & 0.139 & 0.089 & 0.335 & 0.976 & 0.238 & 0.821 \\
+ &  &  & 20 & 0.778 & 0.212 & 0.089 & 0.389 & 1.476 & 0.341 & 0.875 \\
+\bottomrule
+\end{tabular}
+\end{table}

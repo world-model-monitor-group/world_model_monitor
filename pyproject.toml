@@ -1,7 +1,7 @@
 [project]
 name = "world-model-monitor"
 version = "0.1.0"
-description = "Runtime monitoring of a learned world model on the LIBERO robot-manipulation benchmark via object and end-effector pose tracking"
+description = "Early detection of robot action-effect mismatches on LIBERO-Object across VLM, pose, proprioceptive, and policy monitors"
 requires-python = ">=3.12"
 dependencies = [
     "h5py>=3.16.0",

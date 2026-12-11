@@ -1,4 +1,4 @@
-% generated from runs: 20261029-060102-oracle_rollouts-libero_object_b1
+% generated from runs: 20261209-044528-oracle_rollouts-unified_3trials
 \begin{table}[t]
 \small
 \caption{Transfer test at 0.25\,s by policy and setting (thresholds calibrated on data/events grasp events).}
@@ -8,73 +8,13 @@
  &  & AUROC & Failure recall & False-alarm rate \\
 Group & Method &  &  &  \\
 \midrule
-\multirow[t]{3}{*}{smolvla/Normal} & Oracle, combined & 1.000 & 1.000 & 0.125 \\
- & Oracle, object term & 0.708 & 0.667 & 0.125 \\
- & Oracle, robot term & 1.000 & 1.000 & 0.000 \\
+\multirow[t]{3}{*}{smolvla/Normal} & Oracle, combined & 0.696 & 0.714 & 0.519 \\
+ & Oracle, object term & 0.622 & 0.514 & 0.389 \\
+ & Oracle, robot term & 0.678 & 0.543 & 0.315 \\
 \cmidrule(l){1-5}
-\multirow[t]{3}{*}{smolvla/B1.delay1\_agent} & Oracle, combined & 0.889 & 1.000 & 0.222 \\
- & Oracle, object term & 0.778 & 0.500 & 0.222 \\
- & Oracle, robot term & 0.944 & 1.000 & 0.222 \\
-\cmidrule(l){1-5}
-\multirow[t]{3}{*}{smolvla/B1.delay1\_both} & Oracle, combined & 0.971 & 1.000 & 0.286 \\
- & Oracle, object term & 0.981 & 0.867 & 0.000 \\
- & Oracle, robot term & 0.714 & 0.667 & 0.286 \\
-\cmidrule(l){1-5}
-\multirow[t]{3}{*}{smolvla/B1.delay5\_agent} & Oracle, combined & 0.824 & 0.882 & 0.500 \\
- & Oracle, object term & 0.990 & 0.765 & 0.000 \\
- & Oracle, robot term & 0.520 & 0.471 & 0.667 \\
-\cmidrule(l){1-5}
-\multirow[t]{3}{*}{smolvla/B1.delay5\_both} & Oracle, combined & 0.980 & 0.970 & 0.333 \\
- & Oracle, object term & 0.970 & 0.879 & 0.000 \\
- & Oracle, robot term & 0.899 & 0.848 & 0.333 \\
-\cmidrule(l){1-5}
-\multirow[t]{3}{*}{smolvla/B1.delay0.5s\_agent} & Oracle, combined & 0.885 & 0.850 & 0.600 \\
- & Oracle, object term & 0.850 & 0.750 & 0.400 \\
- & Oracle, robot term & 0.830 & 0.750 & 0.200 \\
-\cmidrule(l){1-5}
-\multirow[t]{3}{*}{smolvla/B1.delay0.5s\_both} & Oracle, combined & 0.891 & 0.891 & 0.000 \\
- & Oracle, object term & 0.909 & 0.800 & 0.000 \\
- & Oracle, robot term & 0.818 & 0.818 & 0.000 \\
-\cmidrule(l){1-5}
-\multirow[t]{3}{*}{smolvla/B1.delay2.5s\_agent} & Oracle, combined & 0.765 & 0.863 & 1.000 \\
- & Oracle, object term & 0.608 & 0.784 & 1.000 \\
- & Oracle, robot term & 0.725 & 0.725 & 1.000 \\
-\cmidrule(l){1-5}
-\multirow[t]{3}{*}{smolvla/B1.delay2.5s\_both} & Oracle, combined & -- & 0.837 & -- \\
- & Oracle, object term & -- & 0.755 & -- \\
- & Oracle, robot term & -- & 0.694 & -- \\
-\cmidrule(l){1-5}
-\multirow[t]{3}{*}{smolvla/B1.freeze\_agent} & Oracle, combined & -- & 1.000 & -- \\
- & Oracle, object term & -- & 0.692 & -- \\
- & Oracle, robot term & -- & 0.846 & -- \\
-\cmidrule(l){1-5}
-\multirow[t]{3}{*}{smolvla/B1.freeze\_both} & Oracle, combined & -- & 1.000 & -- \\
- & Oracle, object term & -- & 0.600 & -- \\
- & Oracle, robot term & -- & 0.700 & -- \\
-\cmidrule(l){1-5}
-\multirow[t]{3}{*}{openvla/Normal} & Oracle, combined & -- & -- & 0.714 \\
- & Oracle, object term & -- & -- & 0.714 \\
- & Oracle, robot term & -- & -- & 0.000 \\
-\cmidrule(l){1-5}
-\multirow[t]{3}{*}{openvla/B1.delay1\_agent} & Oracle, combined & 1.000 & 1.000 & 0.000 \\
- & Oracle, object term & 1.000 & 1.000 & 0.000 \\
- & Oracle, robot term & 1.000 & 0.625 & 0.000 \\
-\cmidrule(l){1-5}
-\multirow[t]{3}{*}{openvla/B1.delay5\_agent} & Oracle, combined & 0.604 & 0.625 & 1.000 \\
- & Oracle, object term & 0.438 & 0.375 & 0.500 \\
- & Oracle, robot term & 0.542 & 0.500 & 0.500 \\
-\cmidrule(l){1-5}
-\multirow[t]{3}{*}{openvla/B1.delay0.5s\_agent} & Oracle, combined & -- & 0.838 & -- \\
- & Oracle, object term & -- & 0.568 & -- \\
- & Oracle, robot term & -- & 0.703 & -- \\
-\cmidrule(l){1-5}
-\multirow[t]{3}{*}{openvla/B1.delay2.5s\_agent} & Oracle, combined & -- & 0.943 & -- \\
- & Oracle, object term & -- & 0.943 & -- \\
- & Oracle, robot term & -- & 0.486 & -- \\
-\cmidrule(l){1-5}
-\multirow[t]{3}{*}{openvla/B1.freeze\_agent} & Oracle, combined & -- & 1.000 & -- \\
- & Oracle, object term & -- & 1.000 & -- \\
- & Oracle, robot term & -- & 0.000 & -- \\
+\multirow[t]{3}{*}{smolvla/B1.delay0.5s\_agent} & Oracle, combined & 0.823 & 0.855 & 0.679 \\
+ & Oracle, object term & 0.861 & 0.727 & 0.214 \\
+ & Oracle, robot term & 0.746 & 0.697 & 0.518 \\
 \bottomrule
 \end{tabular}
 \end{table}

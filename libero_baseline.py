@@ -759,7 +759,7 @@ def driver(a):
             "num_steps_wait": NUM_STEPS_WAIT, "max_steps": MAX_STEPS, "image_size": 256, "control_hz": CONTROL_HZ,
             "budget_s": a.budget_s, "order": "trial-major, then setting group, task, setting, policy",
             "smolvla_n_action_steps": 1, "openvla_views": ["agentview"], "rgbd_recording": False,
-            "renderer": f"{RENDERER} for every setting; NVIDIA EGL faults (Xid 31) next to CUDA on the H200 node",
+            "renderer": f"{RENDERER} for every setting; NVIDIA EGL faults (Xid 31) next to CUDA on cluster GPU nodes",
             "blank_frame_guard": "an episode whose policy input has a frame with std < 1 is invalid, not a failure",
             "states": STATE_SCHEMA, "chunk_log": not a.no_chunk_log,
             "frames": FRAME_SCHEMA, "frame_log": not (a.no_frame_log or a.no_state_log),

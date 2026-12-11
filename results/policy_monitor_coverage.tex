@@ -1,0 +1,27 @@
+% generated from runs: 20261209-044550-policy_monitor-unified_3trials
+\begin{table}[t]
+\small
+\caption{Episode level, combined score at 0.25\,s: coverage = failed episodes with a scored grasp attempt; episode recall = failed episodes with an alarm on a scored attempt.}
+\label{tab:policy_monitor_coverage}
+\begin{tabular}{lllll}
+\toprule
+ &  & Coverage & Episode recall & False-alarm episode rate \\
+Group & Condition &  &  &  \\
+\midrule
+\multirow[t]{3}{*}{all} & normal & 0.967 & -- & -- \\
+ & Cross-fitted & -- & 0.100 & 0.057 \\
+ & Normal-calibrated & -- & 0.300 & 0.057 \\
+\cmidrule(l){1-5}
+\multirow[t]{3}{*}{smolvla/B1.delay0.5s\_agent} & normal & 0.962 & -- & -- \\
+ & Cross-fitted & -- & 0.077 & 0.083 \\
+ & Normal-calibrated & -- & 0.346 & 0.167 \\
+\cmidrule(l){1-5}
+\multirow[t]{2}{*}{smolvla/Normal} & normal & 1.000 & -- & -- \\
+ & Cross-fitted & -- & 0.250 & 0.043 \\
+\cmidrule(l){1-5}
+\multirow[t]{3}{*}{SmolVLA} & normal & 0.967 & -- & -- \\
+ & Cross-fitted & -- & 0.100 & 0.057 \\
+ & Normal-calibrated & -- & 0.300 & 0.057 \\
+\bottomrule
+\end{tabular}
+\end{table}

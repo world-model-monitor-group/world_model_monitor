@@ -1,4 +1,4 @@
-% generated from runs: 20261029-052742-foundation_pose-events
+% generated from runs: 20261211-045602-foundation_pose-events
 \begin{table}[t]
 \small
 \caption{Label sanity check at 0.5\,s and 1\,s: the labels are defined from the same object-vs-gripper displacement the object term measures, so these cutoffs check the labels, not the monitor.}
@@ -8,104 +8,104 @@
  &  &  & AUROC & Failure recall & False-alarm rate \\
 Group & Method & Cutoff (steps) &  &  &  \\
 \midrule
-\multirow[t]{4}{*}{agentview 256\,px} & \multirow[t]{2}{*}{FoundationPose, combined} & 10 & 1.000 & 1.000 & 0.019 \\
- &  & 20 & 1.000 & 1.000 & 0.029 \\
+\multirow[t]{4}{*}{agentview 256\,px} & \multirow[t]{2}{*}{FoundationPose, combined} & 10 & 1.000 & 1.000 & 0.057 \\
+ &  & 20 & 1.000 & 1.000 & 0.067 \\
 \cmidrule(l){2-6}
- & \multirow[t]{2}{*}{FoundationPose, object term} & 10 & 1.000 & 1.000 & 0.029 \\
- &  & 20 & 1.000 & 1.000 & 0.029 \\
+ & \multirow[t]{2}{*}{FoundationPose, object term} & 10 & 1.000 & 1.000 & 0.057 \\
+ &  & 20 & 1.000 & 1.000 & 0.095 \\
 \cmidrule(l){1-6} \cmidrule(l){2-6}
-\multirow[t]{4}{*}{agentview 256\,px, Grasp} & \multirow[t]{2}{*}{FoundationPose, combined} & 10 & 1.000 & 1.000 & 0.021 \\
- &  & 20 & 1.000 & 1.000 & 0.042 \\
-\cmidrule(l){2-6}
- & \multirow[t]{2}{*}{FoundationPose, object term} & 10 & 1.000 & 1.000 & 0.062 \\
+\multirow[t]{4}{*}{agentview 256\,px, Grasp} & \multirow[t]{2}{*}{FoundationPose, combined} & 10 & 1.000 & 1.000 & 0.104 \\
  &  & 20 & 1.000 & 1.000 & 0.062 \\
+\cmidrule(l){2-6}
+ & \multirow[t]{2}{*}{FoundationPose, object term} & 10 & 1.000 & 1.000 & 0.125 \\
+ &  & 20 & 1.000 & 1.000 & 0.146 \\
 \cmidrule(l){1-6} \cmidrule(l){2-6}
 \multirow[t]{4}{*}{agentview 256\,px, Transport} & \multirow[t]{2}{*}{FoundationPose, combined} & 10 & 1.000 & 1.000 & 0.018 \\
- &  & 20 & 1.000 & 1.000 & 0.018 \\
+ &  & 20 & 1.000 & 1.000 & 0.070 \\
 \cmidrule(l){2-6}
  & \multirow[t]{2}{*}{FoundationPose, object term} & 10 & 1.000 & 1.000 & 0.000 \\
- &  & 20 & 1.000 & 1.000 & 0.000 \\
+ &  & 20 & 1.000 & 1.000 & 0.053 \\
 \cmidrule(l){1-6} \cmidrule(l){2-6}
-\multirow[t]{4}{*}{agentview 512\,px} & \multirow[t]{2}{*}{FoundationPose, combined} & 10 & 1.000 & 1.000 & 0.019 \\
- &  & 20 & 1.000 & 1.000 & 0.029 \\
+\multirow[t]{4}{*}{agentview 512\,px} & \multirow[t]{2}{*}{FoundationPose, combined} & 10 & 1.000 & 1.000 & 0.048 \\
+ &  & 20 & 1.000 & 1.000 & 0.067 \\
 \cmidrule(l){2-6}
- & \multirow[t]{2}{*}{FoundationPose, object term} & 10 & 1.000 & 1.000 & 0.010 \\
- &  & 20 & 1.000 & 1.000 & 0.010 \\
+ & \multirow[t]{2}{*}{FoundationPose, object term} & 10 & 1.000 & 1.000 & 0.048 \\
+ &  & 20 & 1.000 & 1.000 & 0.086 \\
 \cmidrule(l){1-6} \cmidrule(l){2-6}
-\multirow[t]{4}{*}{agentview 512\,px, Grasp} & \multirow[t]{2}{*}{FoundationPose, combined} & 10 & 1.000 & 1.000 & 0.021 \\
- &  & 20 & 1.000 & 1.000 & 0.021 \\
+\multirow[t]{4}{*}{agentview 512\,px, Grasp} & \multirow[t]{2}{*}{FoundationPose, combined} & 10 & 1.000 & 1.000 & 0.083 \\
+ &  & 20 & 1.000 & 1.000 & 0.042 \\
 \cmidrule(l){2-6}
- & \multirow[t]{2}{*}{FoundationPose, object term} & 10 & 1.000 & 1.000 & 0.021 \\
- &  & 20 & 1.000 & 1.000 & 0.021 \\
+ & \multirow[t]{2}{*}{FoundationPose, object term} & 10 & 1.000 & 1.000 & 0.104 \\
+ &  & 20 & 1.000 & 1.000 & 0.125 \\
 \cmidrule(l){1-6} \cmidrule(l){2-6}
 \multirow[t]{4}{*}{agentview 512\,px, Transport} & \multirow[t]{2}{*}{FoundationPose, combined} & 10 & 1.000 & 1.000 & 0.018 \\
- &  & 20 & 1.000 & 1.000 & 0.035 \\
+ &  & 20 & 1.000 & 1.000 & 0.088 \\
 \cmidrule(l){2-6}
  & \multirow[t]{2}{*}{FoundationPose, object term} & 10 & 1.000 & 1.000 & 0.000 \\
- &  & 20 & 1.000 & 1.000 & 0.000 \\
+ &  & 20 & 1.000 & 1.000 & 0.053 \\
 \cmidrule(l){1-6} \cmidrule(l){2-6}
-\multirow[t]{4}{*}{wrist 256\,px} & \multirow[t]{2}{*}{FoundationPose, combined} & 10 & 1.000 & 1.000 & 0.010 \\
- &  & 20 & 1.000 & 1.000 & 0.029 \\
+\multirow[t]{4}{*}{wrist 256\,px} & \multirow[t]{2}{*}{FoundationPose, combined} & 10 & 1.000 & 1.000 & 0.038 \\
+ &  & 20 & 1.000 & 1.000 & 0.038 \\
 \cmidrule(l){2-6}
- & \multirow[t]{2}{*}{FoundationPose, object term} & 10 & 1.000 & 1.000 & 0.029 \\
- &  & 20 & 1.000 & 1.000 & 0.019 \\
+ & \multirow[t]{2}{*}{FoundationPose, object term} & 10 & 1.000 & 1.000 & 0.048 \\
+ &  & 20 & 1.000 & 1.000 & 0.076 \\
 \cmidrule(l){1-6} \cmidrule(l){2-6}
-\multirow[t]{4}{*}{wrist 256\,px, Grasp} & \multirow[t]{2}{*}{FoundationPose, combined} & 10 & 1.000 & 1.000 & 0.021 \\
- &  & 20 & 1.000 & 1.000 & 0.042 \\
+\multirow[t]{4}{*}{wrist 256\,px, Grasp} & \multirow[t]{2}{*}{FoundationPose, combined} & 10 & 1.000 & 1.000 & 0.062 \\
+ &  & 20 & 1.000 & 1.000 & 0.062 \\
 \cmidrule(l){2-6}
- & \multirow[t]{2}{*}{FoundationPose, object term} & 10 & 1.000 & 1.000 & 0.062 \\
- &  & 20 & 1.000 & 1.000 & 0.042 \\
+ & \multirow[t]{2}{*}{FoundationPose, object term} & 10 & 1.000 & 1.000 & 0.083 \\
+ &  & 20 & 1.000 & 1.000 & 0.104 \\
 \cmidrule(l){1-6} \cmidrule(l){2-6}
-\multirow[t]{4}{*}{wrist 256\,px, Transport} & \multirow[t]{2}{*}{FoundationPose, combined} & 10 & 1.000 & 1.000 & 0.000 \\
+\multirow[t]{4}{*}{wrist 256\,px, Transport} & \multirow[t]{2}{*}{FoundationPose, combined} & 10 & 1.000 & 1.000 & 0.018 \\
  &  & 20 & 1.000 & 1.000 & 0.018 \\
 \cmidrule(l){2-6}
- & \multirow[t]{2}{*}{FoundationPose, object term} & 10 & 1.000 & 1.000 & 0.000 \\
- &  & 20 & 1.000 & 1.000 & 0.000 \\
+ & \multirow[t]{2}{*}{FoundationPose, object term} & 10 & 1.000 & 1.000 & 0.018 \\
+ &  & 20 & 1.000 & 1.000 & 0.053 \\
 \cmidrule(l){1-6} \cmidrule(l){2-6}
-\multirow[t]{4}{*}{wrist 512\,px} & \multirow[t]{2}{*}{FoundationPose, combined} & 10 & 1.000 & 1.000 & 0.029 \\
- &  & 20 & 1.000 & 1.000 & 0.019 \\
+\multirow[t]{4}{*}{wrist 512\,px} & \multirow[t]{2}{*}{FoundationPose, combined} & 10 & 1.000 & 1.000 & 0.057 \\
+ &  & 20 & 1.000 & 1.000 & 0.038 \\
 \cmidrule(l){2-6}
- & \multirow[t]{2}{*}{FoundationPose, object term} & 10 & 1.000 & 1.000 & 0.019 \\
- &  & 20 & 1.000 & 1.000 & 0.019 \\
+ & \multirow[t]{2}{*}{FoundationPose, object term} & 10 & 1.000 & 1.000 & 0.048 \\
+ &  & 20 & 1.000 & 1.000 & 0.076 \\
 \cmidrule(l){1-6} \cmidrule(l){2-6}
-\multirow[t]{4}{*}{wrist 512\,px, Grasp} & \multirow[t]{2}{*}{FoundationPose, combined} & 10 & 1.000 & 1.000 & 0.042 \\
- &  & 20 & 1.000 & 1.000 & 0.021 \\
+\multirow[t]{4}{*}{wrist 512\,px, Grasp} & \multirow[t]{2}{*}{FoundationPose, combined} & 10 & 1.000 & 1.000 & 0.104 \\
+ &  & 20 & 1.000 & 1.000 & 0.062 \\
 \cmidrule(l){2-6}
- & \multirow[t]{2}{*}{FoundationPose, object term} & 10 & 1.000 & 1.000 & 0.042 \\
- &  & 20 & 1.000 & 1.000 & 0.042 \\
+ & \multirow[t]{2}{*}{FoundationPose, object term} & 10 & 1.000 & 1.000 & 0.104 \\
+ &  & 20 & 1.000 & 1.000 & 0.104 \\
 \cmidrule(l){1-6} \cmidrule(l){2-6}
 \multirow[t]{4}{*}{wrist 512\,px, Transport} & \multirow[t]{2}{*}{FoundationPose, combined} & 10 & 1.000 & 1.000 & 0.018 \\
  &  & 20 & 1.000 & 1.000 & 0.018 \\
 \cmidrule(l){2-6}
  & \multirow[t]{2}{*}{FoundationPose, object term} & 10 & 1.000 & 1.000 & 0.000 \\
- &  & 20 & 1.000 & 1.000 & 0.000 \\
+ &  & 20 & 1.000 & 1.000 & 0.053 \\
 \cmidrule(l){1-6} \cmidrule(l){2-6}
-\multirow[t]{6}{*}{same events} & \multirow[t]{2}{*}{Oracle, combined} & 10 & 1.000 & 1.000 & 0.019 \\
+\multirow[t]{6}{*}{same events} & \multirow[t]{2}{*}{Oracle, combined} & 10 & 1.000 & 1.000 & 0.057 \\
  &  & 20 & 1.000 & 1.000 & 0.029 \\
 \cmidrule(l){2-6}
- & \multirow[t]{2}{*}{Oracle, object term} & 10 & 1.000 & 1.000 & 0.010 \\
- &  & 20 & 1.000 & 1.000 & 0.010 \\
+ & \multirow[t]{2}{*}{Oracle, object term} & 10 & 1.000 & 1.000 & 0.067 \\
+ &  & 20 & 1.000 & 1.000 & 0.086 \\
 \cmidrule(l){2-6}
- & \multirow[t]{2}{*}{Oracle, robot term} & 10 & 0.942 & 0.740 & 0.029 \\
- &  & 20 & 1.000 & 1.000 & 0.010 \\
+ & \multirow[t]{2}{*}{Oracle, robot term} & 10 & 0.950 & 0.788 & 0.019 \\
+ &  & 20 & 1.000 & 1.000 & 0.048 \\
 \cmidrule(l){1-6} \cmidrule(l){2-6}
-\multirow[t]{6}{*}{same events, Grasp} & \multirow[t]{2}{*}{Oracle, combined} & 10 & 1.000 & 1.000 & 0.021 \\
- &  & 20 & 1.000 & 1.000 & 0.021 \\
+\multirow[t]{6}{*}{same events, Grasp} & \multirow[t]{2}{*}{Oracle, combined} & 10 & 1.000 & 1.000 & 0.104 \\
+ &  & 20 & 1.000 & 1.000 & 0.042 \\
 \cmidrule(l){2-6}
- & \multirow[t]{2}{*}{Oracle, object term} & 10 & 1.000 & 1.000 & 0.021 \\
- &  & 20 & 1.000 & 1.000 & 0.021 \\
+ & \multirow[t]{2}{*}{Oracle, object term} & 10 & 1.000 & 1.000 & 0.146 \\
+ &  & 20 & 1.000 & 1.000 & 0.125 \\
 \cmidrule(l){2-6}
- & \multirow[t]{2}{*}{Oracle, robot term} & 10 & 0.987 & 0.981 & 0.021 \\
+ & \multirow[t]{2}{*}{Oracle, robot term} & 10 & 0.982 & 0.981 & 0.021 \\
  &  & 20 & 1.000 & 1.000 & 0.000 \\
 \cmidrule(l){1-6} \cmidrule(l){2-6}
 \multirow[t]{6}{*}{same events, Transport} & \multirow[t]{2}{*}{Oracle, combined} & 10 & 1.000 & 1.000 & 0.018 \\
- &  & 20 & 1.000 & 1.000 & 0.035 \\
+ &  & 20 & 1.000 & 1.000 & 0.018 \\
 \cmidrule(l){2-6}
  & \multirow[t]{2}{*}{Oracle, object term} & 10 & 1.000 & 1.000 & 0.000 \\
- &  & 20 & 1.000 & 1.000 & 0.000 \\
+ &  & 20 & 1.000 & 1.000 & 0.053 \\
 \cmidrule(l){2-6}
- & \multirow[t]{2}{*}{Oracle, robot term} & 10 & 0.890 & 0.500 & 0.035 \\
- &  & 20 & 1.000 & 1.000 & 0.018 \\
+ & \multirow[t]{2}{*}{Oracle, robot term} & 10 & 0.915 & 0.596 & 0.018 \\
+ &  & 20 & 1.000 & 1.000 & 0.088 \\
 \bottomrule
 \end{tabular}
 \end{table}

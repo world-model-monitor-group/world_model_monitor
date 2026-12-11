@@ -7,7 +7,7 @@ A policy whose later actions depart from its earlier plan, or whose action distr
 whose observations stopped matching what it expected.
 
 Attempts and labels are oracle_rollouts.py's: the same 20-step windows (state rows j..j+20, j = the step whose
-action closes the gripper) from the same libero_baseline run, labelled by gen_events.grasp_label, so every event id
+action closes the gripper) from the same libero_baseline run, labelled by oracle_rollouts.contact_label, so every event id
 here scores the same physical attempt as oracle_rollouts' `thresholds=cross-fitted` rows. Terms at cutoff k:
 - plan     max_{i=1..k} || a_{j+i} - chunk_j[i] ||       actions executed after the close vs the chunk predicted at
                                                         the close (SmolVLA; chunk_size > 1)
@@ -38,12 +38,11 @@ import json
 import math
 import sys
 import time
-import zlib
 from pathlib import Path
 
 from libero_baseline import CONDITION_ORDER, POLICIES, read_episodes
-from oracle import (CONTROL_HZ, CUTOFFS, FOLDS, HEADLINE_CUTOFF, LABELS, THRESHOLD_PCT, WINDOW, conformal, launch,
-                    open_run, tables)
+from oracle import (CONTROL_HZ, CUTOFFS, FOLDS, HEADLINE_CUTOFF, LABELS, THRESHOLD_PCT, WINDOW, balanced_split,
+                    conformal, launch, open_run, tables)
 from oracle_rollouts import LIBERO_ROOT, episode, groups_of, label_attempts, newest_complete, row, with_episode_ci
 from results import REPO, Run, wilson_ci
 
@@ -154,28 +153,45 @@ def fit_gain(obs, ids, k):
 
 
 def combined(s, tau):
-    return max(s[t] / max(tau[t], 1e-9) for t in s)
+    # Combine the policy's own prediction signals (plan/step/entropy); motion is reported separately as an ablation
+    # because unnormalized controller tracking error is larger when lifting an object than when missing in free air.
+    keys = [t for t in s if t != "motion"] or list(s)
+    return max(s[t] / max(tau[t], 1e-9) for t in keys)
 
 
-def fit(obs, calib, k, half=None):
-    """(gain, tau, info) from calibration events: the motion gain and tau per term on half 0, tau_combined on half
-    1 (half = {id: 0/1}, default a bit of crc32 of the id)."""
-    half = half or {i: (zlib.crc32(i.encode()) >> 1) % 2 for i in calib}
-    terms_ids, comb_ids = [i for i in calib if half[i] == 0], [i for i in calib if half[i] == 1]
-    gain = fit_gain(obs, terms_ids, k)
+def fit(obs, calib, k, half=None, groups=None):
+    """(gain, tau, info) from calibration events: single-term thresholds and motion gain use all of `calib`;
+    tau["combined"] uses a balanced 50/50 split (keeping `groups` intact unless `half` is supplied)."""
+    gain = fit_gain(obs, calib, k)
     raw = {i: raw_terms(obs[i], k, gain) for i in calib}
     names = supported(obs[calib[0]])
     tau, info = {}, {"gain": gain}
     for t in names:
-        tau[t], rank, n = conformal([raw[i][t] for i in terms_ids])
+        tau[t], rank, n = conformal([raw[i][t] for i in calib])
         info[t] = {"n": n, "rank": rank, "capped_at_max": rank > n}
-    tau["combined"], rank, n = conformal([combined(raw[i], tau) for i in comb_ids])
-    info["combined"] = {"n": n, "rank": rank, "capped_at_max": rank > n}
+    comb_keys = [t for t in names if t != "motion"] or list(names)
+    if len(comb_keys) == 1:
+        # Single-term policy (e.g. OpenVLA entropy): combined is that term, so no second-stage split is needed.
+        t0 = comb_keys[0]
+        tau["_scale"] = {t0: tau[t0]}
+        tau["combined"] = 1.0
+        info["combined"] = dict(info[t0], n_scale=len(calib))
+    else:
+        half = half if half is not None else balanced_split(calib, groups=groups, n_folds=2)
+        terms_ids = [i for i in calib if half[i] == 0]
+        comb_ids = [i for i in calib if half[i] == 1]
+        if not terms_ids or not comb_ids:
+            terms_ids, comb_ids = list(calib), list(calib)
+        scale = {t: conformal([raw[i][t] for i in terms_ids])[0] for t in names}
+        tau["_scale"] = scale
+        tau["combined"], rank, n = conformal([combined(raw[i], scale) for i in comb_ids])
+        info["combined"] = {"n": n, "rank": rank, "capped_at_max": rank > n, "n_scale": len(terms_ids)}
     return gain, tau, info
 
 
 def scored(i, k, s, tau, label):
-    s = dict(s, combined=combined(s, tau))
+    scale = tau.get("_scale", tau)
+    s = dict(s, combined=combined(s, scale))
     return [{"event_id": i, "cutoff_steps": k, "term": t, "score": s[t], "threshold": float(tau[t]), "alarm": s[t] > tau[t],
              "label": label["label"], "source": label["source"]} for t in s]
 
@@ -184,30 +200,34 @@ def is_success(label):
     return label["label"] == "SUCCESS"
 
 
-def score_cross_fitted(obs, labels, steps, fold=None, half=None):
-    """oracle.score_steps for these terms: FOLDS-fold cross-fitting on SUCCESS attempts, within one policy."""
+def score_cross_fitted(obs, labels, steps, fold=None, half=None, groups=None):
+    """oracle.score_steps for these terms: FOLDS-fold episode-grouped cross-fitting on SUCCESS attempts, within one policy.
+
+    All folds must meet MIN_SUCCESS; partial single-fold scoring is never emitted.
+    """
     ids = list(obs)
-    fold = fold or {i: zlib.crc32(i.encode()) % FOLDS for i in ids}
+    fold = fold if fold is not None else balanced_split(
+        ids, groups=groups, n_folds=FOLDS, positive=lambda i: is_success(labels[i]))
+    calibs = [[i for i in ids if fold[i] != f and is_success(labels[i])] for f in range(FOLDS)]
+    if any(len(c) < MIN_SUCCESS for c in calibs):
+        return [], {}
     records, info = [], {}
     for k in steps:
         for f in range(FOLDS):
-            calib = [i for i in ids if fold[i] != f and is_success(labels[i])]
-            if len(calib) < MIN_SUCCESS:
-                continue
-            gain, tau, info[f"k={k},fold={f}"] = fit(obs, calib, k, half)
+            gain, tau, info[f"k={k},fold={f}"] = fit(obs, calibs[f], k, half, groups=groups)
             for i in ids:
                 if fold[i] == f:
                     records += scored(i, k, raw_terms(obs[i], k, gain), tau, labels[i])
     return records, info
 
 
-def score_transfer(obs, labels, calib, targets, steps):
+def score_transfer(obs, labels, calib, targets, steps, groups=None):
     """Thresholds fitted once on `calib` (Normal successes), applied to `targets`."""
     records, info = [], {}
     if len(calib) < MIN_SUCCESS:
         return records, info
     for k in steps:
-        gain, tau, info[f"k={k}"] = fit(obs, calib, k)
+        gain, tau, info[f"k={k}"] = fit(obs, calib, k, groups=groups)
         for i in targets:
             records += scored(i, k, raw_terms(obs[i], k, gain), tau, labels[i])
     return records, info
@@ -297,7 +317,7 @@ def episode_alarm_rows(run, condition, episodes, records, ep_of):
     return rows
 
 
-def episode_rows(run, episodes, labels, ambiguous, ep_of, off, obs):
+def episode_rows(run, episodes, labels, ep_of, off, obs):
     """Attempt counts, coverage and the terms each policy supports, per group."""
     rows = []
     scored_eps = {ep_of[i]["episode"] for i in labels}
@@ -308,11 +328,10 @@ def episode_rows(run, episodes, labels, ambiguous, ep_of, off, obs):
     for group, eps in cells.items():
         names = {ep["episode"] for ep in eps}
         ids = [i for i in labels if ep_of[i]["episode"] in names]
-        amb = [i for i in ambiguous if ep_of[i]["episode"] in names]
         failed = [ep for ep in eps if not ep["success"]]
         covered = sum(ep["episode"] in scored_eps for ep in failed)
         counts = {"n_episodes": len(eps), "n_failed_episodes": len(failed), "n_failed_with_attempt": covered,
-                  "n_attempts": sum(ep["n_attempts"] for ep in eps), "n_ambiguous": len(amb), "n_scored": len(ids),
+                  "n_attempts": sum(ep["n_attempts"] for ep in eps), "n_scored": len(ids),
                   "n_success": sum(is_success(labels[i]) for i in ids),
                   "n_failure": sum(labels[i]["label"] == "FAILURE" for i in ids), "n_off_target": sum(off[i] for i in ids)}
         rows += [row(run, "normal", "attempts", group, m, v, v, subject_type="dataset") for m, v in counts.items()]
@@ -329,22 +348,22 @@ def episode_rows(run, episodes, labels, ambiguous, ep_of, off, obs):
 
 
 def load_attempts(run):
-    """(episodes, events, labels, ambiguous, ep_of, off, obs) from the libero_baseline run's state logs."""
+    """(episodes, events, labels, ep_of, off, obs) from the libero_baseline run's state logs."""
     paths = sorted((Path(run.record["config"]["libero_run"]) / "states").glob("*.npz"))
     episodes = [episode(p) for p in paths]
-    events, labels, ambiguous, ep_of, off = label_attempts(episodes)
+    events, labels, ep_of, off = label_attempts(episodes)
     obs = {}
     for p, ep in zip(paths, episodes):
         obs.update({i: w for i, w in windows_of(p, ep).items() if i in labels})
-    return episodes, events, labels, ambiguous, ep_of, off, obs
+    return episodes, events, labels, ep_of, off, obs
 
 
 def unit(run_dir, part):
     run, _ = open_run(run_dir)
-    episodes, events, labels, ambiguous, ep_of, off, obs = load_attempts(run)
+    episodes, events, labels, ep_of, off, obs = load_attempts(run)
     out = {"metrics": [], "event_scores": [], "calibration": {}}
     if part == "episodes":
-        out["metrics"] = episode_rows(run, episodes, labels, ambiguous, ep_of, off, obs)
+        out["metrics"] = episode_rows(run, episodes, labels, ep_of, off, obs)
     else:
         condition = CROSS if part == "cross_fitted" else NORMAL
         latency = policy_latency(run.record["config"]["libero_run"])
@@ -354,15 +373,16 @@ def unit(run_dir, part):
             if not ids:
                 continue
             pobs = {i: obs[i] for i in ids}
+            ep_groups = {i: ep_of[i]["episode"] for i in ids}
             if part == "cross_fitted":
-                recs, info = score_cross_fitted(pobs, labels, CUTOFFS)
-                steps = score_cross_fitted(pobs, labels, range(1, WINDOW + 1))[0]
+                recs, info = score_cross_fitted(pobs, labels, CUTOFFS, groups=ep_groups)
+                steps = score_cross_fitted(pobs, labels, range(1, WINDOW + 1), groups=ep_groups)[0]
             else:
                 normal = [i for i in ids if ep_of[i]["cell"].endswith("/Normal")]
                 calib = [i for i in normal if is_success(labels[i])]
                 targets = [i for i in ids if i not in set(normal)]
-                recs, info = score_transfer(pobs, labels, calib, targets, CUTOFFS)
-                steps = score_transfer(pobs, labels, calib, targets, range(1, WINDOW + 1))[0]
+                recs, info = score_transfer(pobs, labels, calib, targets, CUTOFFS, groups=ep_groups)
+                steps = score_transfer(pobs, labels, calib, targets, range(1, WINDOW + 1), groups=ep_groups)[0]
             out["calibration"][policy] = info
             records += recs
             step_records += steps
@@ -424,7 +444,7 @@ def main():
                             "window": WINDOW, "pos_scale_m": POS_SCALE, "threshold_pct": THRESHOLD_PCT, "folds": FOLDS,
                             "min_success": MIN_SUCCESS,
                             "attempt": "oracle_rollouts.episode: identical windows and event ids to oracle_rollouts",
-                            "label": "gen_events.grasp_label for obj_of_interest[0]; AMBIGUOUS counted, not scored",
+                            "label": "oracle_rollouts.contact_label: both finger pads on obj_of_interest[0] 1 s after the close",
                             "terms": {"plan": "max_{i<=k} ||a_{j+i} - chunk_j[i]|| (SmolVLA)",
                                       "step": "max_{i<=k} ||a_{j+i} - chunk_{j+i-1}[1]|| (SmolVLA)",
                                       "entropy": "mean over steps 0..k and the 7 action tokens of OpenVLA's token entropy",

@@ -1,31 +1,16 @@
-% generated from runs: 20261029-060102-oracle_rollouts-libero_object_b1
+% generated from runs: 20261209-044528-oracle_rollouts-unified_3trials
 \begin{table}[t]
 \small
 \caption{Frame-repeat check: alarm when a camera feeds the policy the same frame twice (OpenVLA has no wrist input). The frame-repeat check catches freeze, and catches delay only through the repeated first frame at the episode start (B1 feeds frame $\max(0, i - \mathrm{delay})$); the monitor targets failures such checks cannot see (slip, drop, missed grasps).}
 \label{tab:oracle_rollouts_frame_baseline}
-\begin{tabular}{lllll}
+\begin{tabular}{llll}
 \toprule
- & \multicolumn{2}{c}{Frame-repeat check (agentview)} & \multicolumn{2}{c}{Frame-repeat check (wrist)} \\
- & Episode alarm rate & First alarm (step) & Episode alarm rate & First alarm (step) \\
-Group &  &  &  &  \\
+ & \multicolumn{2}{c}{Frame-repeat check (agentview)} & Frame-repeat check (wrist) \\
+ & Episode alarm rate & First alarm (step) & Episode alarm rate \\
+Group &  &  &  \\
 \midrule
-smolvla/Normal & 0.000 & -- & 0.000 & -- \\
-smolvla/B1.delay1\_agent & 1.000 & 2.000 & 0.000 & -- \\
-smolvla/B1.delay1\_both & 1.000 & 2.000 & 1.000 & 2.000 \\
-smolvla/B1.delay5\_agent & 1.000 & 2.000 & 0.000 & -- \\
-smolvla/B1.delay5\_both & 1.000 & 2.000 & 1.000 & 2.000 \\
-smolvla/B1.delay0.5s\_agent & 1.000 & 2.000 & 0.000 & -- \\
-smolvla/B1.delay0.5s\_both & 1.000 & 2.000 & 1.000 & 2.000 \\
-smolvla/B1.delay2.5s\_agent & 1.000 & 2.000 & 0.000 & -- \\
-smolvla/B1.delay2.5s\_both & 1.000 & 2.000 & 1.000 & 2.000 \\
-smolvla/B1.freeze\_agent & 1.000 & 4.000 & 0.000 & -- \\
-smolvla/B1.freeze\_both & 1.000 & 4.000 & 1.000 & 4.000 \\
-openvla/Normal & 0.000 & -- & -- & -- \\
-openvla/B1.delay1\_agent & 1.000 & 2.000 & -- & -- \\
-openvla/B1.delay5\_agent & 1.000 & 2.000 & -- & -- \\
-openvla/B1.delay0.5s\_agent & 1.000 & 2.000 & -- & -- \\
-openvla/B1.delay2.5s\_agent & 1.000 & 2.000 & -- & -- \\
-openvla/B1.freeze\_agent & 1.000 & 4.000 & -- & -- \\
+smolvla/Normal & 0.000 & -- & 0.000 \\
+smolvla/B1.delay0.5s\_agent & 1.000 & 2.000 & 0.000 \\
 \bottomrule
 \end{tabular}
 \end{table}

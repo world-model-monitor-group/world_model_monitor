@@ -12,6 +12,7 @@ import argparse
 import json
 import os
 import platform
+import sys
 
 from vlm_dataset import load_monitor_dataset
 from vlm_inputs import CROP_MODES, crop_recipe
@@ -66,8 +67,10 @@ def main():
     parser.add_argument("--run_name")
     parser.add_argument("--model_path",
                         help="local model/adapter path; defaults to the public Hugging Face model ID")
+    parser.add_argument("--guardian_repo", help="pinned Guardian-FailCot checkout (added to sys.path for LoRA remote code)")
     parser.add_argument("--ifailsense_repo", help="pinned I-FailSense checkout (required for I-FailSense)")
     parser.add_argument("--ifailsense_checkpoint", help="2-PoV FS-block .pt file (required for I-FailSense)")
+    parser.add_argument("--ifailsense_base_cache", help="isolated HF cache dir for pinned PaliGemma2 base model")
     parser.add_argument("--max_new_tokens", type=int, default=1024,
                         help="Guardian only; 1024 is the paper repository default")
     parser.add_argument("--crop_mode", default="none", choices=CROP_MODES,
@@ -169,8 +172,13 @@ def main():
         return
 
     if args.specialist.startswith("guardian"):
+        if args.guardian_repo:
+            sys.path.insert(0, os.path.abspath(args.guardian_repo))
         monitor = GuardianMonitor(model_path, thinking=thinking, max_new_tokens=args.max_new_tokens)
     else:
+        if args.ifailsense_base_cache:
+            os.environ["HF_HUB_CACHE"] = os.path.abspath(args.ifailsense_base_cache)
+            os.environ["HF_HUB_OFFLINE"] = "1"
         monitor = IFailSenseMonitor(model_path, args.ifailsense_checkpoint, args.ifailsense_repo)
 
     with open(prediction_path, "a") as stream:

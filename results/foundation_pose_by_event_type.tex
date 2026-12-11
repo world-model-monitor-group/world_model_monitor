@@ -1,4 +1,4 @@
-% generated from runs: 20261029-052742-foundation_pose-events
+% generated from runs: 20261211-045602-foundation_pose-events
 \begin{table}[t]
 \small
 \caption{Monitor at 0.25\,s by event type (thresholds pooled over all events). Ground-truth frame-0 mask and noise-free depth (privileged): an upper bound.}
@@ -8,53 +8,53 @@
  &  & AUROC & Failure recall & False-alarm rate & Held-fault alarm rate & Time to detect, median (steps) \\
 Group & Method &  &  &  &  &  \\
 \midrule
-\multirow[t]{2}{*}{agentview 256\,px, Grasp} & FoundationPose, combined & 0.902 & 0.558 & 0.042 & -- & 3.000 \\
- & FoundationPose, object term & 0.786 & 0.538 & 0.062 & -- & 5.000 \\
+\multirow[t]{2}{*}{agentview 256\,px, Grasp} & FoundationPose, combined & 0.773 & 0.654 & 0.021 & -- & 5.000 \\
+ & FoundationPose, object term & 0.783 & 0.558 & 0.062 & -- & 4.500 \\
 \cmidrule(l){1-7}
-\multirow[t]{2}{*}{agentview 256\,px, Transport} & FoundationPose, combined & 0.746 & 0.404 & 0.088 & 0.119 & 6.000 \\
- & FoundationPose, object term & 0.914 & 0.596 & 0.018 & 0.286 & 5.000 \\
+\multirow[t]{2}{*}{agentview 256\,px, Transport} & FoundationPose, combined & 0.631 & 0.308 & 0.053 & 0.095 & 6.000 \\
+ & FoundationPose, object term & 0.893 & 0.577 & 0.000 & 0.310 & 5.000 \\
 \cmidrule(l){1-7}
-\multirow[t]{2}{*}{agentview 256\,px, Grasp w/o shift\_object} & FoundationPose, combined & 0.874 & 0.353 & 0.042 & -- & 4.000 \\
- & FoundationPose, object term & 0.694 & 0.324 & 0.062 & -- & 8.000 \\
+\multirow[t]{2}{*}{agentview 256\,px, Grasp w/o shift\_object} & FoundationPose, combined & 0.689 & 0.500 & 0.021 & -- & 5.000 \\
+ & FoundationPose, object term & 0.686 & 0.353 & 0.062 & -- & 8.000 \\
 \cmidrule(l){1-7}
-\multirow[t]{2}{*}{agentview 512\,px, Grasp} & FoundationPose, combined & 0.932 & 0.808 & 0.042 & -- & 2.000 \\
- & FoundationPose, object term & 0.814 & 0.538 & 0.042 & -- & 4.000 \\
+\multirow[t]{2}{*}{agentview 512\,px, Grasp} & FoundationPose, combined & 0.936 & 0.827 & 0.042 & -- & 5.000 \\
+ & FoundationPose, object term & 0.811 & 0.558 & 0.042 & -- & 4.000 \\
 \cmidrule(l){1-7}
-\multirow[t]{2}{*}{agentview 512\,px, Transport} & FoundationPose, combined & 0.746 & 0.558 & 0.088 & 0.310 & 5.000 \\
- & FoundationPose, object term & 0.929 & 0.577 & 0.000 & 0.286 & 5.000 \\
+\multirow[t]{2}{*}{agentview 512\,px, Transport} & FoundationPose, combined & 0.746 & 0.577 & 0.035 & 0.310 & 5.000 \\
+ & FoundationPose, object term & 0.929 & 0.577 & 0.000 & 0.310 & 5.000 \\
 \cmidrule(l){1-7}
-\multirow[t]{2}{*}{agentview 512\,px, Grasp w/o shift\_object} & FoundationPose, combined & 0.896 & 0.706 & 0.042 & -- & 4.000 \\
- & FoundationPose, object term & 0.716 & 0.294 & 0.042 & -- & 7.500 \\
+\multirow[t]{2}{*}{agentview 512\,px, Grasp w/o shift\_object} & FoundationPose, combined & 0.903 & 0.735 & 0.042 & -- & 5.000 \\
+ & FoundationPose, object term & 0.711 & 0.324 & 0.042 & -- & 8.000 \\
 \cmidrule(l){1-7}
-\multirow[t]{2}{*}{wrist 256\,px, Grasp} & FoundationPose, combined & 0.928 & 0.654 & 0.021 & -- & 2.000 \\
- & FoundationPose, object term & 0.798 & 0.596 & 0.042 & -- & 4.000 \\
+\multirow[t]{2}{*}{wrist 256\,px, Grasp} & FoundationPose, combined & 0.921 & 0.404 & 0.021 & -- & 6.000 \\
+ & FoundationPose, object term & 0.808 & 0.442 & 0.083 & -- & 7.000 \\
 \cmidrule(l){1-7}
-\multirow[t]{2}{*}{wrist 256\,px, Transport} & FoundationPose, combined & 0.729 & 0.481 & 0.018 & 0.238 & 5.000 \\
- & FoundationPose, object term & 0.906 & 0.519 & 0.035 & 0.286 & 5.000 \\
+\multirow[t]{2}{*}{wrist 256\,px, Transport} & FoundationPose, combined & 0.734 & 0.346 & 0.035 & 0.024 & 6.000 \\
+ & FoundationPose, object term & 0.883 & 0.481 & 0.035 & 0.214 & 5.000 \\
 \cmidrule(l){1-7}
-\multirow[t]{2}{*}{wrist 256\,px, Grasp w/o shift\_object} & FoundationPose, combined & 0.890 & 0.471 & 0.021 & -- & 4.000 \\
- & FoundationPose, object term & 0.691 & 0.382 & 0.042 & -- & 8.000 \\
+\multirow[t]{2}{*}{wrist 256\,px, Grasp w/o shift\_object} & FoundationPose, combined & 0.880 & 0.088 & 0.021 & -- & 6.000 \\
+ & FoundationPose, object term & 0.706 & 0.147 & 0.083 & -- & 8.000 \\
 \cmidrule(l){1-7}
-\multirow[t]{2}{*}{wrist 512\,px, Grasp} & FoundationPose, combined & 0.928 & 0.615 & 0.062 & -- & 4.000 \\
- & FoundationPose, object term & 0.786 & 0.577 & 0.021 & -- & 4.000 \\
+\multirow[t]{2}{*}{wrist 512\,px, Grasp} & FoundationPose, combined & 0.924 & 0.846 & 0.021 & -- & 5.000 \\
+ & FoundationPose, object term & 0.783 & 0.577 & 0.021 & -- & 4.000 \\
 \cmidrule(l){1-7}
-\multirow[t]{2}{*}{wrist 512\,px, Transport} & FoundationPose, combined & 0.742 & 0.481 & 0.088 & 0.262 & 5.500 \\
- & FoundationPose, object term & 0.900 & 0.558 & 0.035 & 0.333 & 5.000 \\
+\multirow[t]{2}{*}{wrist 512\,px, Transport} & FoundationPose, combined & 0.740 & 0.558 & 0.018 & 0.310 & 5.000 \\
+ & FoundationPose, object term & 0.896 & 0.558 & 0.018 & 0.310 & 5.000 \\
 \cmidrule(l){1-7}
-\multirow[t]{2}{*}{wrist 512\,px, Grasp w/o shift\_object} & FoundationPose, combined & 0.890 & 0.412 & 0.062 & -- & 6.000 \\
- & FoundationPose, object term & 0.673 & 0.353 & 0.021 & -- & 8.000 \\
+\multirow[t]{2}{*}{wrist 512\,px, Grasp w/o shift\_object} & FoundationPose, combined & 0.884 & 0.765 & 0.021 & -- & 5.000 \\
+ & FoundationPose, object term & 0.668 & 0.353 & 0.021 & -- & 8.000 \\
 \cmidrule(l){1-7}
-\multirow[t]{3}{*}{same events, Grasp} & Oracle, combined & 0.940 & 0.846 & 0.062 & -- & 1.000 \\
- & Oracle, object term & 0.821 & 0.577 & 0.021 & -- & 1.000 \\
- & Oracle, robot term & 0.686 & 0.327 & 0.000 & -- & 6.500 \\
+\multirow[t]{3}{*}{same events, Grasp} & Oracle, combined & 0.947 & 0.846 & 0.042 & -- & 4.000 \\
+ & Oracle, object term & 0.821 & 0.577 & 0.042 & -- & 1.000 \\
+ & Oracle, robot term & 0.698 & 0.327 & 0.000 & -- & 8.000 \\
 \cmidrule(l){1-7}
-\multirow[t]{3}{*}{same events, Transport} & Oracle, combined & 0.745 & 0.558 & 0.105 & 0.333 & 5.000 \\
- & Oracle, object term & 0.939 & 0.577 & 0.000 & 0.286 & 5.000 \\
- & Oracle, robot term & 0.637 & 0.212 & 0.018 & 0.071 & 9.000 \\
+\multirow[t]{3}{*}{same events, Transport} & Oracle, combined & 0.745 & 0.577 & 0.018 & 0.286 & 5.000 \\
+ & Oracle, object term & 0.939 & 0.577 & 0.000 & 0.333 & 5.000 \\
+ & Oracle, robot term & 0.637 & 0.212 & 0.053 & 0.095 & 10.000 \\
 \cmidrule(l){1-7}
-\multirow[t]{3}{*}{same events, Grasp w/o shift\_object} & Oracle, combined & 0.908 & 0.765 & 0.062 & -- & 1.000 \\
- & Oracle, object term & 0.725 & 0.353 & 0.021 & -- & 6.500 \\
- & Oracle, robot term & 0.757 & 0.500 & 0.000 & -- & 5.000 \\
+\multirow[t]{3}{*}{same events, Grasp w/o shift\_object} & Oracle, combined & 0.919 & 0.765 & 0.042 & -- & 5.000 \\
+ & Oracle, object term & 0.725 & 0.353 & 0.042 & -- & 5.000 \\
+ & Oracle, robot term & 0.761 & 0.500 & 0.000 & -- & 6.500 \\
 \bottomrule
 \end{tabular}
 \end{table}

@@ -57,10 +57,11 @@ DISP_PER_SIGMA = 2.257  # mean |error of p(k)-p(0)| per cm of iid per-axis noise
 RGB_STD_MIN = 2.0  # render scan: an all-black (failed render) frame has RGB std 0
 DEPTH_STD_MIN_M = 1e-3  # render scan: minimum per-frame depth std
 
-# ---- Ray pool: GPU claim = cluster.gpu_fraction(PEAK_MIB) (0.042), computed in drive() where cluster is importable
+# ---- Ray pool: whole-GPU actors (num_gpus=1) with batched events per container invocation
 PEAK_MIB = 4878  # measured peak GPU memory of one event (max of torch reserved and nvidia-smi)
-CPUS = 2  # Ray CPUs per event
-MAX_RUNNING = 8  # events at once: 16 Ray CPUs, leaving the rest of the node to libero_baseline.py
+CPUS = 2  # Ray CPUs per shard
+MAX_RUNNING = 8  # max concurrent GPU actors
+BATCH_EVENTS = 8  # events per container launch (amortizes Apptainer + weight load)
 
 # ---- FoundationPose container
 SCRATCH = f"/scratch/{getpass.getuser()}"  # bound into the container
@@ -81,7 +82,7 @@ if os.environ.get("FP_IN_CONTAINER") == "1":
                  f"-DPYTHON_EXECUTABLE=/opt/conda/envs/my/bin/python; make -C {MYCPP_BUILD}")
     import torch.utils.cpp_extension as _cpp_ext
 
-    # nvdiffrast builds for the visible GPU, but the image's nvcc 11.3 cannot target sm_90: build compute_80 PTX.
+    # Build compute_80 PTX for A100 GPUs under the container's nvcc 11.3.
     _cpp_ext._get_cuda_arch_flags = lambda cflags=None: ["-gencode=arch=compute_80,code=compute_80"]
     from estimater import *  # noqa: F403  (FoundationPose, ScorePredictor, PoseRefinePredictor, torch, np, cv2, trimesh, dr, ...)
 
@@ -216,50 +217,63 @@ def gpu_mem_mib():
 
 
 def unit(args):
-    """Register + track one event on every camera/resolution; write RUN_DIR/units/<event>.json."""
+    """Register + track one or more comma-separated events; write RUN_DIR/units/<event>.json."""
     set_logging_format(logging.WARNING)
-    set_seed(0)
     run_dir = Path(args.run_dir)
     (run_dir / "units").mkdir(exist_ok=True)
     (run_dir / "figures").mkdir(exist_ok=True)
-    edir = args.renders / "events" / args.event
-    meta = json.loads((edir / "meta.json").read_text())
-    base = meta["target"].rsplit("_", 1)[0]
+    event_list = [e for e in args.event.split(",") if e]
+    overlay_set = set(event_list) if args.overlay else {e for e in (args.overlays or "").split(",") if e}
     gpu = torch.cuda.get_device_name(0)
     print("GPU:", gpu, torch.cuda.get_device_capability(0), flush=True)
     scorer, refiner, glctx = ScorePredictor(), PoseRefinePredictor(), dr.RasterizeCudaContext()
-    mesh = load_mesh(str(args.renders / "meshes" / base / "model.obj"))
-    mt, pts = make_mesh_tensors(mesh), surface_points(mesh)
-    print(f"MESH {base}: kind={mesh.visual.kind} verts={len(mesh.vertices)} extents_m={np.round(mesh.extents, 4).tolist()}", flush=True)
-    runs, warm = {}, False
-    for cam in CAMERAS:
-        for res in RESOLUTIONS:
-            d = dict(np.load(edir / f"{cam}_{res}.npz"))
-            if len(d["rgb"]) != len(FRAMES):
-                sys.exit(f"{edir}/{cam}_{res}.npz has {len(d['rgb'])} frames, expected {len(FRAMES)}")
-            if not warm:  # CUDA / nvdiffrast / cudnn warm-up, not timed
-                run_one(mesh, mt, pts, scorer, refiner, glctx, d)
-                warm = True
-            t0 = time.time()
-            r = run_one(mesh, mt, pts, scorer, refiner, glctx, d)
-            a = r["adds_cm"]
-            ks, adds = "/".join(map(str, REPORT_K)), "/".join(f"{a[k]:.2f}" for k in REPORT_K)
-            print(f"RUN {args.event} {meta['source']} {meta['label']} {base} {cam} {res}: ADD-S k{ks}={adds} cm "
-                  f"lost={int((a[1:] > LOST_CM).sum())}/{len(FRAMES) - 1} "
-                  f"reg={r['ms'][0]:.0f}ms track={np.nanmedian(r['ms'][1:]):.1f}ms "
-                  f"GT-render mask recall={np.nanmean(r['gt_render_mask_recall']):.3f} depth-resid={np.nanmedian(r['gt_render_depth_resid_mm']):.2f}mm "
-                  f"({time.time() - t0:.1f}s)", flush=True)
-            if args.overlay:
-                overlay(str(run_dir / "figures" / f"overlay_{args.event}_{cam}_{res}.png"), d, r["gt"], r["est"], mt, glctx,
-                        r["adds_cm"], r["pos_cm"])
-            runs[f"{cam}_{res}"] = {k: (v.tolist() if hasattr(v, "tolist") else v) for k, v in r.items()}
-    mem = {"nvidia_smi_mib": gpu_mem_mib(), "torch_max_allocated_mib": torch.cuda.max_memory_allocated() / 2**20,
-           "torch_max_reserved_mib": torch.cuda.max_memory_reserved() / 2**20}
-    print("GPU_MEM", json.dumps(mem), flush=True)
-    out = {"event_id": args.event, "target": meta["target"], "source": meta["source"], "label": meta["label"],
-           "gpu": gpu, "gpu_mem": mem, "runs": runs}
-    (run_dir / "units" / f"{args.event}.json").write_text(json.dumps(out))
-    print("UNIT DONE", args.event, flush=True)
+    mesh_cache, warm = {}, False
+    for ev in event_list:
+        out_path = run_dir / "units" / f"{ev}.json"
+        if out_path.exists():
+            print("UNIT CACHED", ev, flush=True)
+            continue
+        edir = args.renders / "events" / ev
+        meta = json.loads((edir / "meta.json").read_text())
+        base = meta["target"].rsplit("_", 1)[0]
+        if base not in mesh_cache:
+            mesh = load_mesh(str(args.renders / "meshes" / base / "model.obj"))
+            mt, pts = make_mesh_tensors(mesh), surface_points(mesh)
+            print(f"MESH {base}: kind={mesh.visual.kind} verts={len(mesh.vertices)} extents_m={np.round(mesh.extents, 4).tolist()}", flush=True)
+            mesh_cache[base] = (mesh, mt, pts)
+        mesh, mt, pts = mesh_cache[base]
+        set_seed(0)
+        torch.cuda.reset_peak_memory_stats()
+        runs = {}
+        for cam in CAMERAS:
+            for res in RESOLUTIONS:
+                d = dict(np.load(edir / f"{cam}_{res}.npz"))
+                if len(d["rgb"]) != len(FRAMES):
+                    sys.exit(f"{edir}/{cam}_{res}.npz has {len(d['rgb'])} frames, expected {len(FRAMES)}")
+                if not warm:  # CUDA / nvdiffrast / cudnn warm-up, not timed
+                    run_one(mesh, mt, pts, scorer, refiner, glctx, d)
+                    warm = True
+                    set_seed(0)
+                t0 = time.time()
+                r = run_one(mesh, mt, pts, scorer, refiner, glctx, d)
+                a = r["adds_cm"]
+                ks, adds = "/".join(map(str, REPORT_K)), "/".join(f"{a[k]:.2f}" for k in REPORT_K)
+                print(f"RUN {ev} {meta['source']} {meta['label']} {base} {cam} {res}: ADD-S k{ks}={adds} cm "
+                      f"lost={int((a[1:] > LOST_CM).sum())}/{len(FRAMES) - 1} "
+                      f"reg={r['ms'][0]:.0f}ms track={np.nanmedian(r['ms'][1:]):.1f}ms "
+                      f"GT-render mask recall={np.nanmean(r['gt_render_mask_recall']):.3f} depth-resid={np.nanmedian(r['gt_render_depth_resid_mm']):.2f}mm "
+                      f"({time.time() - t0:.1f}s)", flush=True)
+                if ev in overlay_set:
+                    overlay(str(run_dir / "figures" / f"overlay_{ev}_{cam}_{res}.png"), d, r["gt"], r["est"], mt, glctx,
+                            r["adds_cm"], r["pos_cm"])
+                runs[f"{cam}_{res}"] = {k: (v.tolist() if hasattr(v, "tolist") else v) for k, v in r.items()}
+        mem = {"nvidia_smi_mib": gpu_mem_mib(), "torch_max_allocated_mib": torch.cuda.max_memory_allocated() / 2**20,
+               "torch_max_reserved_mib": torch.cuda.max_memory_reserved() / 2**20}
+        print("GPU_MEM", json.dumps(mem), flush=True)
+        out = {"event_id": ev, "target": meta["target"], "source": meta["source"], "label": meta["label"],
+               "gpu": gpu, "gpu_mem": mem, "runs": runs}
+        out_path.write_text(json.dumps(out))
+        print("UNIT DONE", ev, flush=True)
 
 
 # ---- driver (Ray, Python 3.11, stdlib only)
@@ -330,7 +344,7 @@ def drive(args):
                 "weights_variant": "no_diffusion (public release)",
                 "mesh": "visual mesh of the LIBERO asset, metres, MJCF object-body frame",
                 "image_orientation": "upright OpenCV (lerobot native frame flipped vertically)",
-                "ray_task": {"gpus": gpus, "cpus": CPUS, "peak_gpu_mib": PEAK_MIB, "sizing": "cluster.gpu_fraction(peak_gpu_mib)",
+                "ray_task": {"gpus": gpus, "cpus": CPUS, "peak_gpu_mib": PEAK_MIB, "sizing": "whole-GPU Ray actor (num_gpus=1)",
                              "max_running": MAX_RUNNING},
                 "results_dir": str(Path(args.out) / "results") if args.out else None,
                 "monitor": {"cutoffs": CUTOFFS, "folds": 2,
@@ -341,20 +355,26 @@ def drive(args):
                 "foundationpose_commit": os.popen(f"git -C {CODE_DIR} rev-parse HEAD 2>/dev/null").read().strip()},
         datasets=[dataset_ref(data.name, data)],
         protocol=(f"{PRIVILEGED} Events: every event with renders ({len(events)}); nothing tuned on them. "
-                  "ms/frame is measured on a GPU shared with other Ray tasks. The ground-truth oracle, the degraded "
+                  "ms/frame is measured on a dedicated GPU (one whole-GPU Ray actor per event). The ground-truth oracle, the degraded "
                   "oracle and the monitor on FoundationPose poses are scored on the same events, thresholds "
                   "cross-fitted on SUCCESS events of the other fold. "
                   "Labels come from the simulator physics the object term measures."),
         out_root=Path(args.out) / "outputs" if args.out else None)
     print("RUN_DIR", run.dir, flush=True)
     flags = ["--renders", str(args.renders)]
-    jobs = {e: ["foundation_pose.py", "unit", e, str(run.dir), *flags, *(["--overlay"] if e in overlays else [])]
-            for e in events}
+    shards = [events[i:i + BATCH_EVENTS] for i in range(0, len(events), BATCH_EVENTS)]
+    jobs = {}
+    for idx, shard in enumerate(shards):
+        ov = [e for e in shard if e in overlays]
+        jobs[f"shard_{idx:02d}"] = [
+            "foundation_pose.py", "unit", ",".join(shard), str(run.dir), *flags,
+            *(["--overlays", ",".join(ov)] if ov else []),
+        ]
     t0 = time.time()
     done = cluster.run_all(jobs, run.dir / "logs", gpus=gpus, cpus=CPUS, max_running=MAX_RUNNING)
     hours = (time.time() - t0) / 3600
-    print(f"{len(done)} units in {hours:.2f} h = {len(done) / hours:.1f} events/hour", flush=True)
-    run.record["config"]["ray_task"]["events_per_hour"] = round(len(done) / hours, 1)
+    print(f"{len(events)} units ({len(done)} shards) in {hours:.2f} h = {len(events) / hours:.1f} events/hour", flush=True)
+    run.record["config"]["ray_task"]["events_per_hour"] = round(len(events) / hours, 1)
     (run.dir / "run.json").write_text(json.dumps(run.record, indent=2) + "\n")
     failed = [n for n, rc in done if rc]
     if failed:
@@ -691,7 +711,8 @@ def report(args):
         "pos_err_gt5cm_fraction": "Pos.\\ $>$ 5\\,cm", "ms_per_frame": "ms/frame"})
     results.METRIC_ORDER.extend(m for m in POSE_METRICS + oracle.DETECTION + oracle.TIME_TO_DETECT
                                 if m not in results.METRIC_ORDER)
-    shared = f"{record['config']['ray_task']['max_running']} events at once on a shared H200"
+    hw = record["hardware"].removeprefix("cuda:")
+    shared = f"dedicated {hw}"
     fill = {"cutoff": oracle.HEADLINE_CUTOFF, "detection": oracle.DETECTION, "ttd": oracle.TIME_TO_DETECT,
             "finding_short": finding_short(run), "shared": shared}
     specs = [{**t, "query": t["query"].format(**fill), "caption": t["caption"].format(**fill), "percent": False,
@@ -707,6 +728,7 @@ def main():
     u.add_argument("event")
     u.add_argument("run_dir")
     u.add_argument("--overlay", action="store_true", help="write GT-vs-FoundationPose overlay images")
+    u.add_argument("--overlays", default="", help="comma-separated subset of events to render overlays for")
     r = sub.add_parser("report")
     r.add_argument("run_dir")
     sc = sub.add_parser("scan")
